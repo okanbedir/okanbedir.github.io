@@ -1,0 +1,1953 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="robots" content="index,follow">
+
+<title>Image to HTML Studio | Okan Bedir</title>
+<meta name="description" content="Extract text from multiple images and screenshots, organize content and generate downloadable SEO-friendly HTML pages.">
+
+<link rel="canonical" href="https://okanbedir.github.io/image-to-html.html">
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<style>
+:root{
+--bg:#0b1020;
+--panel:#121b30;
+--text:#f4f7ff;
+--muted:#aab5ca;
+--line:#ffffff1c;
+--a:#9baaff;
+--b:#68e1c1;
+--w:1120px
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+background:radial-gradient(ellipse at 80% 0%,#6478ff24,transparent 38%),var(--bg);
+color:var(--text);
+font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif
+}
+
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--w),calc(100% - 40px));margin:auto}
+
+header{
+min-height:78px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+border-bottom:1px solid var(--line)
+}
+
+.logo{font-weight:850;letter-spacing:.04em}
+.logo span{color:var(--a)}
+
+nav{
+display:flex;
+gap:22px;
+color:var(--muted);
+font-size:.92rem
+}
+
+nav a:hover{color:white}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+padding:11px 18px;
+border:0;
+border-radius:11px;
+background:linear-gradient(120deg,var(--a),#b9c2ff);
+color:#101528;
+font-weight:750;
+cursor:pointer;
+transition:.2s
+}
+
+.btn:hover{transform:translateY(-2px)}
+
+.outline{
+background:transparent;
+border:1px solid var(--line);
+color:var(--text)
+}
+
+.secondary{
+background:#ffffff0c;
+border:1px solid var(--line);
+color:var(--text)
+}
+
+.danger{
+background:#ff777720;
+border:1px solid #ff777744;
+color:#ff9999
+}
+
+.btn:disabled{
+opacity:.4;
+cursor:not-allowed;
+transform:none
+}
+
+.hero{
+padding:85px 0 65px;
+display:grid;
+grid-template-columns:1.35fr .65fr;
+gap:35px;
+align-items:center
+}
+
+.eyebrow,.kicker{
+color:var(--b);
+font-size:.78rem;
+font-weight:800;
+letter-spacing:.15em;
+text-transform:uppercase
+}
+
+.eyebrow:before{
+content:"";
+display:inline-block;
+width:8px;
+height:8px;
+border-radius:50%;
+background:var(--b);
+margin-right:9px
+}
+
+h1{
+font-size:clamp(2.8rem,6vw,5rem);
+line-height:1.03;
+letter-spacing:-.065em;
+margin:20px 0
+}
+
+.gradient{
+background:linear-gradient(100deg,var(--a),var(--b));
+background-clip:text;
+color:transparent
+}
+
+.lead{
+font-size:1.08rem;
+color:var(--muted);
+max-width:680px
+}
+
+.profile{
+padding:25px;
+border:1px solid var(--line);
+border-radius:23px;
+background:linear-gradient(145deg,#ffffff12,#ffffff04)
+}
+
+.monogram{
+width:70px;
+height:70px;
+border-radius:20px;
+display:grid;
+place-items:center;
+background:linear-gradient(135deg,var(--a),var(--b));
+color:#0b1020;
+font-size:1.7rem;
+font-weight:900;
+margin-bottom:18px
+}
+
+.profile h2{margin:0;font-size:1.25rem}
+.profile p{color:var(--muted);margin:3px 0}
+
+.facts{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+margin-top:20px
+}
+
+.fact{
+padding:11px;
+background:#ffffff0a;
+border-radius:11px
+}
+
+.fact b{display:block}
+.fact small{color:var(--muted);font-size:.76rem}
+
+section{
+padding:65px 0;
+border-top:1px solid var(--line)
+}
+
+.head{max-width:720px;margin-bottom:28px}
+
+h2.title{
+font-size:clamp(2rem,4vw,3rem);
+line-height:1.12;
+letter-spacing:-.045em;
+margin:9px 0 13px
+}
+
+.intro{color:var(--muted);margin:0}
+
+.panel{
+padding:25px;
+border:1px solid var(--line);
+border-radius:18px;
+background:linear-gradient(145deg,#ffffff0d,#ffffff04);
+margin-bottom:18px
+}
+
+.panel h3{margin:5px 0;font-size:1.2rem}
+
+.panel-desc{
+color:var(--muted);
+font-size:.9rem;
+margin:0 0 20px
+}
+
+.field{margin-bottom:17px}
+
+.field label{
+display:block;
+font-size:.87rem;
+font-weight:750;
+margin-bottom:7px
+}
+
+.field small{
+display:block;
+color:var(--muted);
+font-size:.77rem;
+margin-top:5px
+}
+
+input,textarea,select{
+width:100%;
+padding:12px 14px;
+border:1px solid var(--line);
+border-radius:10px;
+background:#080e1c;
+color:var(--text);
+font:inherit;
+outline:none
+}
+
+input:focus,textarea:focus,select:focus{
+border-color:var(--a)
+}
+
+textarea{
+min-height:120px;
+resize:vertical
+}
+
+.upload{
+border:2px dashed #9baaff66;
+border-radius:16px;
+padding:38px 20px;
+text-align:center;
+background:#9baaff08;
+transition:.2s
+}
+
+.upload.drag{
+border-color:var(--b);
+background:#68e1c120
+}
+
+.upload strong{
+display:block;
+font-size:1.15rem
+}
+
+.upload p{
+color:var(--muted);
+font-size:.85rem;
+margin:5px 0 17px
+}
+
+.upload input{display:none}
+
+.images{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+margin-top:18px
+}
+
+.image-item{
+position:relative;
+border:1px solid var(--line);
+border-radius:12px;
+overflow:hidden;
+background:#080e1c
+}
+
+.image-item img{
+width:100%;
+height:125px;
+object-fit:cover;
+display:block
+}
+
+.image-item small{
+display:block;
+padding:8px;
+font-size:.72rem;
+color:var(--muted);
+overflow:hidden;
+white-space:nowrap;
+text-overflow:ellipsis
+}
+
+.remove{
+position:absolute;
+top:6px;
+right:6px;
+border:0;
+border-radius:7px;
+width:27px;
+height:27px;
+background:#e74c4c;
+color:white;
+cursor:pointer
+}
+
+.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:18px
+}
+
+.status{
+padding:13px 15px;
+border:1px solid var(--line);
+border-radius:10px;
+background:#ffffff08;
+color:var(--muted);
+font-size:.87rem;
+margin-top:14px;
+overflow-wrap:anywhere
+}
+
+.status.success{
+color:var(--b);
+border-color:#68e1c155
+}
+
+.status.error{
+color:#ff9292;
+border-color:#ff777755
+}
+
+.progress{
+height:6px;
+background:#ffffff12;
+border-radius:10px;
+overflow:hidden;
+margin-top:14px;
+display:none
+}
+
+.progress div{
+height:100%;
+width:0;
+background:linear-gradient(90deg,var(--a),var(--b));
+transition:width .3s
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px
+}
+
+.result-tabs{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-bottom:18px
+}
+
+.tab{
+padding:9px 15px;
+border:1px solid var(--line);
+border-radius:9px;
+background:#ffffff08;
+color:var(--muted);
+cursor:pointer
+}
+
+.tab.active{
+background:#9baaff22;
+border-color:var(--a);
+color:white
+}
+
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+.editor{
+min-height:320px;
+font:13px/1.65 ui-monospace,monospace
+}
+
+.preview{
+width:100%;
+height:700px;
+border:1px solid var(--line);
+border-radius:12px;
+background:white
+}
+
+.badge{
+display:inline-block;
+padding:4px 10px;
+border-radius:20px;
+background:#68e1c120;
+color:var(--b);
+font-size:.75rem;
+font-weight:800
+}
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px
+}
+
+.info-card{
+padding:15px;
+background:#ffffff08;
+border:1px solid var(--line);
+border-radius:12px
+}
+
+.info-card b{display:block;font-size:1.1rem}
+.info-card span{font-size:.8rem;color:var(--muted)}
+
+footer{
+padding:28px 0;
+color:var(--muted);
+font-size:.87rem;
+border-top:1px solid var(--line)
+}
+
+.foot{
+display:flex;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap
+}
+
+.hidden{display:none!important}
+
+@media(max-width:800px){
+.hero{grid-template-columns:1fr;padding:65px 0}
+.profile{max-width:500px}
+.images{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:580px){
+.wrap{width:calc(100% - 30px)}
+nav{display:none}
+.hero{padding:55px 0}
+.grid,.images{grid-template-columns:1fr 1fr}
+.info-grid{grid-template-columns:1fr}
+section{padding:48px 0}
+.panel{padding:18px}
+.preview{height:580px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="wrap">
+
+<a class="logo" href="https://okanbedir.github.io/">
+OKAN<span>.</span>BEDIR
+</a>
+
+<nav aria-label="Main navigation">
+<a href="https://okanbedir.github.io/">Home</a>
+<a href="#builder">Builder</a>
+<a href="#results">Output</a>
+</nav>
+
+<a class="btn outline" href="https://okanbedir.github.io/">
+Main Website ↗
+</a>
+
+</header>
+
+<main>
+
+<div class="wrap hero">
+
+<div>
+<div class="eyebrow">IMAGE TO HTML STUDIO</div>
+
+<h1>From visual<br><span class="gradient">to digital.</span></h1>
+
+<p class="lead">
+Turn multiple screenshots, photographs and documents into
+structured web content. Extract text, organize information,
+select a visual direction and create a standalone HTML page.
+</p>
+</div>
+
+<aside class="profile">
+<div class="monogram">OB</div>
+<h2>Okan Bedir</h2>
+<p>Digital Solutions &amp; Web Experiences</p>
+
+<div class="facts">
+<div class="fact">
+<b>Multi Upload</b>
+<small>Multiple images</small>
+</div>
+<div class="fact">
+<b>OCR Engine</b>
+<small>Text extraction</small>
+</div>
+<div class="fact">
+<b>SEO</b>
+<small>Metadata generation</small>
+</div>
+<div class="fact">
+<b>HTML</b>
+<small>Ready to publish</small>
+</div>
+</div>
+</aside>
+
+</div>
+
+<section id="builder">
+
+<div class="wrap">
+
+<div class="head">
+<div class="kicker">01 / SOURCE MATERIAL</div>
+<h2 class="title">Upload your images.</h2>
+<p class="intro">
+Upload screenshots, documents, photographs or other visual
+references. The browser will process them locally.
+</p>
+</div>
+
+<div class="panel">
+
+<h3>Image Upload</h3>
+<p class="panel-desc">
+Supported formats: JPG, PNG and WEBP. Maximum 20 images.
+</p>
+
+<div class="upload" id="dropZone">
+
+<strong>Drop your images here</strong>
+
+<p>Or choose multiple files from your device.</p>
+
+<label for="fileInput" class="btn">
++ Select Images
+</label>
+
+<input id="fileInput" type="file"
+accept="image/jpeg,image/png,image/webp" multiple>
+
+</div>
+
+<div class="status" id="imageCount">
+No images selected.
+</div>
+
+<div class="images" id="imageList"></div>
+
+<div class="actions">
+<button class="btn secondary" id="clearImages">
+Clear All
+</button>
+</div>
+
+</div>
+
+<div class="panel">
+
+<div class="kicker">02 / TEXT EXTRACTION</div>
+
+<h3>Read and extract text</h3>
+
+<p class="panel-desc">
+The free OCR engine recognizes printed text in your images.
+English and Turkish recognition are enabled.
+</p>
+
+<div class="info-grid">
+<div class="info-card">
+<b id="fileStat">0</b>
+<span>Images uploaded</span>
+</div>
+<div class="info-card">
+<b id="wordStat">0</b>
+<span>Words extracted</span>
+</div>
+<div class="info-card">
+<b id="charStat">0</b>
+<span>Characters</span>
+</div>
+</div>
+
+<div class="actions">
+<button class="btn" id="ocrBtn" disabled>
+✦ Extract Text from Images
+</button>
+</div>
+
+<div class="status" id="ocrStatus">
+Waiting for images.
+</div>
+
+<div class="progress" id="progress">
+<div id="progressBar"></div>
+</div>
+
+<div class="field" style="margin-top:20px">
+<label for="extractedText">Extracted Content</label>
+<textarea id="extractedText" class="editor"
+placeholder="Recognized text will appear here. You can edit and correct it before generating the page."></textarea>
+<small>Review the OCR results. You can correct spelling errors and reorganize the text.</small>
+</div>
+
+</div>
+
+<div class="panel">
+
+<div class="kicker">03 / CONTENT SETTINGS</div>
+
+<h3>Define your content</h3>
+
+<p class="panel-desc">
+Add context and choose the type of page you want to create.
+</p>
+
+<div class="grid">
+
+<div class="field">
+<label for="language">Content Language</label>
+<select id="language">
+<option value="English">English</option>
+<option value="Turkish">Turkish</option>
+<option value="German">German</option>
+<option value="French">French</option>
+<option value="Spanish">Spanish</option>
+<option value="Italian">Italian</option>
+</select>
+</div>
+
+<div class="field">
+<label for="pageType">Page Type</label>
+<select id="pageType">
+<option value="auto">Automatically determine</option>
+<option value="article">Informative Article</option>
+<option value="product">Product Page</option>
+<option value="business">Business / Corporate</option>
+<option value="technology">Technology</option>
+<option value="history">History / Culture</option>
+<option value="guide">Educational Guide</option>
+<option value="portfolio">Portfolio</option>
+<option value="landing">Landing Page</option>
+</select>
+</div>
+
+<div class="field">
+<label for="titleInput">Page Title</label>
+<input id="titleInput" placeholder="Leave blank for automatic title">
+</div>
+
+<div class="field">
+<label for="keywordsInput">SEO Keywords</label>
+<input id="keywordsInput" placeholder="Keyword 1, keyword 2, keyword 3">
+</div>
+
+</div>
+
+<div class="field">
+<label for="contextInput">Additional Information</label>
+<textarea id="contextInput"
+placeholder="Explain the topic, what the images represent, the intended audience or anything important that cannot be understood from text alone."></textarea>
+</div>
+
+<div class="field">
+<label for="slugInput">Preferred URL Slug</label>
+<input id="slugInput" placeholder="Leave blank for automatic slug">
+</div>
+
+<div class="field">
+<label for="baseUrl">Website URL</label>
+<input id="baseUrl" value="https://okanbedir.github.io">
+<small>Used to generate the canonical URL.</small>
+</div>
+
+</div>
+
+<div class="panel">
+
+<div class="kicker">04 / GENERATION</div>
+
+<h3>Build your web page</h3>
+
+<p class="panel-desc">
+The application will organize the extracted content,
+choose a visual style based on the selected topic and
+image colors, and create a standalone HTML document.
+</p>
+
+<button class="btn" id="generateBtn"
+style="width:100%;padding:16px" disabled>
+✦ Generate SEO-Optimized HTML
+</button>
+
+<div class="status" id="generateStatus">
+Complete image extraction before generating your page.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="results">
+
+<div class="wrap">
+
+<div class="head">
+<div class="kicker">05 / OUTPUT STUDIO</div>
+<h2 class="title">Your generated page.</h2>
+<p class="intro">
+Review your page, edit the source code and download
+the finished HTML file.
+</p>
+</div>
+
+<div class="panel">
+
+<div class="result-tabs">
+
+<button class="tab active" data-tab="previewTab">
+Preview
+</button>
+
+<button class="tab" data-tab="codeTab">
+HTML Source
+</button>
+
+<button class="tab" data-tab="seoTab">
+SEO Information
+</button>
+
+</div>
+
+<div class="tab-content active" id="previewTab">
+
+<iframe class="preview" id="previewFrame"
+title="Generated HTML preview"
+sandbox="allow-scripts"></iframe>
+
+</div>
+
+<div class="tab-content" id="codeTab">
+
+<div class="field">
+<label for="htmlOutput">Generated HTML Source</label>
+<textarea id="htmlOutput" class="editor"
+spellcheck="false"
+placeholder="Your HTML source will appear here."></textarea>
+</div>
+
+<div class="actions">
+<button class="btn secondary" id="copyBtn">
+Copy HTML
+</button>
+
+<button class="btn secondary" id="refreshBtn">
+Refresh Preview
+</button>
+</div>
+
+</div>
+
+<div class="tab-content" id="seoTab">
+
+<div class="field">
+<label>SEO Title</label>
+<input id="seoTitle" readonly>
+</div>
+
+<div class="field">
+<label>Meta Description</label>
+<textarea id="seoDescription" readonly></textarea>
+</div>
+
+<div class="field">
+<label>Canonical URL</label>
+<input id="seoCanonical" readonly>
+</div>
+
+<div class="field">
+<label>Keywords</label>
+<textarea id="seoKeywords" readonly></textarea>
+</div>
+
+</div>
+
+<div class="actions">
+
+<button class="btn" id="downloadBtn" disabled>
+↓ Download HTML
+</button>
+
+<button class="btn secondary" id="copySourceBtn" disabled>
+Copy Source
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+<div class="wrap foot">
+<span>© <span id="year"></span> Okan Bedir. All rights reserved.</span>
+<span>Image to HTML Studio · Digital Solutions</span>
+</div>
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+let files = [];
+let generatedHTML = "";
+let worker = null;
+let extracted = false;
+
+$("year").textContent = new Date().getFullYear();
+
+/* IMAGE MANAGEMENT */
+
+const dropZone = $("dropZone");
+const fileInput = $("fileInput");
+
+fileInput.addEventListener("change",e=>{
+addFiles(e.target.files);
+fileInput.value="";
+});
+
+dropZone.addEventListener("dragover",e=>{
+e.preventDefault();
+dropZone.classList.add("drag");
+});
+
+dropZone.addEventListener("dragleave",()=>{
+dropZone.classList.remove("drag");
+});
+
+dropZone.addEventListener("drop",e=>{
+e.preventDefault();
+dropZone.classList.remove("drag");
+addFiles(e.dataTransfer.files);
+});
+
+function addFiles(list){
+
+const valid = [...list].filter(f=>
+["image/jpeg","image/png","image/webp"].includes(f.type)
+);
+
+for(const file of valid){
+
+if(files.length>=20)break;
+
+if(file.size>15*1024*1024){
+showStatus("File exceeds 15 MB: "+file.name,"error","ocrStatus");
+continue;
+}
+
+files.push({
+file,
+url:URL.createObjectURL(file),
+base64:null,
+color:null,
+text:""
+});
+
+}
+
+renderImages();
+updateStats();
+extracted=false;
+$("ocrBtn").disabled=!files.length;
+$("generateBtn").disabled=true;
+
+}
+
+function renderImages(){
+
+$("imageList").innerHTML="";
+
+files.forEach((item,index)=>{
+
+const card=document.createElement("div");
+card.className="image-item";
+
+const img=document.createElement("img");
+img.src=item.url;
+img.alt=item.file.name;
+
+const name=document.createElement("small");
+name.textContent=item.file.name;
+
+const remove=document.createElement("button");
+remove.className="remove";
+remove.textContent="×";
+
+remove.onclick=()=>{
+URL.revokeObjectURL(item.url);
+files.splice(index,1);
+renderImages();
+updateStats();
+extracted=false;
+$("ocrBtn").disabled=!files.length;
+$("generateBtn").disabled=true;
+};
+
+card.append(img,name,remove);
+$("imageList").appendChild(card);
+
+});
+
+$("imageCount").textContent=files.length+" image(s) selected.";
+
+}
+
+$("clearImages").onclick=()=>{
+
+files.forEach(item=>URL.revokeObjectURL(item.url));
+files=[];
+
+$("imageList").innerHTML="";
+$("imageCount").textContent="No images selected.";
+$("extractedText").value="";
+$("ocrBtn").disabled=true;
+$("generateBtn").disabled=true;
+
+updateStats();
+
+};
+
+function updateStats(){
+
+$("fileStat").textContent=files.length;
+
+const text=$("extractedText").value;
+
+$("wordStat").textContent=
+text.trim()?text.trim().split(/\s+/).length:0;
+
+$("charStat").textContent=text.length;
+
+}
+
+$("extractedText").addEventListener("input",()=>{
+updateStats();
+extracted=true;
+$("generateBtn").disabled=!files.length;
+});
+
+/* STATUS */
+
+function showStatus(message,type="",id="ocrStatus"){
+const el=$(id);
+el.className="status "+type;
+el.textContent=message;
+}
+
+function progress(value){
+$("progress").style.display="block";
+$("progressBar").style.width=value+"%";
+}
+
+/* OCR ENGINE */
+
+async function getWorker(){
+
+if(worker)return worker;
+
+showStatus("Loading OCR engine and language data...");
+
+worker=await Tesseract.createWorker(
+"eng+tur",
+1,
+{
+logger:m=>{
+if(m.status==="recognizing text"){
+showStatus(
+"Recognizing text: "+Math.round(m.progress*100)+"%"
+);
+}
+}
+}
+);
+
+return worker;
+
+}
+
+$("ocrBtn").onclick=async()=>{
+
+if(!files.length)return;
+
+$("ocrBtn").disabled=true;
+$("ocrBtn").textContent="Processing...";
+
+$("extractedText").value="";
+
+try{
+
+const ocr=await getWorker();
+
+let allText="";
+
+for(let i=0;i<files.length;i++){
+
+showStatus(
+"Reading image "+(i+1)+" of "+files.length+": "+
+files[i].file.name
+);
+
+const result=await ocr.recognize(files[i].file);
+
+files[i].text=result.data.text || "";
+
+allText+=
+"\n\n--- IMAGE "+(i+1)+": "+
+files[i].file.name+
+" ---\n\n"+
+files[i].text;
+
+progress((i+1)/files.length*100);
+
+}
+
+$("extractedText").value=allText.trim();
+
+extracted=true;
+
+updateStats();
+
+$("generateBtn").disabled=false;
+
+showStatus(
+"Text extraction completed. Review the text before generating your page.",
+"success"
+);
+
+}catch(error){
+
+console.error(error);
+
+showStatus(
+"Could not initialize or run OCR: "+error.message,
+"error"
+);
+
+}finally{
+
+$("ocrBtn").disabled=false;
+$("ocrBtn").textContent="✦ Extract Text from Images";
+
+}
+
+};
+
+/* UTILITIES */
+
+function esc(value){
+
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[c]);
+
+}
+
+function slugify(value){
+
+return String(value||"")
+.toLowerCase()
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.replace(/[^a-z0-9]+/g,"-")
+.replace(/^-|-$/g,"")
+.slice(0,90);
+
+}
+
+function words(text){
+
+return text.toLowerCase()
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.match(/[a-z0-9]{3,}/g)||[];
+
+}
+
+function unique(arr){
+
+return [...new Set(arr)];
+
+}
+
+/* COLOR EXTRACTION */
+
+function getDominantColor(file){
+
+return new Promise(resolve=>{
+
+const img=new Image();
+
+img.onload=()=>{
+
+try{
+
+const canvas=document.createElement("canvas");
+canvas.width=32;
+canvas.height=32;
+
+const ctx=canvas.getContext("2d",{willReadFrequently:true});
+ctx.drawImage(img,0,0,32,32);
+
+const data=ctx.getImageData(0,0,32,32).data;
+
+let r=0,g=0,b=0,count=0;
+
+for(let i=0;i<data.length;i+=4){
+
+if(data[i+3]<100)continue;
+
+r+=data[i];
+g+=data[i+1];
+b+=data[i+2];
+count++;
+
+}
+
+if(!count){
+resolve("#6478ff");
+return;
+}
+
+r=Math.round(r/count);
+g=Math.round(g/count);
+b=Math.round(b/count);
+
+resolve(
+"#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("")
+);
+
+}catch{
+resolve("#6478ff");
+}
+
+};
+
+img.onerror=()=>resolve("#6478ff");
+img.src=URL.createObjectURL(file);
+
+});
+
+}
+
+function contrastColor(hex){
+
+const n=parseInt(hex.replace("#",""),16);
+
+const r=n>>16;
+const g=(n>>8)&255;
+const b=n&255;
+
+const brightness=(r*299+g*587+b*114)/1000;
+
+return brightness>155?"#111827":"#ffffff";
+
+}
+
+function palette(hex,type){
+
+const palettes={
+
+article:{
+bg:"#101827",panel:"#19283a",text:"#f4f6fa",
+muted:"#b4c1d2",accent:"#8db9e8",secondary:"#75d6c2"
+},
+
+product:{
+bg:"#11151b",panel:"#202a34",text:"#f5f7fa",
+muted:"#bdc6d0",accent:"#d5b16d",secondary:"#f0d8a2"
+},
+
+business:{
+bg:"#111b25",panel:"#1b2b3a",text:"#f4f7fa",
+muted:"#b8c7d4",accent:"#6bb8d6",secondary:"#7ce0c4"
+},
+
+technology:{
+bg:"#0b1020",panel:"#151d35",text:"#f4f7ff",
+muted:"#aab5ca",accent:"#9baaff",secondary:"#68e1c1"
+},
+
+history:{
+bg:"#201b18",panel:"#302720",text:"#f8f0e4",
+muted:"#c8bca9",accent:"#d8a96c",secondary:"#c5c18d"
+},
+
+guide:{
+bg:"#12231e",panel:"#1b332c",text:"#f1faf4",
+muted:"#b5d0c0",accent:"#81c9a2",secondary:"#e1c77c"
+},
+
+portfolio:{
+bg:"#171629",panel:"#252342",text:"#f6f4ff",
+muted:"#bdbbd8",accent:"#b5a2ff",secondary:"#75dfd0"
+},
+
+landing:{
+bg:"#121629",panel:"#202a47",text:"#f5f7ff",
+muted:"#b7c2dc",accent:"#9cafff",secondary:"#7ae0c6"
+}
+
+};
+
+return palettes[type]||palettes.article;
+
+}
+
+/* CONTENT ORGANIZATION */
+
+function detectType(text){
+
+const t=text.toLowerCase();
+
+const groups={
+
+technology:[
+"software","technology","computer","digital","artificial intelligence",
+"technology","teknoloji","yazilim","yazılım","bilgisayar","yapay zeka"
+],
+
+history:[
+"history","historical","century","ancient","empire","war",
+"tarih","tarihi","imparatorluk","osmanli","osmanlı","antik"
+],
+
+product:[
+"price","product","model","specification","features","warranty",
+"fiyat","ürün","urun","model","özellik","ozellik","garanti"
+],
+
+business:[
+"company","business","service","corporate","organization",
+"şirket","sirket","firma","hizmet","kurumsal"
+],
+
+guide:[
+"how to","guide","steps","instructions","tutorial",
+"nasıl","rehber","adım","adim","kullanım","kullanim"
+]
+
+};
+
+let best="article";
+let max=0;
+
+for(const [type,terms] of Object.entries(groups)){
+
+let score=0;
+
+for(const term of terms){
+if(t.includes(term))score++;
+}
+
+if(score>max){
+max=score;
+best=type;
+}
+
+}
+
+return best;
+
+}
+
+function buildSections(text){
+
+const lines=text
+.split(/\n/)
+.map(line=>line.trim())
+.filter(Boolean);
+
+const clean=[];
+
+lines.forEach(line=>{
+
+if(/^[-_=*]{3,}$/.test(line))return;
+
+if(clean.length && clean[clean.length-1]===line)return;
+
+clean.push(line);
+
+});
+
+const sections=[];
+let current={
+heading:"Key Information",
+paragraphs:[],
+bullets:[]
+};
+
+function save(){
+
+if(current.paragraphs.length||current.bullets.length){
+sections.push(current);
+}
+
+}
+
+clean.forEach(line=>{
+
+const isHeading=
+line.length<90 &&
+line.length>2 &&
+(
+line===line.toUpperCase() ||
+/^\d+[\.\):\-]\s/.test(line) ||
+/^[A-ZÇĞİÖŞÜ][^.!?]{2,65}:$/.test(line)
+);
+
+const isBullet=/^[-•●▪]\s*/.test(line);
+
+if(isHeading){
+
+save();
+
+current={
+heading:line.replace(/^\d+[\.\):\-]\s*/,"").replace(/:$/,""),
+paragraphs:[],
+bullets:[]
+};
+
+}else if(isBullet){
+
+current.bullets.push(line.replace(/^[-•●▪]\s*/,""));
+
+}else{
+
+current.paragraphs.push(line);
+
+}
+
+});
+
+save();
+
+if(!sections.length){
+sections.push({
+heading:"Overview",
+paragraphs:[text],
+bullets:[]
+});
+}
+
+return sections;
+
+}
+
+/* GENERATE PAGE */
+
+async function generatePage(){
+
+const text=$("extractedText").value.trim();
+const context=$("contextInput").value.trim();
+
+if(!files.length){
+showStatus("Upload at least one image.","error","generateStatus");
+return;
+}
+
+if(!text&&!context){
+showStatus("There is no extracted text or additional context.","error","generateStatus");
+return;
+}
+
+const btn=$("generateBtn");
+btn.disabled=true;
+btn.textContent="Creating page...";
+
+try{
+
+const type=$("pageType").value==="auto"
+?detectType(text+" "+context)
+:$("pageType").value;
+
+const title=$("titleInput").value.trim()||
+findTitle(text)||"Insights and Information";
+
+const description=makeDescription(text,context,title);
+
+const slug=slugify($("slugInput").value||title);
+
+const base=$("baseUrl").value.trim().replace(/\/+$/,"");
+
+let canonical="";
+
+try{
+canonical=new URL(base+"/"+slug+".html").href;
+}catch{}
+
+const keywordList=$("keywordsInput").value.trim()
+.split(",")
+.map(x=>x.trim())
+.filter(Boolean);
+
+const keywords=unique([
+...keywordList,
+...words(title).slice(0,5),
+...words(context).slice(0,5)
+]).slice(0,12);
+
+const sections=buildSections(text);
+
+const lang=$("language").value;
+
+const langCode={
+English:"en",
+Turkish:"tr",
+German:"de",
+French:"fr",
+Spanish:"es",
+Italian:"it"
+}[lang]||"en";
+
+const color=await getDominantColor(files[0].file);
+
+const theme=palette(color,type);
+
+const images=[];
+
+for(const item of files){
+
+const data=await new Promise((resolve,reject)=>{
+
+const reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.onerror=reject;
+reader.readAsDataURL(item.file);
+
+});
+
+images.push({
+data,
+name:item.file.name
+});
+
+}
+
+generatedHTML=createHTML({
+title,
+description,
+canonical,
+keywords,
+sections,
+context,
+images,
+theme,
+type,
+lang,
+langCode
+});
+
+$("htmlOutput").value=generatedHTML;
+
+$("seoTitle").value=title;
+$("seoDescription").value=description;
+$("seoCanonical").value=canonical;
+$("seoKeywords").value=keywords.join(", ");
+
+refreshPreview();
+
+$("downloadBtn").disabled=false;
+$("copySourceBtn").disabled=false;
+
+showStatus(
+"Your standalone HTML page has been created successfully.",
+"success",
+"generateStatus"
+);
+
+document.querySelector('[data-tab="previewTab"]').click();
+
+$("results").scrollIntoView({behavior:"smooth"});
+
+}catch(error){
+
+console.error(error);
+
+showStatus(error.message,"error","generateStatus");
+
+}finally{
+
+btn.disabled=false;
+btn.textContent="✦ Generate SEO-Optimized HTML";
+
+}
+
+}
+
+function findTitle(text){
+
+const lines=text.split("\n")
+.map(x=>x.trim())
+.filter(x=>x.length>5&&x.length<100);
+
+if(!lines.length)return "";
+
+return lines[0].replace(/^[#\d.\-\s]+/,"");
+
+}
+
+function makeDescription(text,context,title){
+
+const source=(context+" "+text)
+.replace(/\s+/g," ")
+.trim();
+
+let desc=source.slice(0,220);
+
+if(desc.length>155){
+desc=desc.slice(0,155).replace(/\s+\S*$/,"");
+}
+
+return desc||"Explore "+title+" in this detailed resource.";
+
+}
+
+/* FINAL HTML */
+
+function createHTML(d){
+
+const t=d.theme;
+
+const sections=d.sections.map(section=>{
+
+const paragraphs=section.paragraphs
+.map(p=>`<p>${esc(p)}</p>`).join("");
+
+const bullets=section.bullets.length
+?`<ul>${section.bullets.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`
+:"";
+
+return `
+<section class="content-section">
+<h2>${esc(section.heading)}</h2>
+${paragraphs}
+${bullets}
+</section>`;
+
+}).join("");
+
+const gallery=d.images.map((img,i)=>`
+<figure>
+<img src="${img.data}" alt="${esc(d.title)} - Image ${i+1}" loading="lazy">
+<figcaption>${esc(img.name)}</figcaption>
+</figure>
+`).join("");
+
+const schema={
+"@context":"https://schema.org",
+"@type":"Article",
+"headline":d.title,
+"description":d.description,
+"inLanguage":d.langCode,
+"author":{
+"@type":"Person",
+"name":"Okan Bedir",
+"url":"https://okanbedir.github.io/"
+},
+"publisher":{
+"@type":"Person",
+"name":"Okan Bedir"
+}
+};
+
+const json=JSON.stringify(schema).replace(/</g,"\\u003c");
+
+return `<!doctype html>
+<html lang="${d.langCode}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="${t.bg}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<title>${esc(d.title)}</title>
+<meta name="description" content="${esc(d.description)}">
+<meta name="keywords" content="${esc(d.keywords.join(", "))}">
+<meta name="author" content="Okan Bedir">
+
+${d.canonical?`<link rel="canonical" href="${esc(d.canonical)}">`:""}
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Okan Bedir">
+<meta property="og:title" content="${esc(d.title)}">
+<meta property="og:description" content="${esc(d.description)}">
+${d.canonical?`<meta property="og:url" content="${esc(d.canonical)}">`:""}
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${esc(d.title)}">
+<meta name="twitter:description" content="${esc(d.description)}">
+
+<script type="application/ld+json">
+${json}
+<\/script>
+
+<style>
+:root{
+--bg:${t.bg};
+--panel:${t.panel};
+--text:${t.text};
+--muted:${t.muted};
+--accent:${t.accent};
+--secondary:${t.secondary};
+--line:#ffffff20;
+--width:1080px
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+background:radial-gradient(ellipse at 80% 0%,${t.accent}20,transparent 40%),var(--bg);
+color:var(--text);
+font:16px/1.8 Inter,system-ui,-apple-system,"Segoe UI",sans-serif
+}
+
+a{color:var(--accent)}
+.wrap{width:min(var(--width),calc(100% - 40px));margin:auto}
+
+header{
+min-height:75px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--line)
+}
+
+.logo{
+font-weight:900;
+letter-spacing:.04em;
+text-decoration:none;
+color:var(--text)
+}
+
+.logo span{color:var(--accent)}
+
+nav{
+color:var(--muted);
+font-size:.9rem
+}
+
+.hero{
+padding:90px 0 65px
+}
+
+.eyebrow{
+color:var(--secondary);
+font-size:.78rem;
+font-weight:850;
+letter-spacing:.15em;
+text-transform:uppercase
+}
+
+h1{
+font-size:clamp(2.7rem,7vw,5rem);
+line-height:1.06;
+letter-spacing:-.06em;
+margin:18px 0
+}
+
+.lead{
+color:var(--muted);
+font-size:1.15rem;
+max-width:820px
+}
+
+.meta{
+margin-top:25px;
+color:var(--muted);
+font-size:.84rem
+}
+
+.content-section{
+padding:38px 0;
+border-top:1px solid var(--line)
+}
+
+h2{
+font-size:clamp(1.7rem,4vw,2.5rem);
+line-height:1.2;
+letter-spacing:-.04em;
+margin:0 0 20px
+}
+
+p{color:var(--muted);margin:0 0 18px}
+
+ul{
+padding-left:24px;
+color:var(--muted)
+}
+
+li{padding:5px 0}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px
+}
+
+figure{
+margin:0;
+padding:12px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:16px;
+overflow:hidden
+}
+
+figure img{
+width:100%;
+height:auto;
+display:block;
+border-radius:10px
+}
+
+figcaption{
+font-size:.8rem;
+color:var(--muted);
+padding:9px 2px 0
+}
+
+.context{
+padding:28px;
+border:1px solid var(--accent);
+border-radius:17px;
+background:var(--panel)
+}
+
+footer{
+padding:30px 0;
+border-top:1px solid var(--line);
+color:var(--muted);
+font-size:.85rem
+}
+
+footer a{text-decoration:none}
+
+@media(max-width:600px){
+.wrap{width:calc(100% - 30px)}
+.hero{padding:60px 0 45px}
+.gallery{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header class="wrap">
+<a class="logo" href="https://okanbedir.github.io/">OKAN<span>.</span>BEDIR</a>
+<nav>Digital Content &amp; Insights</nav>
+</header>
+
+<main>
+
+<article class="wrap">
+
+<div class="hero">
+
+<div class="eyebrow">${esc(d.type)} · CONTENT &amp; INSIGHTS</div>
+
+<h1>${esc(d.title)}</h1>
+
+<p class="lead">${esc(d.description)}</p>
+
+<div class="meta">
+Published by Okan Bedir · ${esc(d.lang)}
+</div>
+
+</div>
+
+${d.context?`
+<section class="content-section">
+<h2>Introduction</h2>
+<p>${esc(d.context)}</p>
+</section>`:""}
+
+${sections}
+
+<section class="content-section">
+<h2>Visual References</h2>
+<div class="gallery">
+${gallery}
+</div>
+</section>
+
+</article>
+
+</main>
+
+<footer>
+<div class="wrap">
+© ${new Date().getFullYear()} Okan Bedir. All rights reserved.
+<br>
+<a href="https://okanbedir.github.io/">okanbedir.github.io</a>
+</div>
+</footer>
+
+</body>
+</html>`;
+
+}
+
+/* PREVIEW */
+
+function refreshPreview(){
+
+const code=$("htmlOutput").value;
+
+if(!code)return;
+
+$("previewFrame").srcdoc=code;
+
+}
+
+$("refreshBtn").onclick=refreshPreview;
+
+/* TABS */
+
+document.querySelectorAll(".tab").forEach(tab=>{
+
+tab.onclick=()=>{
+
+document.querySelectorAll(".tab").forEach(x=>
+x.classList.remove("active")
+);
+
+document.querySelectorAll(".tab-content").forEach(x=>
+x.classList.remove("active")
+);
+
+tab.classList.add("active");
+$(tab.dataset.tab).classList.add("active");
+
+};
+
+});
+
+/* DOWNLOAD */
+
+$("downloadBtn").onclick=()=>{
+
+const html=$("htmlOutput").value;
+
+if(!html)return;
+
+const blob=new Blob([html],{
+type:"text/html;charset=utf-8"
+});
+
+const url=URL.createObjectURL(blob);
+
+const a=document.createElement("a");
+a.href=url;
+a.download=slugify($("titleInput").value||"generated-page")+".html";
+a.click();
+
+setTimeout(()=>URL.revokeObjectURL(url),1500);
+
+};
+
+/* COPY */
+
+async function copySource(){
+
+try{
+
+await navigator.clipboard.writeText($("htmlOutput").value);
+
+showStatus(
+"HTML copied successfully.",
+"success",
+"generateStatus"
+);
+
+}catch{
+
+$("htmlOutput").select();
+document.execCommand("copy");
+
+showStatus(
+"HTML copied.",
+"success",
+"generateStatus"
+);
+
+}
+
+}
+
+$("copyBtn").onclick=copySource;
+$("copySourceBtn").onclick=copySource;
+
+/* GENERATE */
+
+$("generateBtn").onclick=generatePage;
+
+</script>
+
+</body>
+</html>
