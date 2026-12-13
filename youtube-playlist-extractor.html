@@ -18,6 +18,7 @@
 <meta property="og:description" content="Extract video IDs, titles and links from YouTube playlists. Free and easy to use.">
 <meta property="og:url" content="https://okanbedir.github.io/youtube-playlist-extractor.html">
 <meta property="og:site_name" content="Okan Bedir">
+
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="YouTube Playlist Extractor">
 <meta name="twitter:description" content="Extract YouTube playlist video IDs and links for free.">
@@ -168,13 +169,6 @@ input{
 input:focus{
   border-color:var(--a);
   box-shadow:0 0 0 3px #9baaff18;
-}
-
-.input-group{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-  margin-bottom:15px;
 }
 
 .actions{
@@ -419,7 +413,6 @@ footer .wrap{
 }
 
 @media(max-width:700px){
-  .input-group{grid-template-columns:1fr}
   .info-grid{grid-template-columns:1fr}
 }
 
@@ -447,167 +440,152 @@ footer .wrap{
 
 <main class="wrap">
 
-  <section class="hero">
-    <div class="eyebrow">Free Online Tool</div>
-    <h1>YouTube Playlist<br><span class="gradient">Extractor</span></h1>
-    <p>
-      Extract video IDs, titles and direct links from YouTube playlists.
-      Copy your results or export them to CSV and TXT.
-    </p>
-  </section>
+<section class="hero">
+  <div class="eyebrow">Free Online Tool</div>
+  <h1>YouTube Playlist<br><span class="gradient">Extractor</span></h1>
+  <p>
+    Extract video IDs, titles and direct links from YouTube playlists.
+    Copy your results or export them to CSV and TXT.
+  </p>
+</section>
 
-  <section class="panel">
+<section class="panel">
 
-    <h2>Extract Playlist Videos</h2>
-    <p class="description">
-      Enter your YouTube Data API v3 key and paste a playlist URL.
-      The tool retrieves all available playlist pages automatically.
-    </p>
+  <h2>Extract Playlist Videos</h2>
+  <p class="description">
+    Paste a YouTube playlist URL below.
+    The tool automatically retrieves all available playlist videos.
+  </p>
 
-    <div class="input-group">
+  <div>
+    <label for="playlistUrl">YouTube Playlist URL</label>
+    <input
+      type="url"
+      id="playlistUrl"
+      placeholder="https://www.youtube.com/playlist?list=..."
+      autocomplete="url"
+    >
+  </div>
 
+  <div class="actions">
+    <button id="extractBtn" type="button">Extract Videos →</button>
+    <button class="secondary" id="clearBtn" type="button">Clear</button>
+  </div>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <div id="progress" class="progress">
+    <div id="progressBar" class="progress-bar"></div>
+  </div>
+
+  <p class="note">
+    No API key or account is required from visitors.
+    Playlist data is retrieved directly from Google's YouTube Data API.
+  </p>
+
+</section>
+
+<section id="results" class="results">
+
+  <div class="stats">
+
+    <div class="stat">
+      <strong id="totalCount">0</strong>
+      <span>Total Videos</span>
+    </div>
+
+    <div class="stat">
+      <strong id="visibleCount">0</strong>
+      <span>Visible Results</span>
+    </div>
+
+    <div class="stat">
+      <strong id="pageCount">0</strong>
+      <span>API Pages</span>
+    </div>
+
+  </div>
+
+  <div class="panel">
+
+    <div class="result-top">
       <div>
-        <label for="apiKey">YouTube Data API v3 Key</label>
-        <input
-          type="password"
-          id="apiKey"
-          placeholder="Enter your API key"
-          autocomplete="off"
-          spellcheck="false"
-        >
+        <h2>Playlist Results</h2>
+        <p id="playlistInfo">Extracted video list</p>
       </div>
-
-      <div>
-        <label for="playlistUrl">YouTube Playlist URL</label>
-        <input
-          type="url"
-          id="playlistUrl"
-          placeholder="https://www.youtube.com/playlist?list=..."
-          autocomplete="url"
-        >
-      </div>
-
     </div>
 
-    <div class="actions">
-      <button id="extractBtn" type="button">Extract Videos →</button>
-      <button class="secondary" id="clearBtn" type="button">Clear</button>
+    <div class="actions" style="margin-bottom:18px">
+      <button type="button" id="copyIdsBtn">Copy All IDs</button>
+      <button type="button" id="copyLinksBtn" class="secondary">Copy All Links</button>
+      <button type="button" id="copyTitlesBtn" class="secondary">Copy All Titles</button>
+      <button type="button" id="csvBtn" class="secondary">Export CSV</button>
+      <button type="button" id="txtBtn" class="secondary">Export TXT</button>
     </div>
 
-    <div id="status" class="status" role="status" aria-live="polite"></div>
-
-    <div id="progress" class="progress">
-      <div id="progressBar" class="progress-bar"></div>
+    <div class="filters">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search video titles or IDs..."
+        aria-label="Search videos"
+      >
+      <button type="button" id="resetSearchBtn" class="secondary">Reset Search</button>
     </div>
 
-    <p class="note">
-      Your API key is used directly in your browser and is not stored on our server.
-      Do not use an unrestricted API key.
-    </p>
+    <div id="videoList" class="video-list"></div>
 
-  </section>
+  </div>
 
-  <section id="results" class="results">
+</section>
 
-    <div class="stats">
+<section class="panel">
 
-      <div class="stat">
-        <strong id="totalCount">0</strong>
-        <span>Total Videos</span>
-      </div>
+  <h2>How It Works</h2>
+  <p class="description">Extract your playlist in three simple steps.</p>
 
-      <div class="stat">
-        <strong id="visibleCount">0</strong>
-        <span>Visible Results</span>
-      </div>
+  <div class="info-grid">
 
-      <div class="stat">
-        <strong id="pageCount">0</strong>
-        <span>API Pages</span>
-      </div>
-
+    <div class="info-card">
+      <strong>01. Paste Playlist</strong>
+      <p>Enter a YouTube playlist URL containing a playlist ID.</p>
     </div>
 
-    <div class="panel">
-
-      <div class="result-top">
-        <div>
-          <h2>Playlist Results</h2>
-          <p id="playlistInfo">Extracted video list</p>
-        </div>
-      </div>
-
-      <div class="actions" style="margin-bottom:18px">
-        <button type="button" id="copyIdsBtn">Copy All IDs</button>
-        <button type="button" id="copyLinksBtn" class="secondary">Copy All Links</button>
-        <button type="button" id="copyTitlesBtn" class="secondary">Copy All Titles</button>
-        <button type="button" id="csvBtn" class="secondary">Export CSV</button>
-        <button type="button" id="txtBtn" class="secondary">Export TXT</button>
-      </div>
-
-      <div class="filters">
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="Search video titles or IDs..."
-          aria-label="Search videos"
-        >
-        <button type="button" id="resetSearchBtn" class="secondary">Reset Search</button>
-      </div>
-
-      <div id="videoList" class="video-list"></div>
-
+    <div class="info-card">
+      <strong>02. Extract Videos</strong>
+      <p>The tool automatically retrieves all available playlist pages.</p>
     </div>
 
-  </section>
-
-  <section class="panel">
-
-    <h2>How It Works</h2>
-    <p class="description">Extract your playlist in three simple steps.</p>
-
-    <div class="info-grid">
-
-      <div class="info-card">
-        <strong>01. Enter API Key</strong>
-        <p>Provide your restricted YouTube Data API v3 key.</p>
-      </div>
-
-      <div class="info-card">
-        <strong>02. Paste Playlist</strong>
-        <p>Enter a YouTube playlist URL containing a playlist ID.</p>
-      </div>
-
-      <div class="info-card">
-        <strong>03. Export Results</strong>
-        <p>Copy video IDs and links or download your results.</p>
-      </div>
-
+    <div class="info-card">
+      <strong>03. Export Results</strong>
+      <p>Copy video IDs and links or download your results as CSV or TXT.</p>
     </div>
 
-    <p class="note">
-      This tool works with publicly accessible playlists. Private playlists
-      require authorized access and are not supported by this version.
-    </p>
+  </div>
 
-  </section>
+  <p class="note">
+    This tool works with publicly accessible playlists.
+    Private playlists require authorized access and are not supported by this version.
+  </p>
 
-  <section class="panel">
+</section>
 
-    <h2>Privacy &amp; API Usage</h2>
+<section class="panel">
 
-    <p class="description">
-      Playlist information is retrieved directly from Google's YouTube Data API.
-      Your API key and playlist URL are sent to Google to process your request.
-      This website does not upload or store your playlist data on its own server.
-    </p>
+  <h2>Privacy &amp; API Usage</h2>
 
-    <p class="note">
-      API usage is subject to Google's quotas and terms.
-      An API key is required. This tool does not bypass YouTube's access restrictions.
-    </p>
+  <p class="description">
+    Playlist information is retrieved directly from Google's YouTube Data API.
+    Your playlist URL is sent to Google to process your request.
+    This website does not upload or store your playlist data on its own server.
+  </p>
 
-  </section>
+  <p class="note">
+    API usage is subject to Google's quotas and terms.
+    This tool does not bypass YouTube's access restrictions.
+  </p>
+
+</section>
 
 </main>
 
@@ -621,10 +599,18 @@ footer .wrap{
 <script>
 "use strict";
 
+/*
+  PUBLIC CLIENT-SIDE API KEY
+  Restrict this key in Google Cloud Console.
+  API restriction: YouTube Data API v3
+  Website restriction: https://okanbedir.github.io/*
+*/
+
+const API_KEY = "AIzaSyABmyIGArNYOvXohCSyD4icBY5ifCP-CXc";
+
 const API_BASE = "https://www.googleapis.com/youtube/v3/playlistItems";
 
 const elements = {
-  apiKey: document.getElementById("apiKey"),
   playlistUrl: document.getElementById("playlistUrl"),
   extractBtn: document.getElementById("extractBtn"),
   clearBtn: document.getElementById("clearBtn"),
@@ -677,14 +663,16 @@ function extractPlaylistId(url) {
     const parsed = new URL(url.trim());
     const host = parsed.hostname.toLowerCase();
 
-    if (
-      host !== "youtube.com" &&
-      host !== "www.youtube.com" &&
-      host !== "m.youtube.com" &&
-      host !== "music.youtube.com" &&
-      host !== "youtube-nocookie.com" &&
-      host !== "www.youtube-nocookie.com"
-    ) {
+    const allowedHosts = [
+      "youtube.com",
+      "www.youtube.com",
+      "m.youtube.com",
+      "music.youtube.com",
+      "youtube-nocookie.com",
+      "www.youtube-nocookie.com"
+    ];
+
+    if (!allowedHosts.includes(host)) {
       return null;
     }
 
@@ -728,23 +716,23 @@ function getErrorMessage(data, responseStatus) {
     : "";
 
   if (reason === "keyInvalid") {
-    return "The API key is invalid. Check your YouTube Data API v3 key.";
+    return "The API key is invalid. Please contact the website administrator.";
   }
 
   if (reason === "quotaExceeded" || reason === "dailyLimitExceeded") {
-    return "Your Google API quota has been exceeded. Please try again after the quota resets.";
+    return "The YouTube API quota has been exceeded. Please try again later.";
   }
 
   if (reason === "accessNotConfigured") {
-    return "YouTube Data API v3 is not enabled for this Google Cloud project.";
+    return "YouTube Data API v3 is not enabled for this project.";
   }
 
   if (reason === "forbidden") {
-    return "Access denied. Check your API key restrictions and playlist access.";
+    return "Access denied. The API key restrictions or playlist permissions may be incorrect.";
   }
 
   if (responseStatus === 403) {
-    return "Google denied this request. Check API restrictions, quota and playlist permissions.";
+    return "Google denied this request. The API quota or key restrictions may be the cause.";
   }
 
   if (responseStatus === 404) {
@@ -758,14 +746,14 @@ function getErrorMessage(data, responseStatus) {
   return "An unexpected API error occurred. Please try again.";
 }
 
-async function fetchPlaylistPage(apiKey, playlistId, pageToken) {
+async function fetchPlaylistPage(playlistId, pageToken) {
 
   const params = new URLSearchParams({
     part: "snippet",
     maxResults: "50",
     playlistId: playlistId,
-    key: apiKey,
-    fields: "nextPageToken,pageInfo(totalResults),items(snippet(title,resourceId/videoId,thumbnails/medium/url,thumbnails/default/url,channelTitle,publishedAt))"
+    key: API_KEY,
+    fields: "nextPageToken,pageInfo(totalResults),items(snippet(title,resourceId/videoId,thumbnails,channelTitle,publishedAt))"
   });
 
   if (pageToken) {
@@ -789,7 +777,7 @@ async function fetchPlaylistPage(apiKey, playlistId, pageToken) {
   return data;
 }
 
-async function fetchAllVideos(apiKey, playlistId) {
+async function fetchAllVideos(playlistId) {
 
   const allVideos = [];
   let pageToken = "";
@@ -805,7 +793,6 @@ async function fetchAllVideos(apiKey, playlistId) {
     );
 
     const data = await fetchPlaylistPage(
-      apiKey,
       playlistId,
       pageToken
     );
@@ -1028,14 +1015,7 @@ async function startExtraction() {
 
   if (isLoading) return;
 
-  const apiKey = elements.apiKey.value.trim();
   const playlistUrl = elements.playlistUrl.value.trim();
-
-  if (!apiKey) {
-    showStatus("Please enter your YouTube Data API v3 key.", "error");
-    elements.apiKey.focus();
-    return;
-  }
 
   const playlistId = extractPlaylistId(playlistUrl);
 
@@ -1063,7 +1043,7 @@ async function startExtraction() {
 
     showStatus("Connecting to YouTube Data API...", "");
 
-    const result = await fetchAllVideos(apiKey, playlistId);
+    const result = await fetchAllVideos(playlistId);
 
     videos = result.videos;
     apiPages = result.pages;
@@ -1112,7 +1092,6 @@ function clearAll() {
 
   if (isLoading) return;
 
-  elements.apiKey.value = "";
   elements.playlistUrl.value = "";
   elements.searchInput.value = "";
 
@@ -1131,10 +1110,6 @@ elements.extractBtn.addEventListener("click", startExtraction);
 elements.clearBtn.addEventListener("click", clearAll);
 
 elements.playlistUrl.addEventListener("keydown", event => {
-  if (event.key === "Enter") startExtraction();
-});
-
-elements.apiKey.addEventListener("keydown", event => {
   if (event.key === "Enter") startExtraction();
 });
 
