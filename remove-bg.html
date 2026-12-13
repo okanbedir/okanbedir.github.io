@@ -7,14 +7,10 @@
 <meta name="theme-color" content="#0b1020">
 
 <title>Free AI Background Remover Online | Remove BG – Okan Bedir</title>
-
 <meta name="description" content="Remove image backgrounds online for free with AI or classic color removal. Create transparent PNG images directly in your browser. No uploads, no account required.">
-
 <meta name="keywords" content="free background remover, AI background remover, remove background online, transparent PNG, image background eraser, portrait background removal, online image editor">
-
 <meta name="author" content="Okan Bedir">
 <meta name="robots" content="index,follow,max-image-preview:large">
-
 <link rel="canonical" href="https://okanbedir.github.io/remove-bg.html">
 
 <meta property="og:type" content="website">
@@ -102,35 +98,23 @@
 
 *{box-sizing:border-box}
 
-html{
-  scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth}
 
 body{
   margin:0;
-  background:
-    radial-gradient(ellipse at 75% 0%,#6478ff20,transparent 35%),
-    var(--bg);
+  background:radial-gradient(ellipse at 75% 0%,#6478ff20,transparent 35%),var(--bg);
   color:var(--text);
   font-family:Inter,system-ui,sans-serif;
   line-height:1.6;
 }
 
-button,input,select{
-  font:inherit;
-}
-
-a{
-  color:inherit;
-  text-decoration:none;
-}
+button,input,select{font:inherit}
+a{color:inherit;text-decoration:none}
 
 .wrap{
   width:min(var(--w),calc(100% - 36px));
   margin:auto;
 }
-
-/* HEADER */
 
 header{
   min-height:75px;
@@ -148,15 +132,8 @@ header{
 }
 
 .logo span{color:var(--a)}
-
-.nav-link{
-  color:var(--muted);
-  font-size:.9rem;
-}
-
+.nav-link{color:var(--muted);font-size:.9rem}
 .nav-link:hover{color:white}
-
-/* HERO */
 
 .hero{
   padding:55px 0 35px;
@@ -190,8 +167,6 @@ h1{
   margin:0 auto;
   color:var(--muted);
 }
-
-/* TOOL */
 
 .tool{
   margin:20px auto 60px;
@@ -238,6 +213,7 @@ h1{
 }
 
 .upload{
+  display:block;
   border:2px dashed #9baaff65;
   border-radius:16px;
   padding:35px 20px;
@@ -252,31 +228,17 @@ h1{
   background:#68e1c10c;
 }
 
-.upload-icon{
-  font-size:2.5rem;
-  margin-bottom:8px;
-}
-
-.upload h3{
-  margin:0 0 5px;
-  font-size:1.15rem;
-}
-
-.upload p{
-  margin:0;
-  color:var(--muted);
-  font-size:.85rem;
-}
-
+.upload-icon{font-size:2.5rem;margin-bottom:8px}
+.upload h3{margin:0 0 5px;font-size:1.15rem}
+.upload p{margin:0;color:var(--muted);font-size:.85rem}
 .upload input{display:none}
 
 .file-info{
   color:var(--muted);
   font-size:.8rem;
   margin-top:10px;
+  overflow-wrap:anywhere;
 }
-
-/* SETTINGS */
 
 .settings{
   margin-top:20px;
@@ -286,10 +248,7 @@ h1{
   background:#ffffff05;
 }
 
-.settings h3{
-  margin:0 0 14px;
-  font-size:1rem;
-}
+.settings h3{margin:0 0 14px;font-size:1rem}
 
 .setting-row{
   display:grid;
@@ -297,9 +256,7 @@ h1{
   gap:18px;
 }
 
-.field{
-  margin-bottom:14px;
-}
+.field{margin-bottom:14px}
 
 .field label{
   display:block;
@@ -329,13 +286,7 @@ h1{
   font-weight:700;
 }
 
-.hint{
-  color:var(--muted);
-  font-size:.78rem;
-  margin:8px 0 0;
-}
-
-/* BUTTONS */
+.hint{color:var(--muted);font-size:.78rem;margin:8px 0 0}
 
 .btn{
   display:inline-flex;
@@ -351,12 +302,7 @@ h1{
 }
 
 .btn:hover{transform:translateY(-1px)}
-
-.btn:disabled{
-  opacity:.45;
-  cursor:not-allowed;
-  transform:none;
-}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 
 .btn-primary{
   color:#101528;
@@ -383,8 +329,6 @@ h1{
   gap:10px;
 }
 
-/* STATUS */
-
 .status{
   display:none;
   margin-top:18px;
@@ -393,14 +337,11 @@ h1{
   background:#9baaff12;
   color:var(--text);
   font-size:.87rem;
+  overflow-wrap:anywhere;
 }
 
 .status.show{display:block}
-
-.status.error{
-  color:#ffb1b1;
-  background:#ff818112;
-}
+.status.error{color:#ffb1b1;background:#ff818112}
 
 .progress{
   width:100%;
@@ -418,13 +359,7 @@ h1{
   transition:width .3s;
 }
 
-/* RESULTS */
-
-.results{
-  display:none;
-  margin-top:27px;
-}
-
+.results{display:none;margin-top:27px}
 .results.show{display:block}
 
 .results-title{
@@ -435,10 +370,7 @@ h1{
   margin-bottom:15px;
 }
 
-.results-title h3{
-  margin:0;
-  font-size:1.15rem;
-}
+.results-title h3{margin:0;font-size:1.15rem}
 
 .result-grid{
   display:grid;
@@ -446,9 +378,7 @@ h1{
   gap:14px;
 }
 
-.result-box{
-  min-width:0;
-}
+.result-box{min-width:0}
 
 .result-label{
   color:var(--muted);
@@ -483,14 +413,13 @@ h1{
   display:block;
 }
 
-.preview-bg{
-  transition:background .2s;
-}
+.preview-bg{transition:background .2s}
 
 .preview-controls{
   display:flex;
   gap:7px;
   flex-wrap:wrap;
+  align-items:center;
   margin-top:10px;
 }
 
@@ -517,8 +446,6 @@ h1{
   background:transparent;
 }
 
-/* INFO */
-
 .info{
   margin-top:24px;
   padding:18px;
@@ -527,28 +454,15 @@ h1{
   border-radius:13px;
 }
 
-.info h3{
-  margin:0 0 7px;
-  font-size:.98rem;
-}
-
-.info p{
-  color:var(--muted);
-  font-size:.85rem;
-  margin:0;
-}
-
-/* CONTENT */
+.info h3{margin:0 0 7px;font-size:.98rem}
+.info p{color:var(--muted);font-size:.85rem;margin:0}
 
 section.content{
   padding:55px 0;
   border-top:1px solid var(--line);
 }
 
-.content-head{
-  max-width:700px;
-  margin-bottom:25px;
-}
+.content-head{max-width:700px;margin-bottom:25px}
 
 .content-head h2{
   font-size:clamp(1.8rem,4vw,2.6rem);
@@ -557,10 +471,7 @@ section.content{
   margin:10px 0;
 }
 
-.content-head p{
-  color:var(--muted);
-  margin:0;
-}
+.content-head p{color:var(--muted);margin:0}
 
 .cards{
   display:grid;
@@ -575,20 +486,9 @@ section.content{
   border-radius:14px;
 }
 
-.card .icon{
-  font-size:1.5rem;
-}
-
-.card h3{
-  font-size:1rem;
-  margin:10px 0 6px;
-}
-
-.card p{
-  font-size:.88rem;
-  color:var(--muted);
-  margin:0;
-}
+.card .icon{font-size:1.5rem}
+.card h3{font-size:1rem;margin:10px 0 6px}
+.card p{font-size:.88rem;color:var(--muted);margin:0}
 
 .steps{
   display:grid;
@@ -603,27 +503,11 @@ section.content{
   border-radius:0 0 12px 12px;
 }
 
-.step b{
-  color:var(--b);
-  font-size:.78rem;
-}
+.step b{color:var(--b);font-size:.78rem}
+.step h3{font-size:.98rem;margin:8px 0 4px}
+.step p{color:var(--muted);font-size:.84rem;margin:0}
 
-.step h3{
-  font-size:.98rem;
-  margin:8px 0 4px;
-}
-
-.step p{
-  color:var(--muted);
-  font-size:.84rem;
-  margin:0;
-}
-
-.faq{
-  display:grid;
-  gap:10px;
-  max-width:800px;
-}
+.faq{display:grid;gap:10px;max-width:800px}
 
 details{
   padding:17px 19px;
@@ -632,16 +516,8 @@ details{
   background:#ffffff07;
 }
 
-summary{
-  font-weight:700;
-  cursor:pointer;
-}
-
-details p{
-  color:var(--muted);
-  font-size:.88rem;
-  margin-bottom:0;
-}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);font-size:.88rem;margin-bottom:0}
 
 footer{
   border-top:1px solid var(--line);
@@ -656,8 +532,6 @@ footer{
   gap:12px;
   flex-wrap:wrap;
 }
-
-/* RESPONSIVE */
 
 @media(max-width:800px){
   .cards{grid-template-columns:repeat(2,1fr)}
@@ -686,403 +560,206 @@ footer{
 <body>
 
 <header class="wrap">
-
 <a class="logo" href="index.html">OKAN<span>.</span>BEDIR</a>
-
 <a class="nav-link" href="index.html">← Back to Home</a>
-
 </header>
 
 <main>
 
-<!-- HERO -->
-
 <div class="wrap hero">
-
 <div class="eyebrow">FREE ONLINE IMAGE TOOL</div>
-
 <h1>
 Remove backgrounds.<br>
 <span class="gradient">Keep what matters.</span>
 </h1>
-
 <p>
 Remove image backgrounds with AI portrait processing or classic color removal. Create transparent PNG images directly in your browser. No account or API key required.
 </p>
-
 </div>
 
-<!-- APPLICATION -->
-
 <div class="wrap">
-
 <div class="tool">
 
-<!-- MODES -->
-
 <div class="mode-tabs">
-
 <button class="mode active" id="aiMode" type="button">
 <strong>✦ AI Mode</strong>
 <small>Automatic portrait background removal</small>
 </button>
-
 <button class="mode" id="classicMode" type="button">
 <strong>◈ Classic Mode</strong>
 <small>Color selection and manual removal</small>
 </button>
-
 </div>
-
-<!-- UPLOAD -->
 
 <label class="upload" id="uploadArea" for="imageInput">
-
 <div class="upload-icon">📁</div>
-
 <h3>Upload your image</h3>
-
 <p>Click to browse or drag and drop your image here.</p>
-
-<p style="margin-top:10px">
-JPG · PNG · WebP · Maximum 15 MB
-</p>
-
-<input
-type="file"
-id="imageInput"
-accept="image/jpeg,image/png,image/webp"
->
-
+<p style="margin-top:10px">JPG · PNG · WebP · Maximum 15 MB</p>
+<input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
 </label>
 
-<div class="file-info" id="fileInfo">
-Your image stays on your device.
-</div>
-
-<!-- CLASSIC SETTINGS -->
+<div class="file-info" id="fileInfo">Your image stays on your device.</div>
 
 <div class="settings" id="classicSettings" hidden>
-
 <h3>Classic Removal Settings</h3>
-
 <div class="setting-row">
-
 <div class="field">
 <label for="bgColor">Background color</label>
 <input type="color" id="bgColor" value="#ffffff">
 <p class="hint">Choose the color you want to remove.</p>
 </div>
-
 <div class="field">
-<label for="tolerance">
-Color tolerance
-<span class="range-value" id="toleranceValue">65</span>
-</label>
+<label for="tolerance">Color tolerance <span class="range-value" id="toleranceValue">65</span></label>
 <input type="range" id="tolerance" min="0" max="220" value="65">
 <p class="hint">Higher values remove more similar colors.</p>
 </div>
-
 </div>
-
 <div class="field">
-<label for="softness">
-Edge softness
-<span class="range-value" id="softnessValue">25</span>
-</label>
+<label for="softness">Edge softness <span class="range-value" id="softnessValue">25</span></label>
 <input type="range" id="softness" min="0" max="120" value="25">
 <p class="hint">Creates a smoother transition around object edges.</p>
 </div>
-
-<p class="hint">
-Tip: White or plain-colored backgrounds generally produce better results with Classic Mode.
-</p>
-
+<p class="hint">Tip: White or plain-colored backgrounds generally produce better results with Classic Mode.</p>
 </div>
-
-<!-- ACTIONS -->
 
 <div class="action-area">
-
-<button class="btn btn-primary btn-full" id="processBtn" disabled>
-✦ Remove Background
-</button>
-
-<button class="btn btn-outline btn-full" id="resetBtn">
-↻ Reset
-</button>
-
+<button class="btn btn-primary btn-full" id="processBtn" disabled>✦ Remove Background</button>
+<button class="btn btn-outline btn-full" id="resetBtn">↻ Reset</button>
 </div>
-
-<!-- STATUS -->
 
 <div class="status" id="statusBox" role="status" aria-live="polite">
-
 <div id="statusText">Preparing...</div>
-
-<div class="progress">
-<div class="progress-bar" id="progressBar"></div>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
 </div>
-
-</div>
-
-<!-- RESULTS -->
 
 <div class="results" id="results">
-
 <div class="results-title">
 <h3>Your Result</h3>
 <span style="color:var(--b);font-size:.8rem">Transparent PNG</span>
 </div>
 
 <div class="result-grid">
-
 <div class="result-box">
-
 <div class="result-label">ORIGINAL IMAGE</div>
-
 <div class="image-stage">
 <img id="originalPreview" alt="Original uploaded image">
 </div>
-
 </div>
-
 <div class="result-box">
-
 <div class="result-label">BACKGROUND REMOVED</div>
-
 <div class="image-stage preview-bg" id="outputStage">
 <img id="resultPreview" alt="Background removed transparent image">
 </div>
-
 </div>
-
 </div>
 
 <div class="preview-controls">
-
-<span style="color:var(--muted);font-size:.8rem;margin-right:5px">
-Preview background:
-</span>
-
+<span style="color:var(--muted);font-size:.8rem;margin-right:5px">Preview background:</span>
 <button class="bg-option selected" type="button" data-bg="checker" style="background:repeating-conic-gradient(#aaa 0% 25%,#fff 0% 50%) 50%/12px 12px" aria-label="Checkerboard"></button>
-
 <button class="bg-option" type="button" data-bg="#ffffff" style="background:#fff" aria-label="White"></button>
-
 <button class="bg-option" type="button" data-bg="#111827" style="background:#111827" aria-label="Dark"></button>
-
 <button class="bg-option" type="button" data-bg="#68e1c1" style="background:#68e1c1" aria-label="Green"></button>
-
 <input type="color" class="custom-bg" id="customBg" value="#dbeafe" aria-label="Custom preview background">
-
 </div>
 
 <div class="action-area">
-
-<button class="btn btn-green btn-full" id="downloadBtn">
-↓ Download Transparent PNG
-</button>
-
-<button class="btn btn-outline btn-full" id="newImageBtn">
-＋ New Image
-</button>
-
+<button class="btn btn-green btn-full" id="downloadBtn">↓ Download Transparent PNG</button>
+<button class="btn btn-outline btn-full" id="newImageBtn">＋ New Image</button>
 </div>
-
 <div class="file-info" id="resultInfo"></div>
-
 </div>
-
-<!-- PRIVACY -->
 
 <div class="info">
-
 <h3>🔒 Your privacy matters</h3>
-
 <p>
 Image processing runs locally in your browser. Your uploaded image is not sent to our website or stored on our server. The AI model and required software are downloaded from external CDNs when needed. Your image itself stays on your device.
 </p>
-
 </div>
 
 </div>
 </div>
-
-<!-- FEATURES -->
 
 <section class="content">
-
 <div class="wrap">
-
 <div class="content-head">
-
 <div class="eyebrow">FEATURES</div>
-
 <h2>Two ways to remove image backgrounds.</h2>
-
-<p>
-Choose the processing method that works best for your image.
-</p>
-
+<p>Choose the processing method that works best for your image.</p>
 </div>
-
 <div class="cards">
-
-<article class="card">
-<div class="icon">✦</div>
-<h3>AI Portrait Removal</h3>
-<p>Automatically separates people from their backgrounds using an AI portrait matting model.</p>
-</article>
-
-<article class="card">
-<div class="icon">◈</div>
-<h3>Classic Color Removal</h3>
-<p>Remove a selected background color using adjustable color tolerance and edge softness.</p>
-</article>
-
-<article class="card">
-<div class="icon">▧</div>
-<h3>Transparent PNG</h3>
-<p>Export your edited image as a PNG file with an alpha transparency channel.</p>
-</article>
-
-<article class="card">
-<div class="icon">⚡</div>
-<h3>Browser-Based Processing</h3>
-<p>Process your images locally without uploading them to an image processing server.</p>
-</article>
-
-<article class="card">
-<div class="icon">📱</div>
-<h3>Mobile Friendly</h3>
-<p>Use the tool on smartphones, tablets and desktop browsers.</p>
-</article>
-
-<article class="card">
-<div class="icon">🔒</div>
-<h3>No Account Required</h3>
-<p>Start editing without creating an account or entering an API key.</p>
-</article>
-
+<article class="card"><div class="icon">✦</div><h3>AI Portrait Removal</h3><p>Automatically separates people from their backgrounds using an AI portrait matting model.</p></article>
+<article class="card"><div class="icon">◈</div><h3>Classic Color Removal</h3><p>Remove a selected background color using adjustable color tolerance and edge softness.</p></article>
+<article class="card"><div class="icon">▧</div><h3>Transparent PNG</h3><p>Export your edited image as a PNG file with an alpha transparency channel.</p></article>
+<article class="card"><div class="icon">⚡</div><h3>Browser-Based Processing</h3><p>Process your images locally without uploading them to an image processing server.</p></article>
+<article class="card"><div class="icon">📱</div><h3>Mobile Friendly</h3><p>Use the tool on smartphones, tablets and desktop browsers.</p></article>
+<article class="card"><div class="icon">🔒</div><h3>No Account Required</h3><p>Start editing without creating an account or entering an API key.</p></article>
 </div>
-
 </div>
-
 </section>
 
-<!-- HOW IT WORKS -->
-
 <section class="content">
-
 <div class="wrap">
-
 <div class="content-head">
-
 <div class="eyebrow">HOW IT WORKS</div>
-
 <h2>Remove a background in three simple steps.</h2>
-
 </div>
-
 <div class="steps">
-
-<div class="step">
-<b>01 / UPLOAD</b>
-<h3>Select an Image</h3>
-<p>Choose a JPG, PNG or WebP image from your device.</p>
+<div class="step"><b>01 / UPLOAD</b><h3>Select an Image</h3><p>Choose a JPG, PNG or WebP image from your device.</p></div>
+<div class="step"><b>02 / PROCESS</b><h3>Choose Your Method</h3><p>Use AI portrait processing or adjust classic color removal settings.</p></div>
+<div class="step"><b>03 / DOWNLOAD</b><h3>Save Your PNG</h3><p>Preview the transparent result and download your image.</p></div>
+<div class="step"><b>04 / CREATE</b><h3>Use Anywhere</h3><p>Add your transparent image to designs, websites and presentations.</p></div>
 </div>
-
-<div class="step">
-<b>02 / PROCESS</b>
-<h3>Choose Your Method</h3>
-<p>Use AI portrait processing or adjust classic color removal settings.</p>
 </div>
-
-<div class="step">
-<b>03 / DOWNLOAD</b>
-<h3>Save Your PNG</h3>
-<p>Preview the transparent result and download your image.</p>
-</div>
-
-<div class="step">
-<b>04 / CREATE</b>
-<h3>Use Anywhere</h3>
-<p>Add your transparent image to designs, websites and presentations.</p>
-</div>
-
-</div>
-
-</div>
-
 </section>
 
-<!-- FAQ -->
-
 <section class="content">
-
 <div class="wrap">
-
 <div class="content-head">
 <div class="eyebrow">FAQ</div>
 <h2>Frequently asked questions.</h2>
 </div>
-
 <div class="faq">
-
 <details>
 <summary>Is Remove BG completely free?</summary>
 <p>Yes. This tool does not require an account, subscription or paid API key. AI model downloads and browser processing are free to use, subject to the availability and terms of the external services hosting the model.</p>
 </details>
-
 <details>
 <summary>Does AI Mode work with every image?</summary>
 <p>AI Mode uses MODNet, a model designed primarily for human portrait matting. It works best with photographs of people. It is not a universal object segmentation model, so product and general object images may require Classic Mode or another specialized model.</p>
 </details>
-
 <details>
 <summary>Are my images uploaded to a server?</summary>
 <p>No. Image processing happens locally in your browser. The AI software and model files are downloaded separately, but your selected image is not uploaded to our website.</p>
 </details>
-
 <details>
 <summary>Why does AI Mode take longer the first time?</summary>
 <p>The browser must download the AI model and supporting software. The model can be cached by your browser, which may make subsequent use faster.</p>
 </details>
-
 <details>
 <summary>Why does Classic Mode sometimes remove parts of my subject?</summary>
 <p>Classic Mode removes pixels based on color similarity. If your subject contains colors similar to the selected background, some of those areas may also become transparent. Reduce the tolerance or choose a more accurate background color.</p>
 </details>
-
 <details>
 <summary>Why should I download a PNG file?</summary>
 <p>PNG supports transparency, allowing you to use your isolated subject on different backgrounds without a solid-colored rectangle.</p>
 </details>
-
 </div>
 </div>
-
 </section>
 
 </main>
 
 <footer>
-
 <div class="wrap footer-inner">
-
 <span>© <span id="year"></span> Okan Bedir. All rights reserved.</span>
-
-<span>
-Free Online Tools · Digital Solutions
-</span>
-
+<span>Free Online Tools · Digital Solutions</span>
 </div>
-
 </footer>
 
 <script type="module">
 
-import { pipeline, env } from
+import { pipeline, env, RawImage } from
 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
 
 const $ = id => document.getElementById(id);
@@ -1111,15 +788,11 @@ let outputURL = null;
 let originalImage = null;
 let aiPipeline = null;
 let isProcessing = false;
-let selectedBackground = 'checker';
-
 let currentOutputBlob = null;
 
 const MAX_FILE_SIZE = 15 * 1024 * 1024;
 const MAX_PIXELS = 16000000;
 
-// Disable automatic remote model execution.
-// The model is downloaded, then executed locally.
 env.allowRemoteModels = true;
 env.allowLocalModels = false;
 
@@ -1136,15 +809,11 @@ function setMode(mode){
 
   classicSettings.hidden = mode !== 'classic';
 
-  if(mode === 'ai'){
-    processBtn.innerHTML = '✦ Remove Background with AI';
-  }else{
-    processBtn.innerHTML = '◈ Remove Background';
-  }
+  processBtn.innerHTML = mode === 'ai'
+    ? '✦ Remove Background with AI'
+    : '◈ Remove Background';
 
-  if(currentOutputBlob){
-    clearResult();
-  }
+  if(currentOutputBlob) clearResult();
 }
 
 aiMode.addEventListener('click',()=>setMode('ai'));
@@ -1156,14 +825,11 @@ function showStatus(message,progress=null,error=false){
 
   statusBox.classList.add('show');
   statusBox.classList.toggle('error',error);
-
   statusText.textContent = message;
 
   if(progress !== null){
     progressBar.style.width =
       Math.max(0,Math.min(100,progress)) + '%';
-  }else{
-    progressBar.style.width = '0%';
   }
 }
 
@@ -1228,7 +894,6 @@ async function loadFile(file){
     originalImage=img;
 
     clearResult();
-
     originalPreview.src=originalURL;
 
     $('fileInfo').textContent =
@@ -1237,7 +902,6 @@ async function loadFile(file){
       (file.size/1024/1024).toFixed(2) + ' MB';
 
     processBtn.disabled=false;
-
     hideStatus();
   };
 
@@ -1259,9 +923,7 @@ function clearResult(){
   }
 
   currentOutputBlob=null;
-
   resultPreview.removeAttribute('src');
-
   results.classList.remove('show');
 }
 
@@ -1299,20 +961,13 @@ async function getAIModel(){
 
           }else if(data.status === 'done'){
 
-            showStatus(
-              'AI model downloaded successfully.',
-              100
-            );
+            showStatus('AI model downloaded successfully.',100);
 
           }else if(data.status === 'initiate'){
 
-            showStatus(
-              'Preparing AI model files...',
-              3
-            );
+            showStatus('Preparing AI model files...',3);
 
           }
-
         }
       }
     );
@@ -1327,33 +982,44 @@ async function getAIModel(){
   }
 }
 
-// AI REMOVAL
+// AI REMOVAL - RAWIMAGE FIX
 
 async function removeWithAI(){
 
-  showStatus(
-    'Preparing AI portrait processing...',
-    10
-  );
+  showStatus('Preparing AI portrait processing...',10);
 
   const model=await getAIModel();
 
-  showStatus(
-    'Analyzing image and separating the foreground...',
-    65
-  );
+  showStatus('Converting image for AI processing...',55);
 
-  const output=await model(originalImage);
+  // Create a canvas from the uploaded image.
+  const inputCanvas=document.createElement('canvas');
+
+  inputCanvas.width=originalImage.naturalWidth;
+  inputCanvas.height=originalImage.naturalHeight;
+
+  const inputCtx=inputCanvas.getContext('2d');
+
+  if(!inputCtx){
+    throw new Error('Unable to prepare image canvas.');
+  }
+
+  inputCtx.drawImage(originalImage,0,0);
+
+  // Convert canvas to Transformers.js RawImage.
+  const inputImage=RawImage.fromCanvas(inputCanvas);
+
+  showStatus('Analyzing image and removing background...',70);
+
+  // Run AI background removal.
+  const output=await model(inputImage);
 
   if(!output || !output[0]){
     throw new Error('AI model did not return an image.');
   }
 
-  const resultCanvas=output[0].toCanvas();
-
-  const blob=await new Promise(resolve=>{
-    resultCanvas.toBlob(resolve,'image/png');
-  });
+  // Export transparent PNG.
+  const blob=await output[0].toBlob();
 
   if(!blob){
     throw new Error('Unable to create transparent PNG.');
@@ -1393,14 +1059,11 @@ async function removeClassic(){
   );
 
   const data=imageData.data;
-
   const color=hexToRgb($('bgColor').value);
-
   const tolerance=Number($('tolerance').value);
   const softness=Number($('softness').value);
 
   const total=data.length;
-
   const batchSize=1000000;
 
   for(let start=0;start<total;start+=batchSize){
@@ -1423,15 +1086,13 @@ async function removeClassic(){
 
       }else if(softness>0 && distance<tolerance+softness){
 
-        const alpha=
-          (distance-tolerance)/softness;
+        const alpha=(distance-tolerance)/softness;
 
         data[i+3]=Math.round(
           data[i+3]*Math.max(0,Math.min(1,alpha))
         );
 
       }
-
     }
 
     showStatus(
@@ -1441,7 +1102,6 @@ async function removeClassic(){
     );
 
     await new Promise(resolve=>setTimeout(resolve,0));
-
   }
 
   ctx.putImageData(imageData,0,0);
@@ -1474,13 +1134,9 @@ processBtn.addEventListener('click',async()=>{
     let blob;
 
     if(currentMode==='ai'){
-
       blob=await removeWithAI();
-
     }else{
-
       blob=await removeClassic();
-
     }
 
     if(!blob || blob.type!=='image/png'){
@@ -1491,13 +1147,12 @@ processBtn.addEventListener('click',async()=>{
     outputURL=URL.createObjectURL(blob);
 
     resultPreview.src=outputURL;
-
     results.classList.add('show');
 
     $('resultInfo').textContent =
       'PNG · ' +
       (blob.size/1024).toFixed(1) +
-      ' KB · Original dimensions preserved where supported.';
+      ' KB · Transparent background.';
 
     showStatus('Background removal completed successfully!',100);
 
@@ -1510,7 +1165,12 @@ processBtn.addEventListener('click',async()=>{
 
   }catch(error){
 
-    console.error(error);
+    console.error('Remove BG error:',error);
+
+    // Allow a fresh model initialization after a processing failure.
+    if(currentMode==='ai'){
+      aiPipeline=null;
+    }
 
     showStatus(
       'Processing failed: ' +
@@ -1536,7 +1196,6 @@ $('downloadBtn').addEventListener('click',()=>{
   if(!currentOutputBlob || !outputURL) return;
 
   const link=document.createElement('a');
-
   const baseName=currentFile.name.replace(/\.[^/.]+$/,'');
 
   link.href=outputURL;
@@ -1551,8 +1210,6 @@ $('downloadBtn').addEventListener('click',()=>{
 // BACKGROUND PREVIEW
 
 function setPreviewBackground(value){
-
-  selectedBackground=value;
 
   if(value==='checker'){
 
@@ -1571,26 +1228,20 @@ function setPreviewBackground(value){
 
   }else{
 
-    outputStage.style.background=value;
+    outputStage.style.backgroundColor=value;
     outputStage.style.backgroundImage='none';
 
   }
 
   document.querySelectorAll('.bg-option').forEach(button=>{
-    button.classList.toggle(
-      'selected',
-      button.dataset.bg===value
-    );
+    button.classList.toggle('selected',button.dataset.bg===value);
   });
-
 }
 
 document.querySelectorAll('.bg-option').forEach(button=>{
-
   button.addEventListener('click',()=>{
     setPreviewBackground(button.dataset.bg);
   });
-
 });
 
 $('customBg').addEventListener('input',e=>{
@@ -1614,7 +1265,6 @@ function resetTool(){
   if(isProcessing) return;
 
   imageInput.value='';
-
   currentFile=null;
   originalImage=null;
 
@@ -1624,7 +1274,6 @@ function resetTool(){
   }
 
   clearResult();
-
   originalPreview.removeAttribute('src');
 
   $('fileInfo').textContent='Your image stays on your device.';
@@ -1642,7 +1291,6 @@ function resetTool(){
   $('bgColor').value='#ffffff';
 
   setMode('ai');
-
 }
 
 resetBtn.addEventListener('click',resetTool);
