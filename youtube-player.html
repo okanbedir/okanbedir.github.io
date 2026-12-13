@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,14 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1020">
 <meta name="robots" content="index,follow">
-
 <title>YouTube Player & Discovery | Okan Bedir</title>
-<meta name="description" content="Discover and play YouTube videos in a modern browser-based player. Search videos, manage your queue and explore new content.">
+<meta name="description" content="Discover and play YouTube videos in a modern browser-based player. Search videos, manage your queue and explore recommended content.">
 <meta name="author" content="Okan Bedir">
-<meta name="keywords" content="YouTube player, YouTube search, online video player, video discovery, YouTube queue">
-
 <link rel="canonical" href="https://okanbedir.github.io/youtube-player.html">
-
 <meta property="og:type" content="website">
 <meta property="og:title" content="YouTube Player & Discovery | Okan Bedir">
 <meta property="og:description" content="Search, discover and play YouTube videos with a modern browser-based player.">
@@ -28,52 +23,33 @@
 
 <style>
 :root{
---bg:#0b1020;
---panel:#121b30;
---panel2:#17233b;
---text:#f4f7ff;
---muted:#aab5ca;
---line:#ffffff1c;
---a:#9baaff;
---b:#68e1c1;
---red:#ff555d;
---w:1200px;
+--bg:#0b1020;--panel:#121b30;--panel2:#17233b;
+--text:#f4f7ff;--muted:#aab5ca;--line:#ffffff1c;
+--a:#9baaff;--b:#68e1c1;--red:#ff555d;--w:1200px
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-margin:0;
-background:radial-gradient(ellipse at 80% 0%,#6478ff20,transparent 38%),var(--bg);
-color:var(--text);
-font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-min-height:100vh;
+margin:0;background:radial-gradient(ellipse at 80% 0%,#6478ff20,transparent 38%),var(--bg);
+color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.4;cursor:not-allowed}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(var(--w),calc(100% - 36px));margin:auto}
-
-/* HEADER */
-header{
-height:76px;border-bottom:1px solid var(--line);
-display:flex;align-items:center;justify-content:space-between;gap:20px;
-}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{font-weight:900;letter-spacing:.04em;font-size:1.05rem;white-space:nowrap}
 .logo span{color:var(--a)}
 .header-right{display:flex;align-items:center;gap:18px}
 .header-link{color:var(--muted);font-size:.9rem}
 .header-link:hover{color:white}
 .home-btn{padding:9px 15px;border:1px solid var(--line);border-radius:10px;font-size:.88rem;font-weight:700}
-
-/* INTRO */
 .intro{padding:38px 0 22px}
 .eyebrow{color:var(--b);font-size:.75rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
 .intro h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.05em;margin:10px 0}
 .gradient{background:linear-gradient(100deg,var(--a),var(--b));background-clip:text;color:transparent}
 .intro p{color:var(--muted);max-width:700px;margin:0}
-
-/* SEARCH */
 .search-area{margin:18px 0 25px}
 .search-box{display:flex;gap:10px;padding:8px;border:1px solid var(--line);border-radius:15px;background:#ffffff08}
 .search-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:white;padding:10px 13px;font-size:1rem}
@@ -81,21 +57,12 @@ display:flex;align-items:center;justify-content:space-between;gap:20px;
 .primary-btn{border:0;border-radius:10px;padding:11px 22px;background:linear-gradient(120deg,var(--a),#b9c2ff);color:#101528;font-weight:800}
 .primary-btn:hover{filter:brightness(1.08)}
 .search-hint{color:var(--muted);font-size:.8rem;margin:8px 3px 0}
-
-/* MAIN */
 .main-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start;padding-bottom:50px}
 .main-column{min-width:0}
-
-/* PLAYER */
 .player-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .player-frame{background:#000;aspect-ratio:16/9;width:100%;position:relative}
 #player{width:100%;height:100%}
-.player-placeholder{
-position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-flex-direction:column;gap:12px;
-background:radial-gradient(circle at center,#29375a 0%,#10182a 65%,#080d18 100%);
-color:var(--muted);text-align:center;padding:20px;
-}
+.player-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:radial-gradient(circle at center,#29375a 0%,#10182a 65%,#080d18 100%);color:var(--muted);text-align:center;padding:20px}
 .play-symbol{width:65px;height:65px;display:grid;place-items:center;border-radius:50%;background:#ff555d20;color:#ff7379;font-size:1.7rem}
 .player-placeholder strong{color:white;font-size:1.05rem}
 .player-info{padding:20px}
@@ -104,8 +71,6 @@ color:var(--muted);text-align:center;padding:20px;
 .video-description{color:var(--muted);font-size:.88rem;margin-top:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .video-description.collapsed{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .description-toggle{border:0;background:none;color:var(--a);font-weight:700;padding:5px 0;font-size:.85rem}
-
-/* ACTIONS */
 .player-actions{display:flex;gap:9px;flex-wrap:wrap;padding:0 20px 20px}
 .action-btn{border:1px solid var(--line);background:#ffffff08;color:var(--text);border-radius:10px;padding:9px 13px;font-size:.84rem;font-weight:700}
 .action-btn:hover{border-color:#9baaff88;background:#9baaff15}
@@ -115,17 +80,11 @@ color:var(--muted);text-align:center;padding:20px;
 .control-label{font-size:.78rem;color:var(--muted)}
 .control-select{background:#1a2741;border:1px solid var(--line);color:white;padding:7px 10px;border-radius:8px;outline:none;font-size:.83rem}
 .control-spacer{flex:1}
-
-/* STATUS */
 .status{padding:11px 14px;border-radius:10px;background:#ffffff08;border:1px solid var(--line);color:var(--muted);font-size:.83rem;margin:14px 0}
 .status.error{color:#ff999d;border-color:#ff555d55;background:#ff555d0d}
-
-/* HEADINGS */
 .section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 14px}
 .section-heading h2{font-size:1.1rem;margin:0}
 .result-count{color:var(--muted);font-size:.8rem}
-
-/* RESULTS */
 .video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .video-card{display:flex;gap:11px;padding:10px;border:1px solid var(--line);background:#ffffff07;border-radius:13px;cursor:pointer;min-width:0;transition:.2s}
 .video-card:hover{background:#9baaff10;border-color:#9baaff77;transform:translateY(-2px)}
@@ -138,13 +97,8 @@ color:var(--muted);text-align:center;padding:20px;
 .video-card-buttons{display:flex;gap:5px;margin-top:7px}
 .mini-btn{border:1px solid var(--line);border-radius:6px;background:#ffffff08;color:var(--muted);padding:4px 7px;font-size:.7rem}
 .mini-btn:hover{color:white;border-color:var(--a)}
-
-/* PAGINATION */
 .pagination{display:flex;justify-content:center;gap:9px;margin:20px 0}
 .pagination button{border:1px solid var(--line);border-radius:9px;padding:9px 15px;background:#ffffff08;color:white;font-size:.83rem}
-.pagination button:disabled{opacity:.35;cursor:not-allowed}
-
-/* SIDEBAR */
 .sidebar{position:sticky;top:15px}
 .side-panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;margin-bottom:15px}
 .side-heading{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
@@ -173,44 +127,27 @@ color:var(--muted);text-align:center;padding:20px;
 .toggle input:checked+.toggle-slider{background:#55cfae}
 .toggle input:checked+.toggle-slider:before{transform:translateX(19px)}
 .side-note{padding:15px;color:var(--muted);font-size:.8rem}
-
-/* FOOTER & LOADING */
-footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.82rem}
-.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .loading{display:none;align-items:center;gap:10px;color:var(--muted);font-size:.85rem;margin:12px 0}
 .loading.show{display:flex}
 .spinner{width:17px;height:17px;border:2px solid #ffffff30;border-top-color:var(--a);border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-/* RESPONSIVE */
-@media(max-width:900px){
-.main-layout{grid-template-columns:1fr}
-.sidebar{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.side-panel{margin:0}
-}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:.82rem}
+.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.main-layout{grid-template-columns:1fr}.sidebar{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px}.side-panel{margin:0}}
 @media(max-width:620px){
-.wrap{width:calc(100% - 26px)}
-header{height:65px}
-.header-link{display:none}
-.intro{padding:28px 0 15px}
-.search-box{gap:5px}
-.search-box input{padding:9px 7px;font-size:.9rem}
-.primary-btn{padding:9px 13px}
-.video-grid{grid-template-columns:1fr}
-.video-card{padding:8px}
-.thumbnail-wrap{width:112px}
-.sidebar{grid-template-columns:1fr}
-.player-info{padding:15px}
-.player-actions{padding:0 15px 15px}
-.playback-controls{padding:12px 15px}
-.video-title{font-size:1.05rem}
+.wrap{width:calc(100% - 26px)}header{height:65px}.header-link{display:none}
+.intro{padding:28px 0 15px}.search-box{gap:5px}
+.search-box input{padding:9px 7px;font-size:.9rem}.primary-btn{padding:9px 13px}
+.video-grid{grid-template-columns:1fr}.video-card{padding:8px}
+.thumbnail-wrap{width:112px}.sidebar{grid-template-columns:1fr}
+.player-info{padding:15px}.player-actions{padding:0 15px 15px}
+.playback-controls{padding:12px 15px}.video-title{font-size:1.05rem}
 .footer-inner{flex-direction:column}
 }
 </style>
 </head>
 
 <body>
-
 <header class="wrap">
 <a class="logo" href="https://okanbedir.github.io/">OKAN<span>.</span>BEDIR</a>
 <div class="header-right">
@@ -220,7 +157,6 @@ header{height:65px}
 </header>
 
 <main class="wrap">
-
 <section class="intro">
 <div class="eyebrow">Free Video Discovery Tool</div>
 <h1>Discover. Play. <span class="gradient">Enjoy.</span></h1>
@@ -239,9 +175,8 @@ header{height:65px}
 
 <div class="main-layout">
 <div class="main-column">
-
 <section class="player-card">
-<div class="player-frame" id="playerFrame">
+<div class="player-frame">
 <div id="player"></div>
 <div class="player-placeholder" id="playerPlaceholder">
 <div class="play-symbol">▶</div>
@@ -249,31 +184,24 @@ header{height:65px}
 <span>Search for a video and select one to start watching.</span>
 </div>
 </div>
-
 <div class="player-info">
 <h2 class="video-title" id="currentTitle">Nothing playing yet</h2>
 <div class="video-channel" id="currentChannel">Choose a video from search results.</div>
 <div class="video-description collapsed" id="currentDescription"></div>
 <button class="description-toggle" id="descriptionToggle" hidden>Show more</button>
 </div>
-
 <div class="player-actions">
 <button class="action-btn" id="addCurrentBtn" disabled>＋ Add to Queue</button>
 <button class="action-btn" id="copyBtn" disabled>↗ Copy Link</button>
 <button class="action-btn" id="shareBtn" disabled>Share</button>
 <button class="action-btn youtube" id="youtubeBtn" disabled>Watch on YouTube ↗</button>
 </div>
-
 <div class="playback-controls">
 <span class="control-label">Playback speed</span>
 <select class="control-select" id="speedSelect">
-<option value="0.5">0.5×</option>
-<option value="0.75">0.75×</option>
-<option value="1" selected>Normal</option>
-<option value="1.25">1.25×</option>
-<option value="1.5">1.5×</option>
-<option value="1.75">1.75×</option>
-<option value="2">2×</option>
+<option value="0.5">0.5×</option><option value="0.75">0.75×</option>
+<option value="1" selected>Normal</option><option value="1.25">1.25×</option>
+<option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option>
 </select>
 <span class="control-spacer"></span>
 <button class="action-btn" id="previousBtn" disabled>◀ Previous</button>
@@ -282,89 +210,67 @@ header{height:65px}
 </section>
 
 <div class="section-heading">
-<h2>Search Results</h2>
-<span class="result-count" id="resultCount"></span>
+<h2>Search Results</h2><span class="result-count" id="resultCount"></span>
 </div>
-
 <div class="video-grid" id="searchResults"></div>
-
 <div class="pagination">
 <button id="prevPage" disabled>← Previous</button>
 <button id="nextPage" disabled>Next →</button>
 </div>
-
 </div>
 
 <aside class="sidebar">
 <section class="side-panel">
-<div class="side-heading">
-<h3>Your Listening Queue</h3>
-<span class="result-count" id="queueCount">0 videos</span>
-</div>
+<div class="side-heading"><h3>Your Listening Queue</h3><span class="result-count" id="queueCount">0 videos</span></div>
 <div class="side-tabs">
 <button class="tab-btn active" id="queueTab">Up Next</button>
 <button class="tab-btn" id="historyTab">History</button>
 </div>
-<div class="queue-list" id="queueList">
-<div class="queue-empty">Your queue is empty.<br>Add videos to play them next.</div>
-</div>
+<div class="queue-list" id="queueList"><div class="queue-empty">Your queue is empty.<br>Add videos to play them next.</div></div>
 <div class="queue-actions">
 <button class="action-btn" id="shuffleBtn">⇄ Shuffle</button>
 <button class="action-btn" id="clearQueueBtn">Clear Queue</button>
 </div>
 <div class="autoplay-row">
 <span>Autoplay next video</span>
-<label class="toggle">
-<input type="checkbox" id="autoplayToggle" checked>
-<span class="toggle-slider"></span>
-</label>
+<label class="toggle"><input type="checkbox" id="autoplayToggle" checked><span class="toggle-slider"></span></label>
 </div>
 <div class="autoplay-row">
 <span>Repeat current video</span>
-<label class="toggle">
-<input type="checkbox" id="repeatToggle">
-<span class="toggle-slider"></span>
-</label>
+<label class="toggle"><input type="checkbox" id="repeatToggle"><span class="toggle-slider"></span></label>
 </div>
 </section>
-
 <section class="side-panel">
 <div class="side-heading"><h3>About this tool</h3></div>
 <div class="side-note">
 This is an independent browser-based video discovery tool using the YouTube Data API and YouTube embedded player.
-<br><br>
-Videos are streamed directly from YouTube. This tool does not host or download video files.
-<br><br>
-The player uses YouTube's privacy-enhanced embed domain where supported. YouTube may still display advertisements.
+<br><br>Videos are streamed directly from YouTube. This tool does not host or download video files.
+<br><br>The player uses YouTube's privacy-enhanced embed domain where supported. YouTube may still display advertisements.
 </div>
 </section>
 </aside>
 </div>
 </main>
 
-<footer>
-<div class="wrap footer-inner">
+<footer><div class="wrap footer-inner">
 <span>© <span id="year"></span> Okan Bedir. All rights reserved.</span>
 <span>Independent YouTube discovery experience · Powered by YouTube</span>
-</div>
-</footer>
+</div></footer>
 
 <script>
-/* ==========================================
+/* =========================================
    CONFIGURATION
-========================================== */
+========================================= */
 
-// Replace this key before final production deployment.
+// Replace this key with your new restricted API key when ready.
 const API_KEY = "AIzaSyABmyIGArNYOvXohCSyD4icBY5ifCP-CXc";
-
 const API_URL = "https://www.googleapis.com/youtube/v3/search";
-
-// One API page = one visible results page.
 const MAX_RESULTS = 10;
+const REGION_CODE = "TR";
 
-/* ==========================================
-   APPLICATION STATE
-========================================== */
+/* =========================================
+   STATE
+========================================= */
 
 let player = null;
 let playerReady = false;
@@ -379,37 +285,30 @@ let searchRequestId = 0;
 let currentVideo = null;
 let queue = [];
 let history = [];
+let recommendations = [];
 
 let autoplay = true;
 let repeatCurrent = false;
 let shuffleMode = false;
 let showingHistory = false;
-
-/* ==========================================
-   ELEMENTS
-========================================== */
+let recommendationRequestId = 0;
+let recommendationLoading = false;
 
 const $ = id => document.getElementById(id);
-
 const searchInput = $("searchInput");
-const searchResultsElement = $("searchResults");
+const resultsElement = $("searchResults");
 const statusElement = $("status");
 const loadingElement = $("loading");
 
-/* ==========================================
-   YOUTUBE IFRAME API
-========================================== */
+/* =========================================
+   YOUTUBE PLAYER
+========================================= */
 
 function onYouTubeIframeAPIReady(){
-
   player = new YT.Player("player",{
     width:"100%",
     height:"100%",
-
-    // Privacy-enhanced embed host.
-    // This does NOT guarantee ad-free playback.
     host:"https://www.youtube-nocookie.com",
-
     playerVars:{
       autoplay:0,
       controls:1,
@@ -420,14 +319,12 @@ function onYouTubeIframeAPIReady(){
       disablekb:0,
       cc_load_policy:0
     },
-
     events:{
       onReady:onPlayerReady,
       onStateChange:onPlayerStateChange,
       onError:onPlayerError
     }
   });
-
 }
 
 function onPlayerReady(){
@@ -436,277 +333,154 @@ function onPlayerReady(){
 }
 
 function onPlayerError(event){
-
-  const messages = {
+  const messages={
     2:"Invalid video request.",
     5:"This video cannot be played in the HTML5 player.",
     100:"This video is unavailable or has been removed.",
     101:"The video owner does not allow embedded playback.",
     150:"The video owner does not allow embedded playback."
   };
-
   showStatus(messages[event.data] || "An error occurred while playing this video.",true);
 }
 
-/* ==========================================
-   STATUS
-========================================== */
+/* =========================================
+   UI HELPERS
+========================================= */
 
 function showStatus(message,error=false){
-  statusElement.textContent = message;
+  statusElement.textContent=message;
   statusElement.classList.toggle("error",error);
 }
 
 function setLoading(value){
   loadingElement.classList.toggle("show",value);
-  $("searchBtn").disabled = value;
+  $("searchBtn").disabled=value;
+  updatePagination();
 }
 
-/* ==========================================
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+
+/* =========================================
    SEARCH
-========================================== */
+========================================= */
 
 $("searchBtn").addEventListener("click",()=>searchVideos());
 
 searchInput.addEventListener("keydown",event=>{
-  if(event.key==="Enter"){
-    searchVideos();
-  }
+  if(event.key==="Enter") searchVideos();
 });
 
 async function searchVideos(){
-
-  const query = searchInput.value.trim();
-
+  const query=searchInput.value.trim();
   if(!query){
     showStatus("Please enter something to search.");
     return;
   }
 
-  currentQuery = query;
-  currentPageToken = null;
-  nextPageToken = null;
-  previousPageTokens = [];
-  searchResults = [];
+  currentQuery=query;
+  currentPageToken=null;
+  nextPageToken=null;
+  previousPageTokens=[];
+  searchResults=[];
+  resultsElement.innerHTML="";
+  $("resultCount").textContent="";
 
-  searchResultsElement.innerHTML = "";
-  $("resultCount").textContent = "";
-
-  await fetchSearchPage(null,true);
+  await fetchSearchPage(null);
 }
 
-/* ==========================================
-   API PAGINATION
-========================================== */
-
-async function fetchSearchPage(pageToken=null,isNewSearch=false){
-
-  const requestId = ++searchRequestId;
-
+async function fetchSearchPage(pageToken=null){
+  const requestId=++searchRequestId;
   setLoading(true);
   showStatus("Searching YouTube...");
 
-  const params = new URLSearchParams({
+  const params=new URLSearchParams({
     part:"snippet",
     type:"video",
     maxResults:String(MAX_RESULTS),
     q:currentQuery,
     safeSearch:"moderate",
     videoEmbeddable:"true",
+    regionCode:REGION_CODE,
     key:API_KEY
   });
 
-  if(pageToken){
-    params.set("pageToken",pageToken);
-  }
+  if(pageToken) params.set("pageToken",pageToken);
 
   try{
+    const response=await fetch(`${API_URL}?${params.toString()}`);
+    const data=await response.json();
 
-    const response = await fetch(`${API_URL}?${params.toString()}`);
-    const data = await response.json();
-
-    // Ignore older responses if a newer search was started.
-    if(requestId !== searchRequestId) return;
+    if(requestId!==searchRequestId) return;
 
     if(!response.ok){
-
-      let message = data.error?.message || "YouTube API request failed.";
-
+      let message=data.error?.message || "YouTube API request failed.";
       if(data.error?.errors?.some(e=>e.reason==="quotaExceeded")){
-        message = "YouTube API quota exceeded. Please try again later.";
+        message="YouTube API quota exceeded. Please try again later.";
       }
-
       throw new Error(message);
     }
 
-    searchResults = data.items || [];
-
-    // Store the token used to load this page.
-    currentPageToken = pageToken || null;
-
-    // Store the token for the next page.
-    nextPageToken = data.nextPageToken || null;
+    searchResults=data.items || [];
+    currentPageToken=pageToken || null;
+    nextPageToken=data.nextPageToken || null;
 
     renderSearchResults();
-
-    $("resultCount").textContent =
-      `${searchResults.length} videos on this page`;
-
+    $("resultCount").textContent=`${searchResults.length} videos on this page`;
     updatePagination();
 
-    showStatus(
-      searchResults.length
+    showStatus(searchResults.length
       ? `Showing results for "${currentQuery}".`
-      : "No videos found. Try another search."
-    );
+      : "No videos found. Try another search.");
 
   }catch(error){
-
     console.error(error);
-
-    if(requestId === searchRequestId){
+    if(requestId===searchRequestId){
       showStatus(error.message || "Could not retrieve search results.",true);
     }
-
   }finally{
-
-    if(requestId === searchRequestId){
-      setLoading(false);
-    }
-
+    if(requestId===searchRequestId) setLoading(false);
   }
 }
 
 function updatePagination(){
-
-  $("prevPage").disabled =
-    previousPageTokens.length === 0 || loadingElement.classList.contains("show");
-
-  $("nextPage").disabled =
+  $("prevPage").disabled=
+    previousPageTokens.length===0 || loadingElement.classList.contains("show");
+  $("nextPage").disabled=
     !nextPageToken || loadingElement.classList.contains("show");
 }
 
 $("nextPage").addEventListener("click",async()=>{
-
   if(!nextPageToken || loadingElement.classList.contains("show")) return;
-
-  // Save the current page token so Previous can return to it.
   previousPageTokens.push(currentPageToken);
-
-  const tokenToLoad = nextPageToken;
-
-  await fetchSearchPage(tokenToLoad);
-
+  await fetchSearchPage(nextPageToken);
 });
 
 $("prevPage").addEventListener("click",async()=>{
-
   if(!previousPageTokens.length || loadingElement.classList.contains("show")) return;
-
-  // Return to the previously visited page token.
-  const previousToken = previousPageTokens.pop();
-
+  const previousToken=previousPageTokens.pop();
   await fetchSearchPage(previousToken);
-
 });
 
-/* ==========================================
-   SEARCH RESULT RENDERING
-========================================== */
-
-function renderSearchResults(){
-
-  searchResultsElement.innerHTML = "";
-
-  searchResults.forEach(video=>{
-
-    const videoId = video.id.videoId;
-    const item = normalizeVideo(video);
-
-    const card = document.createElement("article");
-    card.className = "video-card";
-
-    if(currentVideo?.id===videoId){
-      card.classList.add("playing");
-    }
-
-    const thumbnailWrap = document.createElement("div");
-    thumbnailWrap.className = "thumbnail-wrap";
-
-    const image = document.createElement("img");
-    image.src = item.thumbnail;
-    image.alt = item.title;
-    image.loading = "lazy";
-    image.referrerPolicy = "no-referrer";
-
-    thumbnailWrap.appendChild(image);
-
-    const info = document.createElement("div");
-    info.className = "video-card-info";
-
-    const title = document.createElement("div");
-    title.className = "video-card-title";
-    title.textContent = item.title;
-
-    const channel = document.createElement("div");
-    channel.className = "video-card-channel";
-    channel.textContent = item.channel;
-
-    const buttons = document.createElement("div");
-    buttons.className = "video-card-buttons";
-
-    const addButton = document.createElement("button");
-    addButton.className = "mini-btn";
-    addButton.textContent = "+ Queue";
-
-    addButton.addEventListener("click",event=>{
-      event.stopPropagation();
-      addToQueue(video);
-    });
-
-    const playButton = document.createElement("button");
-    playButton.className = "mini-btn";
-    playButton.textContent = "▶ Play";
-
-    playButton.addEventListener("click",event=>{
-      event.stopPropagation();
-      playVideo(video);
-    });
-
-    buttons.append(addButton,playButton);
-    info.append(title,channel,buttons);
-
-    card.append(thumbnailWrap,info);
-    card.addEventListener("click",()=>playVideo(video));
-
-    searchResultsElement.appendChild(card);
-
-  });
-
-  if(!searchResults.length){
-    searchResultsElement.innerHTML =
-      '<div class="queue-empty">No results found.</div>';
-  }
-
-}
-
-/* ==========================================
-   VIDEO NORMALIZATION
-========================================== */
+/* =========================================
+   VIDEO DATA
+========================================= */
 
 function normalizeVideo(video){
-
   if(video.id?.videoId){
-
-    const id = video.id.videoId;
-    const snippet = video.snippet || {};
-    const thumbnails = snippet.thumbnails || {};
+    const id=video.id.videoId;
+    const snippet=video.snippet || {};
+    const thumbnails=snippet.thumbnails || {};
 
     return {
       id,
       title:snippet.title || "Untitled video",
       channel:snippet.channelTitle || "Unknown channel",
       description:snippet.description || "",
+      publishedAt:snippet.publishedAt || "",
       thumbnail:
         thumbnails.medium?.url ||
         thumbnails.high?.url ||
@@ -719,81 +493,292 @@ function normalizeVideo(video){
 }
 
 function videoToApiObject(item){
-
   return {
     id:{videoId:item.id},
     snippet:{
       title:item.title,
       channelTitle:item.channel,
       description:item.description || "",
-      thumbnails:{
-        medium:{url:item.thumbnail}
-      }
+      publishedAt:item.publishedAt || "",
+      thumbnails:{medium:{url:item.thumbnail}}
     }
   };
 }
 
-/* ==========================================
+function uniqueVideos(items){
+  const seen=new Set();
+  return items.filter(item=>{
+    const video=normalizeVideo(item);
+    if(!video.id || seen.has(video.id)) return false;
+    seen.add(video.id);
+    return true;
+  });
+}
+
+/* =========================================
+   SEARCH RESULT CARDS
+========================================= */
+
+function renderSearchResults(){
+  resultsElement.innerHTML="";
+
+  searchResults.forEach(video=>{
+    const item=normalizeVideo(video);
+    const card=document.createElement("article");
+    card.className="video-card";
+    if(currentVideo?.id===item.id) card.classList.add("playing");
+
+    const thumb=document.createElement("div");
+    thumb.className="thumbnail-wrap";
+
+    const image=document.createElement("img");
+    image.src=item.thumbnail;
+    image.alt=item.title;
+    image.loading="lazy";
+    image.referrerPolicy="no-referrer";
+    thumb.appendChild(image);
+
+    const info=document.createElement("div");
+    info.className="video-card-info";
+
+    const title=document.createElement("div");
+    title.className="video-card-title";
+    title.textContent=item.title;
+
+    const channel=document.createElement("div");
+    channel.className="video-card-channel";
+    channel.textContent=item.channel;
+
+    const buttons=document.createElement("div");
+    buttons.className="video-card-buttons";
+
+    const add=document.createElement("button");
+    add.className="mini-btn";
+    add.textContent="+ Queue";
+    add.addEventListener("click",event=>{
+      event.stopPropagation();
+      addToQueue(video);
+    });
+
+    const play=document.createElement("button");
+    play.className="mini-btn";
+    play.textContent="▶ Play";
+    play.addEventListener("click",event=>{
+      event.stopPropagation();
+      playVideo(video);
+    });
+
+    buttons.append(add,play);
+    info.append(title,channel,buttons);
+    card.append(thumb,info);
+    card.addEventListener("click",()=>playVideo(video));
+    resultsElement.appendChild(card);
+  });
+
+  if(!searchResults.length){
+    resultsElement.innerHTML='<div class="queue-empty">No results found.</div>';
+  }
+}
+
+/* =========================================
    PLAY VIDEO
-========================================== */
+========================================= */
 
 function playVideo(video){
+  if(!video) return;
 
-  if(!video || !video.id?.videoId) return;
+  const item=normalizeVideo(video);
+  if(!item.id) return;
 
   if(!playerReady){
     showStatus("The player is still loading. Please try again.");
     return;
   }
 
-  const item = normalizeVideo(video);
-
-  if(currentVideo && currentVideo.id !== item.id){
-
-    history = [
+  if(currentVideo && currentVideo.id!==item.id){
+    history=[
       currentVideo,
       ...history.filter(entry=>entry.id!==currentVideo.id)
-    ];
-
+    ].slice(0,100);
   }
 
-  currentVideo = item;
+  currentVideo=item;
+  $("playerPlaceholder").style.display="none";
 
-  $("playerPlaceholder").style.display = "none";
-
-  $("currentTitle").textContent = item.title;
-  $("currentChannel").textContent = item.channel;
-  $("currentDescription").textContent =
-    item.description || "No description available.";
-
+  $("currentTitle").textContent=item.title;
+  $("currentChannel").textContent=item.channel;
+  $("currentDescription").textContent=item.description || "No description available.";
   $("currentDescription").classList.add("collapsed");
-  $("descriptionToggle").hidden = !item.description;
-  $("descriptionToggle").textContent = "Show more";
+  $("descriptionToggle").hidden=!item.description;
+  $("descriptionToggle").textContent="Show more";
 
-  $("addCurrentBtn").disabled = false;
-  $("copyBtn").disabled = false;
-  $("shareBtn").disabled = false;
-  $("youtubeBtn").disabled = false;
-
-  $("previousBtn").disabled = history.length===0;
-  $("nextBtn").disabled = queue.length===0;
+  $("addCurrentBtn").disabled=false;
+  $("copyBtn").disabled=false;
+  $("shareBtn").disabled=false;
+  $("youtubeBtn").disabled=false;
 
   player.loadVideoById(item.id);
-
   renderQueue();
   renderSearchResults();
+  updatePlayerButtons();
 
-  showStatus("Loading: " + item.title);
-
+  showStatus("Loading: "+item.title);
   window.scrollTo({top:0,behavior:"smooth"});
+
+  // Fetch recommendations for the video currently being played.
+  loadRecommendations(item);
 }
 
-/* ==========================================
-   PLAYER STATE
-========================================== */
+function updatePlayerButtons(){
+  $("previousBtn").disabled=!history.length;
+  $("nextBtn").disabled=!(queue.length || recommendations.length || getNextSearchResult());
+}
+
+function getNextSearchResult(){
+  if(!currentVideo) return null;
+  const index=searchResults.findIndex(v=>v.id?.videoId===currentVideo.id);
+  if(index>=0 && index<searchResults.length-1) return searchResults[index+1];
+  return null;
+}
+
+/* =========================================
+   RECOMMENDATION ENGINE
+   70% similar videos + 30% discovery
+========================================= */
+
+async function youtubeSearch(query,maxResults=10,order="relevance"){
+  const params=new URLSearchParams({
+    part:"snippet",
+    type:"video",
+    maxResults:String(maxResults),
+    q:query,
+    order,
+    safeSearch:"moderate",
+    videoEmbeddable:"true",
+    regionCode:REGION_CODE,
+    key:API_KEY
+  });
+
+  const response=await fetch(`${API_URL}?${params.toString()}`);
+  const data=await response.json();
+
+  if(!response.ok){
+    throw new Error(data.error?.message || "Recommendation request failed.");
+  }
+
+  return data.items || [];
+}
+
+function makeSimilarQuery(item){
+  // Search by title and channel to find videos with related subject matter.
+  const title=item.title
+    .replace(/\[[^\]]*\]|\([^)]*\)/g," ")
+    .replace(/[|•]/g," ")
+    .trim();
+
+  return `${item.channel} ${title}`.slice(0,180);
+}
+
+function makeDiscoveryQuery(item){
+  const text=(currentQuery+" "+item.title+" "+item.channel).toLowerCase();
+
+  const musicWords=[
+    "music","song","singer","artist","concert","album","official video",
+    "şarkı","müzik","şarkıcı","klip","konser","pop","rock","rap"
+  ];
+
+  if(musicWords.some(word=>text.includes(word))){
+    return "popular music new artists music videos";
+  }
+
+  // General discovery pool, deliberately not tied to the searched creator.
+  return "popular interesting videos documentary technology travel science";
+}
+
+async function loadRecommendations(item){
+  const requestId=++recommendationRequestId;
+  recommendations=[];
+  recommendationLoading=true;
+  renderQueue();
+  updatePlayerButtons();
+
+  try{
+    // Two independent pools make the recommendations less repetitive.
+    const [similarResults,discoveryResults]=await Promise.all([
+      youtubeSearch(makeSimilarQuery(item),10,"relevance"),
+      youtubeSearch(makeDiscoveryQuery(item),10,"viewCount")
+    ]);
+
+    if(requestId!==recommendationRequestId || currentVideo?.id!==item.id) return;
+
+    const similar=uniqueVideos(similarResults)
+      .map(normalizeVideo)
+      .filter(v=>v.id!==item.id);
+
+    const discovery=uniqueVideos(discoveryResults)
+      .map(normalizeVideo)
+      .filter(v=>v.id!==item.id);
+
+    // Exclude the currently queued videos and already played video.
+    const excluded=new Set([
+      item.id,
+      ...queue.map(v=>v.id)
+    ]);
+
+    const cleanSimilar=similar.filter(v=>!excluded.has(v.id));
+    const cleanDiscovery=discovery.filter(v=>!excluded.has(v.id));
+
+    // Mix approximately 7 related videos with 3 discovery videos.
+    const selectedSimilar=cleanSimilar.slice(0,7);
+    const selectedDiscovery=cleanDiscovery
+      .filter(v=>!selectedSimilar.some(s=>s.id===v.id))
+      .slice(0,3);
+
+    recommendations=shuffleArray([
+      ...selectedSimilar,
+      ...selectedDiscovery
+    ]);
+
+    // If one pool is empty, fill from the other pool.
+    if(recommendations.length<5){
+      const extras=uniqueVideos([...similar,...discovery])
+        .map(normalizeVideo)
+        .filter(v=>v.id!==item.id && !recommendations.some(r=>r.id===v.id));
+      recommendations.push(...extras.slice(0,10-recommendations.length));
+    }
+
+    showStatus(
+      recommendations.length
+        ? `Playing: ${item.title} · ${recommendations.length} recommendations ready.`
+        : "No recommendations found. Use search results or your queue."
+    );
+
+  }catch(error){
+    console.warn("Recommendation loading:",error);
+    recommendations=[];
+  }finally{
+    if(requestId===recommendationRequestId){
+      recommendationLoading=false;
+      renderQueue();
+      updatePlayerButtons();
+    }
+  }
+}
+
+function shuffleArray(array){
+  const result=[...array];
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
+}
+
+/* =========================================
+   PLAYER STATE & AUTOPLAY
+========================================= */
 
 function onPlayerStateChange(event){
-
   if(event.data===YT.PlayerState.PLAYING){
     showStatus("Video is playing.");
   }
@@ -803,7 +788,6 @@ function onPlayerStateChange(event){
   }
 
   if(event.data===YT.PlayerState.ENDED){
-
     if(repeatCurrent && currentVideo){
       player.seekTo(0,true);
       player.playVideo();
@@ -811,56 +795,89 @@ function onPlayerStateChange(event){
     }
 
     if(autoplay){
-      playNext();
+      playNext(true);
     }else{
       showStatus("Video finished. Autoplay is disabled.");
     }
   }
 }
 
-/* ==========================================
-   PLAYER NEXT / PREVIOUS
-========================================== */
+/* =========================================
+   NEXT / PREVIOUS
+========================================= */
 
-function playNext(){
+function playNext(isAutomatic=false){
+  if(!playerReady) return;
 
+  // User-added queue always has priority.
   if(queue.length){
-    let index = 0;
-
+    let index=0;
     if(shuffleMode && queue.length>1){
-      index = Math.floor(Math.random()*queue.length);
+      index=Math.floor(Math.random()*queue.length);
     }
-
     playQueueItem(index);
     return;
   }
 
-  // If queue is empty, continue with the next search result.
-  if(currentVideo){
-
-    const currentIndex = searchResults.findIndex(
-      video=>video.id.videoId===currentVideo.id
-    );
-
-    if(currentIndex >= 0 && currentIndex < searchResults.length-1){
-      playVideo(searchResults[currentIndex+1]);
-      return;
+  // Automatically continue with the recommendation pool.
+  if(recommendations.length){
+    let index=0;
+    if(shuffleMode && recommendations.length>1){
+      index=Math.floor(Math.random()*recommendations.length);
     }
+
+    const next=recommendations.splice(index,1)[0];
+    renderQueue();
+    playVideo(videoToApiObject(next));
+    return;
   }
 
-  showStatus("There are no more videos in the queue or current search page.");
+  // If recommendations are still loading, wait briefly for them.
+  if(recommendationLoading && isAutomatic){
+    showStatus("Preparing your next recommendations...");
+    waitForRecommendations();
+    return;
+  }
+
+  // Fallback: continue with the next search result.
+  const nextSearch=getNextSearchResult();
+  if(nextSearch){
+    playVideo(nextSearch);
+    return;
+  }
+
+  showStatus("No more videos available. Try another search.");
+}
+
+function waitForRecommendations(){
+  const started=Date.now();
+
+  const timer=setInterval(()=>{
+    if(!recommendationLoading){
+      clearInterval(timer);
+      if(autoplay && currentVideo) playNext(true);
+      return;
+    }
+
+    if(Date.now()-started>15000){
+      clearInterval(timer);
+      if(autoplay && currentVideo){
+        const fallback=getNextSearchResult();
+        if(fallback) playVideo(fallback);
+        else showStatus("Recommendations are taking too long. Please search for another video.");
+      }
+    }
+  },500);
 }
 
 function playPrevious(){
-
   if(!history.length){
     showStatus("There is no previous video in your history.");
     return;
   }
 
-  const previous = history.shift();
+  const previous=history.shift();
 
-  // Add the current video to the front of the queue.
   if(currentVideo && currentVideo.id!==previous.id){
     queue.unshift(currentVideo);
   }
@@ -868,16 +885,15 @@ function playPrevious(){
   playVideo(videoToApiObject(previous));
 }
 
-$("nextBtn").addEventListener("click",playNext);
+$("nextBtn").addEventListener("click",()=>playNext(false));
 $("previousBtn").addEventListener("click",playPrevious);
 
-/* ==========================================
-   QUEUE
-========================================== */
+/* =========================================
+   QUEUE & RECOMMENDATIONS
+========================================= */
 
 function addToQueue(video){
-
-  const item = normalizeVideo(video);
+  const item=normalizeVideo(video);
 
   if(queue.some(entry=>entry.id===item.id)){
     showStatus("This video is already in your queue.");
@@ -890,121 +906,125 @@ function addToQueue(video){
   }
 
   queue.push(item);
-
   renderQueue();
+  updatePlayerButtons();
   showStatus("Added to your queue.");
 }
 
 function removeFromQueue(id){
-
-  queue = queue.filter(item=>item.id!==id);
+  queue=queue.filter(item=>item.id!==id);
   renderQueue();
+  updatePlayerButtons();
+}
+
+function playQueueItem(index){
+  if(!queue[index]) return;
+  const item=queue.splice(index,1)[0];
+  renderQueue();
+  playVideo(videoToApiObject(item));
 }
 
 function renderQueue(){
+  const list=$("queueList");
+  $("queueCount").textContent=`${queue.length} queued`;
 
-  const list = $("queueList");
+  list.innerHTML="";
 
-  $("queueCount").textContent =
-    `${queue.length} video${queue.length===1?"":"s"}`;
-
-  list.innerHTML = "";
-
-  const items = showingHistory ? history : queue;
+  const items=showingHistory
+    ? history
+    : [...queue,...recommendations];
 
   if(!items.length){
-
-    list.innerHTML = showingHistory
+    list.innerHTML=showingHistory
       ? '<div class="queue-empty">Your watch history is empty.</div>'
-      : '<div class="queue-empty">Your queue is empty.<br>Add videos to play them next.</div>';
-
-    $("nextBtn").disabled = !currentVideo;
-    $("previousBtn").disabled = !history.length;
+      : `<div class="queue-empty">${recommendationLoading
+        ? "Finding videos for you..."
+        : "Your queue is empty.<br>Play a video to load recommendations."}</div>`;
+    updatePlayerButtons();
     return;
   }
 
+  if(!showingHistory && queue.length){
+    const heading=document.createElement("div");
+    heading.className="queue-empty";
+    heading.textContent="YOUR QUEUE";
+    heading.style.padding="8px";
+    list.appendChild(heading);
+  }
+
   items.forEach((item,index)=>{
+    const isRecommendation=!showingHistory && index>=queue.length;
 
-    const row = document.createElement("div");
-    row.className = "queue-item";
+    if(!showingHistory && isRecommendation && index===queue.length){
+      const heading=document.createElement("div");
+      heading.className="queue-empty";
+      heading.textContent="RECOMMENDED FOR YOU";
+      heading.style.padding="12px 8px 5px";
+      list.appendChild(heading);
+    }
 
-    const img = document.createElement("img");
-    img.src = item.thumbnail;
-    img.alt = "";
-    img.loading = "lazy";
+    const row=document.createElement("div");
+    row.className="queue-item";
 
-    const info = document.createElement("div");
-    info.className = "queue-item-info";
+    const img=document.createElement("img");
+    img.src=item.thumbnail;
+    img.alt="";
+    img.loading="lazy";
 
-    const title = document.createElement("div");
-    title.className = "queue-item-title";
-    title.textContent = item.title;
+    const info=document.createElement("div");
+    info.className="queue-item-info";
 
-    const channel = document.createElement("div");
-    channel.className = "queue-item-channel";
-    channel.textContent = item.channel;
+    const title=document.createElement("div");
+    title.className="queue-item-title";
+    title.textContent=item.title;
+
+    const channel=document.createElement("div");
+    channel.className="queue-item-channel";
+    channel.textContent=item.channel;
 
     info.append(title,channel);
     row.append(img,info);
 
     if(showingHistory){
-
+      row.addEventListener("click",()=>playVideo(videoToApiObject(item)));
+    }else if(isRecommendation){
       row.addEventListener("click",()=>{
-        playVideo(videoToApiObject(item));
+        const recommendationIndex=index-queue.length;
+        const selected=recommendations.splice(recommendationIndex,1)[0];
+        renderQueue();
+        if(selected) playVideo(videoToApiObject(selected));
       });
-
     }else{
+      row.addEventListener("click",()=>playQueueItem(index));
 
-      row.addEventListener("click",()=>{
-        playQueueItem(index);
-      });
-
-      const remove = document.createElement("button");
-      remove.className = "queue-remove";
-      remove.textContent = "×";
-      remove.title = "Remove from queue";
-
+      const remove=document.createElement("button");
+      remove.className="queue-remove";
+      remove.textContent="×";
+      remove.title="Remove from queue";
       remove.addEventListener("click",event=>{
         event.stopPropagation();
         removeFromQueue(item.id);
       });
-
       row.appendChild(remove);
     }
 
     list.appendChild(row);
   });
 
-  $("nextBtn").disabled = !currentVideo;
-  $("previousBtn").disabled = !history.length;
+  updatePlayerButtons();
 }
 
-function playQueueItem(index){
-
-  if(!queue[index]) return;
-
-  const item = queue.splice(index,1)[0];
-
-  renderQueue();
-  playVideo(videoToApiObject(item));
-}
-
-/* ==========================================
-   PLAYER ACTION BUTTONS
-========================================== */
+/* =========================================
+   PLAYER ACTIONS
+========================================= */
 
 $("addCurrentBtn").addEventListener("click",()=>{
-
-  if(!currentVideo) return;
-
-  addToQueue(videoToApiObject(currentVideo));
+  if(currentVideo) addToQueue(videoToApiObject(currentVideo));
 });
 
 $("copyBtn").addEventListener("click",async()=>{
-
   if(!currentVideo) return;
-
-  const url = `https://www.youtube.com/watch?v=${currentVideo.id}`;
+  const url=`https://www.youtube.com/watch?v=${currentVideo.id}`;
 
   try{
     await navigator.clipboard.writeText(url);
@@ -1015,25 +1035,18 @@ $("copyBtn").addEventListener("click",async()=>{
 });
 
 $("shareBtn").addEventListener("click",async()=>{
-
   if(!currentVideo) return;
-
-  const url = `https://www.youtube.com/watch?v=${currentVideo.id}`;
+  const url=`https://www.youtube.com/watch?v=${currentVideo.id}`;
 
   if(navigator.share){
-
     try{
       await navigator.share({
         title:currentVideo.title,
         text:"Watch this video",
         url
       });
-    }catch(error){
-      // The user may cancel the share dialog.
-    }
-
+    }catch(error){}
   }else{
-
     try{
       await navigator.clipboard.writeText(url);
       showStatus("Sharing is unavailable here. Link copied instead.");
@@ -1044,9 +1057,7 @@ $("shareBtn").addEventListener("click",async()=>{
 });
 
 $("youtubeBtn").addEventListener("click",()=>{
-
   if(!currentVideo) return;
-
   window.open(
     `https://www.youtube.com/watch?v=${currentVideo.id}`,
     "_blank",
@@ -1054,108 +1065,82 @@ $("youtubeBtn").addEventListener("click",()=>{
   );
 });
 
-/* ==========================================
-   DESCRIPTION EXPAND
-========================================== */
+/* =========================================
+   DESCRIPTION
+========================================= */
 
 $("descriptionToggle").addEventListener("click",()=>{
-
-  const description = $("currentDescription");
-  const collapsed = description.classList.toggle("collapsed");
-
-  $("descriptionToggle").textContent =
-    collapsed ? "Show more" : "Show less";
+  const description=$("currentDescription");
+  const collapsed=description.classList.toggle("collapsed");
+  $("descriptionToggle").textContent=collapsed?"Show more":"Show less";
 });
 
-/* ==========================================
+/* =========================================
    PLAYBACK SPEED
-========================================== */
+========================================= */
 
 $("speedSelect").addEventListener("change",event=>{
-
   if(!playerReady) return;
-
-  const speed = Number(event.target.value);
-
+  const speed=Number(event.target.value);
   player.setPlaybackRate(speed);
   showStatus(`Playback speed: ${speed}×`);
 });
 
-/* ==========================================
+/* =========================================
    AUTOPLAY / REPEAT / SHUFFLE
-========================================== */
+========================================= */
 
 $("autoplayToggle").addEventListener("change",event=>{
-
-  autoplay = event.target.checked;
-
-  showStatus(
-    autoplay ? "Autoplay enabled." : "Autoplay disabled."
-  );
+  autoplay=event.target.checked;
+  showStatus(autoplay?"Autoplay enabled.":"Autoplay disabled.");
 });
 
 $("repeatToggle").addEventListener("change",event=>{
-
-  repeatCurrent = event.target.checked;
-
-  showStatus(
-    repeatCurrent
-    ? "Repeat current video enabled."
-    : "Repeat current video disabled."
-  );
+  repeatCurrent=event.target.checked;
+  showStatus(repeatCurrent
+    ?"Repeat current video enabled."
+    :"Repeat current video disabled.");
 });
 
 $("shuffleBtn").addEventListener("click",()=>{
-
-  shuffleMode = !shuffleMode;
-
+  shuffleMode=!shuffleMode;
   $("shuffleBtn").classList.toggle("active",shuffleMode);
-
-  showStatus(
-    shuffleMode ? "Shuffle mode enabled." : "Shuffle mode disabled."
-  );
+  showStatus(shuffleMode?"Shuffle mode enabled.":"Shuffle mode disabled.");
 });
 
 $("clearQueueBtn").addEventListener("click",()=>{
-
-  queue = [];
-
+  queue=[];
   renderQueue();
+  updatePlayerButtons();
   showStatus("Queue cleared.");
 });
 
-/* ==========================================
+/* =========================================
    QUEUE TABS
-========================================== */
+========================================= */
 
 $("queueTab").addEventListener("click",()=>{
-
-  showingHistory = false;
-
+  showingHistory=false;
   $("queueTab").classList.add("active");
   $("historyTab").classList.remove("active");
-
   renderQueue();
 });
 
 $("historyTab").addEventListener("click",()=>{
-
-  showingHistory = true;
-
+  showingHistory=true;
   $("historyTab").classList.add("active");
   $("queueTab").classList.remove("active");
-
   renderQueue();
 });
 
-/* ==========================================
+/* =========================================
    INITIALIZATION
-========================================== */
+========================================= */
 
-$("year").textContent = new Date().getFullYear();
-
+$("year").textContent=new Date().getFullYear();
 renderQueue();
 updatePagination();
+updatePlayerButtons();
 
 </script>
 </body>
