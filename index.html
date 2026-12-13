@@ -2,56 +2,86 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="google-site-verification" content="WMyALkVdNCLvMdr-5XSE1uGBc9of_7ynRke9Ev9cGVw" />
+<meta name="google-site-verification" content="WMyALkVdNCLvMdr-5XSE1uGBc9of_7ynRke9Ev9cGVw">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1020">
 <meta name="robots" content="index,follow,max-image-preview:large">
 
-<meta name="description" content="Okan Bedir helps new graduates and professionals build affordable portfolio websites, strengthen their online presence, and discover practical AI tools and digital workflows.">
+<meta name="description" content="Okan Bedir helps graduates and professionals build affordable portfolio websites and discover practical AI tools. Explore free online tools including AI background removal and YouTube playlist extraction.">
 <meta name="author" content="Okan Bedir">
-<meta name="keywords" content="graduate portfolio website, website for new graduates, affordable personal website, professional portfolio website, Wix website design, Wix Studio, affordable AI tools, AI tools for professionals, digital solutions, Okan Bedir">
+<meta name="keywords" content="graduate portfolio website, affordable personal website, professional portfolio website, Wix website design, AI tools, free online tools, background remover, YouTube playlist extractor, digital solutions, Okan Bedir">
 
 <link rel="canonical" href="https://okanbedir.github.io/">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Okan Bedir | Digital Solutions">
-<meta property="og:title" content="Okan Bedir | Affordable Websites & Practical AI Solutions">
-<meta property="og:description" content="Helping new graduates and professionals build a strong online presence with portfolio websites, web solutions and practical AI tools.">
+<meta property="og:title" content="Okan Bedir | Websites, Digital Solutions & Free Tools">
+<meta property="og:description" content="Professional portfolio websites, digital solutions and free browser-based tools.">
 <meta property="og:url" content="https://okanbedir.github.io/">
 <meta property="og:image" content="https://okanbedir.github.io/og-image.jpg">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Okan Bedir | Affordable Websites & Practical AI Solutions">
-<meta name="twitter:description" content="Portfolio websites, digital solutions and practical AI workflows for graduates and professionals.">
+<meta name="twitter:title" content="Okan Bedir | Digital Solutions & Free Tools">
+<meta name="twitter:description" content="Portfolio websites, digital solutions and free online tools.">
 <meta name="twitter:image" content="https://okanbedir.github.io/og-image.jpg">
 
-<title>Okan Bedir | Portfolio Websites & Affordable AI Solutions</title>
+<title>Okan Bedir | Digital Solutions, Websites & Free Online Tools</title>
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Okan Bedir",
-  "url": "https://okanbedir.github.io/",
-  "email": "okan@etik.com",
-  "jobTitle": "Digital Solutions Consultant",
-  "description": "Digital solutions professional helping graduates and businesses with portfolio websites, web experiences and practical AI workflows.",
-  "sameAs": [
-    "https://www.facebook.com/okanbedir.github",
-    "https://www.instagram.com/okanbedir.github/",
-    "https://www.youtube.com/@okanbedir.github"
-  ],
-  "knowsAbout": [
-    "Graduate portfolio websites",
-    "Personal website design",
-    "Wix",
-    "Wix Studio",
-    "Web development",
-    "AI tools",
-    "Digital automation",
-    "E-commerce"
+  "@graph": [
+    {
+      "@type": "Person",
+      "name": "Okan Bedir",
+      "url": "https://okanbedir.github.io/",
+      "email": "okan@etik.com",
+      "jobTitle": "Digital Solutions Consultant",
+      "description": "Digital solutions professional helping graduates and businesses with portfolio websites, web experiences and practical AI workflows.",
+      "sameAs": [
+        "https://www.facebook.com/okanbedir.github",
+        "https://www.instagram.com/okanbedir.github/",
+        "https://www.youtube.com/@okanbedir.github"
+      ],
+      "knowsAbout": [
+        "Graduate portfolio websites",
+        "Personal website design",
+        "Wix",
+        "Wix Studio",
+        "Web development",
+        "AI tools",
+        "Digital automation",
+        "E-commerce"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "Okan Bedir",
+      "url": "https://okanbedir.github.io/",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ItemList",
+      "name": "Okan Bedir Free Online Tools",
+      "description": "Free browser-based digital tools.",
+      "url": "https://okanbedir.github.io/#tools",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Remove BG - AI Background Remover",
+          "url": "https://okanbedir.github.io/remove-bg.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "YouTube Playlist Extractor",
+          "url": "https://okanbedir.github.io/youtube-playlist-extractor.html"
+        }
+      ]
+    }
   ]
 }
 </script>
@@ -94,7 +124,7 @@ border-bottom:1px solid var(--line)
 
 nav{
 display:flex;
-gap:25px;
+gap:22px;
 color:var(--muted);
 font-size:.92rem
 }
@@ -317,6 +347,101 @@ font-size:.9rem;
 margin:0
 }
 
+/* FREE TOOLS */
+
+.tools-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px
+}
+
+.tool-card{
+position:relative;
+display:flex;
+flex-direction:column;
+padding:26px;
+min-height:260px;
+border:1px solid var(--line);
+border-radius:18px;
+background:linear-gradient(145deg,#ffffff0d,#ffffff04);
+transition:transform .25s,border-color .25s,background .25s
+}
+
+.tool-card:hover{
+transform:translateY(-5px);
+border-color:#9baaff88;
+background:linear-gradient(145deg,#9baaff12,#68e1c108)
+}
+
+.tool-icon{
+width:52px;
+height:52px;
+display:grid;
+place-items:center;
+border-radius:14px;
+background:#9baaff20;
+color:#b9c2ff;
+font-size:1.55rem;
+margin-bottom:20px
+}
+
+.tool-icon.youtube{
+background:#ff444420;
+color:#ff7777
+}
+
+.tool-card h3{
+font-size:1.25rem;
+margin:0 0 8px
+}
+
+.tool-card p{
+color:var(--muted);
+font-size:.94rem;
+margin:0 0 20px
+}
+
+.tool-meta{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-top:auto
+}
+
+.tool-status{
+font-size:.72rem;
+font-weight:800;
+letter-spacing:.08em;
+text-transform:uppercase;
+color:var(--b)
+}
+
+.tool-status.soon{color:#f5c778}
+
+.tool-link{
+color:var(--a);
+font-size:.9rem;
+font-weight:750
+}
+
+.tool-card.disabled{
+opacity:.82;
+cursor:default
+}
+
+.tool-card.disabled:hover{
+transform:none;
+border-color:var(--line);
+background:linear-gradient(145deg,#ffffff0d,#ffffff04)
+}
+
+.tools-note{
+color:var(--muted);
+font-size:.88rem;
+margin-top:22px
+}
+
 .cta{
 padding:38px;
 border:1px solid #9baaff55;
@@ -380,9 +505,10 @@ padding:70px 0
 .wrap{width:calc(100% - 30px)}
 nav{display:none}
 .hero{padding:60px 0}
-.about,.cards,.projects,.steps{grid-template-columns:1fr}
+.about,.cards,.projects,.steps,.tools-grid{grid-template-columns:1fr}
 section{padding:56px 0}
 .cta{padding:25px}
+.tool-card{min-height:240px}
 }
 </style>
 </head>
@@ -396,6 +522,7 @@ section{padding:56px 0}
 <a href="#about">About</a>
 <a href="#services">Services</a>
 <a href="#projects">Projects</a>
+<a href="#tools">Free Tools</a>
 <a href="#approach">Approach</a>
 </nav>
 
@@ -527,6 +654,62 @@ I'm Okan Bedir. I help new graduates, early-career professionals and growing bus
 </div>
 </section>
 
+<!-- FREE TOOLS SECTION -->
+
+<section id="tools">
+<div class="wrap">
+
+<div class="head">
+<div class="kicker">Free digital tools</div>
+<h2 class="title">Useful tools. No unnecessary complexity.</h2>
+<p class="intro">Explore simple, accessible browser-based tools designed to make everyday digital tasks easier. Free to use, with no software installation required.</p>
+</div>
+
+<div class="tools-grid">
+
+<a class="tool-card" href="https://okanbedir.github.io/remove-bg.html">
+
+<div class="tool-icon">✂</div>
+
+<h3>Remove BG</h3>
+
+<p>
+Remove image backgrounds with AI directly in your browser. Create transparent PNG images without uploading your photos to our server.
+</p>
+
+<div class="tool-meta">
+<span class="tool-status">● Available</span>
+<span class="tool-link">Open Tool ↗</span>
+</div>
+
+</a>
+
+<div class="tool-card disabled" aria-label="YouTube Playlist Extractor coming soon">
+
+<div class="tool-icon youtube">▶</div>
+
+<h3>YouTube Playlist Extractor</h3>
+
+<p>
+Extract video titles, video IDs and links from YouTube playlists. Copy or export your video lists easily.
+</p>
+
+<div class="tool-meta">
+<span class="tool-status soon">● Coming Soon</span>
+<span class="tool-link">Coming Soon</span>
+</div>
+
+</div>
+
+</div>
+
+<p class="tools-note">
+More free digital tools are currently in development. Built to be simple, practical and accessible.
+</p>
+
+</div>
+</section>
+
 <section id="projects">
 <div class="wrap">
 
@@ -638,7 +821,7 @@ Need a professional portfolio website, a new business website or help finding pr
 <footer>
 <div class="wrap foot">
 <span>© <span id="year"></span> Okan Bedir. All rights reserved.</span>
-<span>Portfolio Websites · Digital Solutions · AI Workflows</span>
+<span>Portfolio Websites · Digital Solutions · Free Online Tools</span>
 </div>
 </footer>
 
