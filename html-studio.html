@@ -223,47 +223,52 @@ font-size:clamp(1.8rem,4vw,2.5rem);
 line-height:1.1;letter-spacing:-.045em;margin:8px 0
 }
 .studio-intro p{color:var(--muted);margin:0}
-.field{margin-bottom:21px}
+.field{margin-bottom:19px}
 .field label{
 display:flex;justify-content:space-between;align-items:center;
 gap:10px;font-weight:750;font-size:.92rem;margin-bottom:9px
 }
 .field label small{color:var(--muted);font-weight:400}
-.field textarea,.field input,.field select{
+.field input,.field textarea,.field select{
 width:100%;background:#080e1c;color:var(--text);
 border:1px solid #ffffff24;border-radius:12px;
 padding:13px 15px;outline:none
 }
-.field textarea{min-height:250px;resize:vertical;line-height:1.7}
+.field textarea{min-height:105px;resize:vertical;line-height:1.7}
 .field textarea:focus,.field input:focus,.field select:focus{
 border-color:var(--a);box-shadow:0 0 0 3px #9baaff17
 }
 .field select option{background:#121b30}
-.field textarea::placeholder,.field input::placeholder{color:#77839a}
-.hint{font-size:.8rem;color:var(--muted);margin-top:8px}
-.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.section-label{
-font-size:.78rem;letter-spacing:.13em;color:var(--b);
-font-weight:850;text-transform:uppercase;margin:27px 0 14px
+.field input::placeholder,.field textarea::placeholder{color:#77839a}
+.hint{font-size:.8rem;color:var(--muted);margin-top:7px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.wizard-progress{display:flex;gap:6px;margin:20px 0 28px}
+.progress-segment{height:5px;flex:1;background:#ffffff15;border-radius:20px}
+.progress-segment.active{background:linear-gradient(90deg,var(--a),var(--b))}
+.wizard-step{display:none;animation:fadeIn .25s ease}
+.wizard-step.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.step-heading{margin-bottom:24px}
+.step-heading small{color:var(--b);font-weight:800;letter-spacing:.14em}
+.step-heading h3{font-size:1.8rem;line-height:1.15;margin:7px 0}
+.step-heading p{color:var(--muted);margin:0}
+.wizard-footer{
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;border-top:1px solid var(--line);padding-top:22px;margin-top:25px
 }
-.template-grid{
-display:grid;grid-template-columns:repeat(5,1fr);gap:10px
-}
-.template-option{
+.wizard-count{font-size:.83rem;color:var(--muted)}
+.template-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.template-option,.palette-option{
 border:1px solid var(--line);border-radius:13px;
-background:#ffffff06;padding:12px 10px;text-align:left;
+background:#ffffff06;padding:11px;text-align:left;
 cursor:pointer;color:var(--text);transition:.2s;min-width:0
 }
-.template-option:hover{border-color:#9baaff88;background:#9baaff0d}
-.template-option.active{
+.template-option:hover,.palette-option:hover{border-color:#9baaff88}
+.template-option.active,.palette-option.active{
 border-color:var(--a);background:#9baaff18;
 box-shadow:0 0 0 2px #9baaff18
 }
-.template-art{
-height:58px;border-radius:8px;margin-bottom:10px;
-overflow:hidden;display:flex;gap:4px;padding:6px;
-background:#202b43
-}
+.template-art{height:58px;border-radius:8px;margin-bottom:9px;display:flex;gap:4px;padding:6px;background:#202b43}
 .template-art span{display:block;border-radius:3px;background:#aab5ca44}
 .template-art.editorial span:first-child{width:65%;background:#f1e8d8}
 .template-art.editorial span:last-child{flex:1;background:#b9a98d}
@@ -275,33 +280,36 @@ background:#202b43
 .template-art.luxury span{background:#d0b88a}
 .template-art.bold{background:#2c2353}
 .template-art.bold span{background:#a99bff}
-.template-option strong{display:block;font-size:.83rem}
+.template-option strong{display:block;font-size:.82rem}
 .template-option small{display:block;color:var(--muted);font-size:.7rem;line-height:1.4;margin-top:3px}
 .palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.palette-option{
-border:1px solid var(--line);border-radius:13px;
-padding:10px;background:#ffffff06;cursor:pointer;
-text-align:left;color:var(--text);transition:.2s
-}
-.palette-option.active{border-color:var(--a);box-shadow:0 0 0 2px #9baaff18}
 .swatches{display:flex;gap:4px;margin-bottom:9px}
 .swatch{height:26px;flex:1;border-radius:5px}
 .palette-option strong{font-size:.78rem}
-.studio-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.go-btn{min-width:170px;min-height:49px;font-size:1rem}
-.message{
-display:none;padding:13px 15px;border-radius:10px;
-margin-top:15px;font-size:.87rem
+.section-label{font-size:.78rem;letter-spacing:.13em;color:var(--b);font-weight:850;text-transform:uppercase;margin:25px 0 13px}
+.check-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.check-item{
+display:flex;align-items:center;gap:10px;padding:11px 13px;
+border:1px solid var(--line);border-radius:10px;background:#ffffff06;
+font-size:.87rem;color:var(--muted)
 }
+.check-item input{accent-color:var(--a);width:17px;height:17px}
+.ai-panel{
+padding:17px;border:1px solid #68e1c144;border-radius:14px;
+background:linear-gradient(120deg,#68e1c10d,#9baaff0d);margin:20px 0
+}
+.ai-panel strong{display:block;margin-bottom:5px}
+.ai-panel p{color:var(--muted);font-size:.85rem;margin:0}
+.ai-status{font-size:.8rem;color:var(--b);margin-top:8px}
+.studio-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.go-btn{min-width:180px;min-height:49px;font-size:1rem}
+.message{display:none;padding:13px 15px;border-radius:10px;margin-top:15px;font-size:.87rem}
 .message.show{display:block}
 .message.error{background:#ff55551a;color:#ffaaaa;border:1px solid #ff555533}
 .message.success{background:#68e1c114;color:var(--b);border:1px solid #68e1c133}
 .output-section{display:none;margin-top:30px;border-top:1px solid var(--line);padding-top:25px}
 .output-section.show{display:block}
-.output-head{
-display:flex;justify-content:space-between;gap:15px;
-align-items:center;flex-wrap:wrap;margin-bottom:15px
-}
+.output-head{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
 .output-head h3{margin:0}
 .output-tabs{display:flex;gap:7px;flex-wrap:wrap}
 .tab-btn{
@@ -309,18 +317,18 @@ padding:8px 13px;border:1px solid var(--line);border-radius:9px;
 background:#ffffff08;color:var(--muted);cursor:pointer;font-size:.82rem
 }
 .tab-btn.active{background:#9baaff20;color:var(--text);border-color:#9baaff77}
-.preview-frame{
-width:100%;height:680px;background:white;
-border:1px solid var(--line);border-radius:12px
-}
+.preview-frame{width:100%;height:680px;background:white;border:1px solid var(--line);border-radius:12px}
 .code-output{
 display:none;width:100%;height:680px;resize:vertical;
 background:#070b15;color:#c8d6ff;border:1px solid var(--line);
-border-radius:12px;padding:16px;
-font:12px/1.6 ui-monospace,Consolas,monospace
+border-radius:12px;padding:16px;font:12px/1.6 ui-monospace,Consolas,monospace
 }
 .output-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
 .output-note{color:var(--muted);font-size:.78rem;margin-top:14px}
+.seo-preview{padding:16px;border:1px solid var(--line);border-radius:12px;background:#ffffff06;margin-top:15px}
+.seo-preview strong{color:#8ab4f8;display:block;font-size:1.05rem}
+.seo-preview span{color:#68e1c1;font-size:.78rem}
+.seo-preview p{color:var(--muted);font-size:.85rem;margin:5px 0 0}
 @media(max-width:900px){
 .template-grid,.palette-grid{grid-template-columns:repeat(3,1fr)}
 }
@@ -334,7 +342,7 @@ font:12px/1.6 ui-monospace,Consolas,monospace
 .wrap{width:calc(100% - 30px)}
 nav{display:none}
 .hero{padding:60px 0}
-.cards,.projects,.steps,.tools-grid,.settings-grid{grid-template-columns:1fr}
+.cards,.projects,.steps,.tools-grid,.form-grid{grid-template-columns:1fr}
 section{padding:56px 0}
 .cta{padding:25px}
 .tool-card{min-height:230px}
@@ -342,6 +350,8 @@ section{padding:56px 0}
 .studio-head{padding:17px}
 .template-grid,.palette-grid{grid-template-columns:repeat(2,1fr)}
 .preview-frame,.code-output{height:540px}
+.check-list{grid-template-columns:1fr}
+.wizard-footer{align-items:flex-end}
 }
 </style>
 </head>
@@ -408,14 +418,14 @@ I'm Okan Bedir. I help new graduates, early-career professionals and growing bus
 <div class="head">
 <div class="kicker">Free website creation workspace</div>
 <h2 class="title">Your story. Your design. Your website.</h2>
-<p class="intro">Write your project brief, choose an industry, select a layout and pick your colors. HTML Studio creates a standalone HTML website directly in your browser.</p>
+<p class="intro">A guided website-building workspace. Answer a few questions, choose your visual direction and generate a complete HTML website.</p>
 </div>
 
 <div class="studio-box">
 <div class="studio-head">
 <div class="studio-brand">
 <div class="studio-logo">&lt;/&gt;</div>
-<div><strong>HTML Studio</strong><small>Local HTML Website Generator</small></div>
+<div><strong>HTML Studio</strong><small>Guided AI Website Builder</small></div>
 </div>
 <div class="studio-status" id="studioStatus">● Ready to create</div>
 </div>
@@ -423,67 +433,69 @@ I'm Okan Bedir. I help new graduates, early-career professionals and growing bus
 <div class="studio-body">
 
 <div class="studio-intro">
-<div class="kicker">01 / Your project</div>
-<h3>Tell us everything about your idea.</h3>
-<p>Write the story, business details, services, audience, features, contact information and any other content you want on the website.</p>
+<div class="kicker">Your website starts here</div>
+<h3>Let's build your website, step by step.</h3>
+<p>Complete the questions below. You control the content, design, sections and SEO details.</p>
+</div>
+
+<div class="wizard-progress" id="wizardProgress">
+<div class="progress-segment active"></div>
+<div class="progress-segment"></div>
+<div class="progress-segment"></div>
+<div class="progress-segment"></div>
+<div class="progress-segment"></div>
+<div class="progress-segment"></div>
+<div class="progress-segment"></div>
+</div>
+
+<!-- STEP 1 -->
+<div class="wizard-step active" data-step="0">
+<div class="step-heading">
+<small>STEP 01 / IDENTITY</small>
+<h3>What is this website about?</h3>
+<p>First, let's understand the brand or person behind the website.</p>
 </div>
 
 <div class="field">
-<label for="brief">Project brief <small id="charCount">0 characters</small></label>
-<textarea id="brief" placeholder="Example:
-
-LUMINA is a modern skincare studio based in London.
-
-The founder is a licensed skincare specialist with a passion for personalized treatments. The studio offers facial treatments, skin consultations and professional skincare routines.
-
-The target audience is women and men aged 25-45 who value quality, healthy skin and a calm premium experience.
-
-The brand personality is elegant, trustworthy, warm and contemporary.
-
-Services:
-- Signature facial treatment
-- Skin analysis
-- Personalized skincare consultation
-- Professional treatment plans
-
-The website should introduce the studio, explain its services, communicate the brand story and encourage visitors to make an appointment.
-
-Contact:
-Email: hello@example.com
-Instagram: @lumina.studio
-
-Additional requirements:
-A beautiful hero section, about section, service presentation, benefits, FAQ, contact section and a premium footer.
-
-Design should feel luxurious, clean and editorial."></textarea>
-<div class="hint">Tip: Use headings or separate paragraphs to organize your information. The generator will turn your text into structured website sections.</div>
+<label for="brandName">Brand / Business / Personal name *</label>
+<input id="brandName" placeholder="e.g. Lumina Skincare Studio" required>
 </div>
 
-<div class="section-label">02 / Choose your industry</div>
-<div class="settings-grid">
 <div class="field">
-<label for="sector">Industry / Business category</label>
+<label for="tagline">Tagline or short slogan</label>
+<input id="tagline" placeholder="e.g. A better approach to everyday skincare">
+</div>
+
+<div class="field">
+<label for="shortIntro">What does this business or person do? *</label>
+<textarea id="shortIntro" placeholder="Describe the business, profession, products or main purpose in a few sentences."></textarea>
+</div>
+
+<div class="form-grid">
+<div class="field">
+<label for="sector">Industry *</label>
 <select id="sector">
-<option value="portfolio">Personal Portfolio & Professional Profile</option>
-<option value="health">Healthcare & Medical</option>
-<option value="beauty">Beauty, Skincare & Wellness</option>
-<option value="fitness">Fitness & Personal Training</option>
-<option value="food">Restaurant, Cafe & Food</option>
-<option value="realestate">Real Estate & Property</option>
-<option value="agency">Creative Agency & Marketing</option>
-<option value="technology">Technology & Software</option>
-<option value="education">Education & Coaching</option>
-<option value="legal">Legal & Consulting</option>
-<option value="finance">Finance & Accounting</option>
-<option value="travel">Travel & Hospitality</option>
-<option value="construction">Construction & Architecture</option>
-<option value="ecommerce">E-commerce & Products</option>
-<option value="events">Events & Photography</option>
+<option value="business">Corporate / Business</option>
+<option value="portfolio">Personal Portfolio</option>
+<option value="agency">Creative Agency</option>
+<option value="health">Healthcare / Medical</option>
+<option value="beauty">Beauty / Wellness</option>
+<option value="fitness">Fitness / Sports</option>
+<option value="food">Restaurant / Cafe</option>
+<option value="realestate">Real Estate</option>
+<option value="technology">Technology / SaaS</option>
+<option value="education">Education / Coaching</option>
+<option value="legal">Legal / Consulting</option>
+<option value="finance">Finance / Accounting</option>
+<option value="travel">Travel / Hospitality</option>
+<option value="construction">Construction / Architecture</option>
+<option value="ecommerce">E-commerce / Products</option>
+<option value="events">Events / Photography</option>
 </select>
 </div>
 <div class="field">
-<label for="language">Website language</label>
-<select id="language">
+<label for="siteLanguage">Website language</label>
+<select id="siteLanguage">
 <option value="en">English</option>
 <option value="tr">Turkish</option>
 <option value="de">German</option>
@@ -492,174 +504,304 @@ Design should feel luxurious, clean and editorial."></textarea>
 <option value="pt">Portuguese</option>
 <option value="it">Italian</option>
 <option value="nl">Dutch</option>
-<option value="same">Same language as the brief</option>
 </select>
 </div>
 </div>
+</div>
 
-<div class="section-label">03 / Select your layout</div>
+<!-- STEP 2 -->
+<div class="wizard-step" data-step="1">
+<div class="step-heading">
+<small>STEP 02 / AUDIENCE</small>
+<h3>Who are we speaking to?</h3>
+<p>A good website speaks directly to the people it is designed for.</p>
+</div>
+
+<div class="field">
+<label for="audience">Target audience *</label>
+<textarea id="audience" placeholder="Who are the ideal visitors or customers? Include age range, profession, interests or business type if relevant."></textarea>
+</div>
+
+<div class="field">
+<label for="location">Business location / Service area</label>
+<input id="location" placeholder="e.g. London, United Kingdom / Worldwide">
+</div>
+
+<div class="field">
+<label for="positioning">How should the brand be perceived?</label>
+<select id="positioning">
+<option value="professional">Professional and trustworthy</option>
+<option value="premium">Premium and luxurious</option>
+<option value="friendly">Friendly and approachable</option>
+<option value="creative">Creative and expressive</option>
+<option value="modern">Modern and innovative</option>
+<option value="minimal">Simple and minimalist</option>
+<option value="bold">Bold and distinctive</option>
+</select>
+</div>
+
+<div class="field">
+<label for="difference">What makes this brand different?</label>
+<textarea id="difference" placeholder="Unique strengths, experience, approach, values or competitive advantages."></textarea>
+</div>
+</div>
+
+<!-- STEP 3 -->
+<div class="wizard-step" data-step="2">
+<div class="step-heading">
+<small>STEP 03 / CONTENT</small>
+<h3>What should visitors discover?</h3>
+<p>Add services, products, skills or other important information.</p>
+</div>
+
+<div class="field">
+<label for="services">Services / Products / Expertise *</label>
+<textarea id="services" placeholder="Enter each service or product on a separate line.
+
+Example:
+Personalized skincare consultation
+Signature facial treatment
+Professional skin analysis
+Aftercare recommendations"></textarea>
+<div class="hint">One item per line works best. Add a short explanation after a dash if needed.</div>
+</div>
+
+<div class="field">
+<label for="aboutContent">About / Story</label>
+<textarea id="aboutContent" placeholder="Tell the brand story, background, professional experience, mission or philosophy."></textarea>
+</div>
+
+<div class="field">
+<label for="benefits">Why should visitors choose this brand?</label>
+<textarea id="benefits" placeholder="List the most important benefits, strengths, guarantees or reasons to trust this business."></textarea>
+</div>
+
+<div class="field">
+<label for="extraContent">Additional information</label>
+<textarea id="extraContent" placeholder="Awards, qualifications, certifications, opening hours, delivery information, project details or anything else relevant."></textarea>
+</div>
+</div>
+
+<!-- STEP 4 -->
+<div class="wizard-step" data-step="3">
+<div class="step-heading">
+<small>STEP 04 / WEBSITE STRUCTURE</small>
+<h3>Choose the sections of your website.</h3>
+<p>Select the content blocks you want included in the final page.</p>
+</div>
+
+<div class="check-list">
+<label class="check-item"><input type="checkbox" name="sections" value="about" checked> About / Our Story</label>
+<label class="check-item"><input type="checkbox" name="sections" value="services" checked> Services / Products</label>
+<label class="check-item"><input type="checkbox" name="sections" value="benefits" checked> Why Choose Us</label>
+<label class="check-item"><input type="checkbox" name="sections" value="process" checked> Our Process</label>
+<label class="check-item"><input type="checkbox" name="sections" value="gallery"> Gallery / Visual Showcase</label>
+<label class="check-item"><input type="checkbox" name="sections" value="testimonials"> Testimonials</label>
+<label class="check-item"><input type="checkbox" name="sections" value="faq" checked> Frequently Asked Questions</label>
+<label class="check-item"><input type="checkbox" name="sections" value="contact" checked> Contact / Call to Action</label>
+</div>
+
+<div class="field" style="margin-top:22px">
+<label for="faqContent">FAQ questions and answers</label>
+<textarea id="faqContent" placeholder="Question: How can I book an appointment?
+Answer: Contact us through our website.
+
+Question: Do you offer online consultations?
+Answer: Yes, depending on availability."></textarea>
+</div>
+
+<div class="field">
+<label for="testimonialContent">Testimonials / Customer feedback</label>
+<textarea id="testimonialContent" placeholder="Only enter real customer feedback you have permission to publish. One testimonial per paragraph."></textarea>
+</div>
+
+<div class="field">
+<label for="galleryUrls">Image URLs (optional)</label>
+<textarea id="galleryUrls" placeholder="https://example.com/image-one.jpg
+https://example.com/image-two.jpg"></textarea>
+<div class="hint">Use direct image URLs that you own or have permission to publish. The generator will create visual areas if no images are supplied.</div>
+</div>
+</div>
+
+<!-- STEP 5 -->
+<div class="wizard-step" data-step="4">
+<div class="step-heading">
+<small>STEP 05 / DESIGN</small>
+<h3>Choose the visual direction.</h3>
+<p>Select a layout and color palette. These choices define the website's visual identity.</p>
+</div>
+
+<div class="section-label">Website layout</div>
 <div class="template-grid" id="templateGrid">
-
 <button type="button" class="template-option active" data-template="editorial">
 <div class="template-art editorial"><span></span><span></span></div>
-<strong>Editorial</strong>
-<small>Elegant typography and spacious sections</small>
+<strong>Editorial</strong><small>Elegant typography</small>
 </button>
-
 <button type="button" class="template-option" data-template="split">
 <div class="template-art split"><span></span><span></span></div>
-<strong>Split Layout</strong>
-<small>Large visual and balanced content</small>
+<strong>Split Layout</strong><small>Visual and content</small>
 </button>
-
 <button type="button" class="template-option" data-template="cards">
 <div class="template-art cards"><span></span><span></span><span></span></div>
-<strong>Grid System</strong>
-<small>Structured and modular presentation</small>
+<strong>Grid System</strong><small>Structured cards</small>
 </button>
-
 <button type="button" class="template-option" data-template="luxury">
 <div class="template-art luxury"><span></span><span></span></div>
-<strong>Luxury</strong>
-<small>Premium, refined and minimal</small>
+<strong>Luxury</strong><small>Premium minimal</small>
 </button>
-
 <button type="button" class="template-option" data-template="bold">
 <div class="template-art bold"><span></span><span></span></div>
-<strong>Bold Studio</strong>
-<small>Expressive, modern and creative</small>
+<strong>Bold Studio</strong><small>Expressive design</small>
 </button>
-
 </div>
 
-<div class="section-label">04 / Choose a color palette</div>
+<div class="section-label">Color palette</div>
 <div class="palette-grid" id="paletteGrid">
-
 <button type="button" class="palette-option active" data-palette="ocean">
-<div class="swatches">
-<span class="swatch" style="background:#102a43"></span>
-<span class="swatch" style="background:#1d5673"></span>
-<span class="swatch" style="background:#8fc7c2"></span>
-<span class="swatch" style="background:#f2eee7"></span>
-</div>
-<strong>Ocean Blue</strong>
+<div class="swatches"><span class="swatch" style="background:#102a43"></span><span class="swatch" style="background:#1d5673"></span><span class="swatch" style="background:#8fc7c2"></span><span class="swatch" style="background:#f2eee7"></span></div><strong>Ocean Blue</strong>
 </button>
-
 <button type="button" class="palette-option" data-palette="earth">
-<div class="swatches">
-<span class="swatch" style="background:#47352b"></span>
-<span class="swatch" style="background:#92745c"></span>
-<span class="swatch" style="background:#c9a985"></span>
-<span class="swatch" style="background:#f3eadc"></span>
-</div>
-<strong>Earth &amp; Sand</strong>
+<div class="swatches"><span class="swatch" style="background:#47352b"></span><span class="swatch" style="background:#92745c"></span><span class="swatch" style="background:#c9a985"></span><span class="swatch" style="background:#f3eadc"></span></div><strong>Earth &amp; Sand</strong>
 </button>
-
 <button type="button" class="palette-option" data-palette="forest">
-<div class="swatches">
-<span class="swatch" style="background:#183b32"></span>
-<span class="swatch" style="background:#39735a"></span>
-<span class="swatch" style="background:#b6c9a9"></span>
-<span class="swatch" style="background:#f0f1e8"></span>
-</div>
-<strong>Forest Green</strong>
+<div class="swatches"><span class="swatch" style="background:#183b32"></span><span class="swatch" style="background:#39735a"></span><span class="swatch" style="background:#b6c9a9"></span><span class="swatch" style="background:#f0f1e8"></span></div><strong>Forest Green</strong>
 </button>
-
 <button type="button" class="palette-option" data-palette="rose">
-<div class="swatches">
-<span class="swatch" style="background:#542f40"></span>
-<span class="swatch" style="background:#a45e72"></span>
-<span class="swatch" style="background:#e5b9b4"></span>
-<span class="swatch" style="background:#fff1eb"></span>
-</div>
-<strong>Rose &amp; Blush</strong>
+<div class="swatches"><span class="swatch" style="background:#542f40"></span><span class="swatch" style="background:#a45e72"></span><span class="swatch" style="background:#e5b9b4"></span><span class="swatch" style="background:#fff1eb"></span></div><strong>Rose &amp; Blush</strong>
 </button>
-
 <button type="button" class="palette-option" data-palette="mono">
-<div class="swatches">
-<span class="swatch" style="background:#171717"></span>
-<span class="swatch" style="background:#414141"></span>
-<span class="swatch" style="background:#999999"></span>
-<span class="swatch" style="background:#f3f3f3"></span>
-</div>
-<strong>Monochrome</strong>
+<div class="swatches"><span class="swatch" style="background:#171717"></span><span class="swatch" style="background:#414141"></span><span class="swatch" style="background:#999999"></span><span class="swatch" style="background:#f3f3f3"></span></div><strong>Monochrome</strong>
 </button>
-
 <button type="button" class="palette-option" data-palette="midnight">
-<div class="swatches">
-<span class="swatch" style="background:#11152d"></span>
-<span class="swatch" style="background:#393c73"></span>
-<span class="swatch" style="background:#8f8bea"></span>
-<span class="swatch" style="background:#e9e8ff"></span>
-</div>
-<strong>Midnight Violet</strong>
+<div class="swatches"><span class="swatch" style="background:#11152d"></span><span class="swatch" style="background:#393c73"></span><span class="swatch" style="background:#8f8bea"></span><span class="swatch" style="background:#e9e8ff"></span></div><strong>Midnight Violet</strong>
 </button>
-
 <button type="button" class="palette-option" data-palette="sunset">
-<div class="swatches">
-<span class="swatch" style="background:#632f26"></span>
-<span class="swatch" style="background:#bd6447"></span>
-<span class="swatch" style="background:#e7a36d"></span>
-<span class="swatch" style="background:#fff0d9"></span>
-</div>
-<strong>Sunset</strong>
+<div class="swatches"><span class="swatch" style="background:#632f26"></span><span class="swatch" style="background:#bd6447"></span><span class="swatch" style="background:#e7a36d"></span><span class="swatch" style="background:#fff0d9"></span></div><strong>Sunset</strong>
 </button>
-
 <button type="button" class="palette-option" data-palette="sky">
-<div class="swatches">
-<span class="swatch" style="background:#193c5a"></span>
-<span class="swatch" style="background:#4d91b5"></span>
-<span class="swatch" style="background:#a8d5e5"></span>
-<span class="swatch" style="background:#f3f9fc"></span>
-</div>
-<strong>Sky &amp; Ice</strong>
+<div class="swatches"><span class="swatch" style="background:#193c5a"></span><span class="swatch" style="background:#4d91b5"></span><span class="swatch" style="background:#a8d5e5"></span><span class="swatch" style="background:#f3f9fc"></span></div><strong>Sky &amp; Ice</strong>
 </button>
-
 <button type="button" class="palette-option" data-palette="olive">
-<div class="swatches">
-<span class="swatch" style="background:#343b24"></span>
-<span class="swatch" style="background:#77794c"></span>
-<span class="swatch" style="background:#c3b987"></span>
-<span class="swatch" style="background:#f5f0dc"></span>
-</div>
-<strong>Olive &amp; Cream</strong>
+<div class="swatches"><span class="swatch" style="background:#343b24"></span><span class="swatch" style="background:#77794c"></span><span class="swatch" style="background:#c3b987"></span><span class="swatch" style="background:#f5f0dc"></span></div><strong>Olive &amp; Cream</strong>
 </button>
-
 <button type="button" class="palette-option" data-palette="coral">
-<div class="swatches">
-<span class="swatch" style="background:#263b43"></span>
-<span class="swatch" style="background:#d56c5b"></span>
-<span class="swatch" style="background:#f1ad8d"></span>
-<span class="swatch" style="background:#fff2e9"></span>
-</div>
-<strong>Coral</strong>
+<div class="swatches"><span class="swatch" style="background:#263b43"></span><span class="swatch" style="background:#d56c5b"></span><span class="swatch" style="background:#f1ad8d"></span><span class="swatch" style="background:#fff2e9"></span></div><strong>Coral</strong>
 </button>
-
 </div>
 
-<div class="section-label">05 / Final options</div>
-<div class="settings-grid">
+<div class="field" style="margin-top:22px">
+<label for="designNotes">Additional design direction</label>
+<textarea id="designNotes" placeholder="e.g. Large typography, subtle animations, premium photography, clean navigation, rounded cards, spacious layout..."></textarea>
+</div>
+</div>
+
+<!-- STEP 6 -->
+<div class="wizard-step" data-step="5">
+<div class="step-heading">
+<small>STEP 06 / CONTACT & SEO</small>
+<h3>Make your website discoverable.</h3>
+<p>Provide contact details and search engine information.</p>
+</div>
+
+<div class="form-grid">
 <div class="field">
-<label for="contentStyle">Content presentation</label>
-<select id="contentStyle">
-<option value="detailed">Detailed and comprehensive</option>
-<option value="balanced" selected>Balanced and professional</option>
-<option value="minimal">Concise and minimalist</option>
-</select>
+<label for="email">Email address</label>
+<input id="email" type="email" placeholder="hello@example.com">
 </div>
 <div class="field">
-<label for="contactOption">Contact section</label>
-<select id="contactOption">
-<option value="auto" selected>Use contact details from my brief</option>
-<option value="email">Email-focused contact section</option>
-<option value="simple">Simple contact information</option>
+<label for="phone">Phone number</label>
+<input id="phone" type="tel" placeholder="+44 000 000 0000">
+</div>
+<div class="field">
+<label for="website">Existing website URL</label>
+<input id="website" type="url" placeholder="https://example.com">
+</div>
+<div class="field">
+<label for="whatsapp">WhatsApp number</label>
+<input id="whatsapp" placeholder="International format, digits only">
+</div>
+<div class="field">
+<label for="instagram">Instagram URL</label>
+<input id="instagram" type="url" placeholder="https://instagram.com/brand">
+</div>
+<div class="field">
+<label for="linkedin">LinkedIn URL</label>
+<input id="linkedin" type="url" placeholder="https://linkedin.com/company/brand">
+</div>
+</div>
+
+<div class="field">
+<label for="address">Business address</label>
+<textarea id="address" placeholder="Street, city, region, country"></textarea>
+</div>
+
+<div class="field">
+<label for="seoKeywords">SEO keywords</label>
+<input id="seoKeywords" placeholder="e.g. skincare studio London, facial treatments">
+<div class="hint">Separate keywords with commas. AI can suggest additional relevant phrases.</div>
+</div>
+
+<div class="field">
+<label for="seoDescription">SEO meta description</label>
+<textarea id="seoDescription" placeholder="Describe the website in approximately 150–160 characters. Leave blank to let the generator create a draft."></textarea>
+</div>
+
+<div class="field">
+<label for="ctaText">Main call-to-action text</label>
+<input id="ctaText" placeholder="e.g. Book an Appointment / Get a Consultation">
+</div>
+</div>
+
+<!-- STEP 7 -->
+<div class="wizard-step" data-step="6">
+<div class="step-heading">
+<small>STEP 07 / REVIEW & GENERATE</small>
+<h3>Everything is ready.</h3>
+<p>Review your project details and choose how much content support you need.</p>
+</div>
+
+<div class="ai-panel">
+<strong>✦ Local AI content assistant</strong>
+<p>The optional AI model runs in your browser. It can help refine your website's wording and SEO suggestions. The model is downloaded on first use. No API key is needed.</p>
+<div class="ai-status" id="aiStatus">AI model: Not loaded</div>
+</div>
+
+<div class="field">
+<label for="aiMode">Content generation mode</label>
+<select id="aiMode">
+<option value="auto">Use AI if available, otherwise standard generation</option>
+<option value="standard">Standard generation only (fastest)</option>
+<option value="ai">Prioritize local AI enhancement</option>
 </select>
 </div>
+
+<div class="field">
+<label for="contentTone">Writing tone</label>
+<select id="contentTone">
+<option value="professional">Professional and clear</option>
+<option value="premium">Premium and sophisticated</option>
+<option value="friendly">Warm and approachable</option>
+<option value="persuasive">Persuasive and conversion-focused</option>
+<option value="minimal">Concise and direct</option>
+</select>
+</div>
+
+<div class="seo-preview">
+<strong id="reviewTitle">Your website title</strong>
+<span id="reviewUrl">Website preview</span>
+<p id="reviewDescription">Your SEO description will appear here.</p>
 </div>
 
 <div class="studio-actions">
-<button class="btn go-btn" id="generateBtn" type="button">GO → Generate Website</button>
-<button class="btn secondary" id="clearBtn" type="button">Clear All</button>
+<button class="btn go-btn" id="generateBtn" type="button">✦ Generate Website</button>
+<button class="btn secondary" id="aiLoadBtn" type="button">Load AI Model</button>
+</div>
+</div>
+
+<div class="wizard-footer">
+<button class="btn secondary" id="prevBtn" type="button" disabled>← Previous</button>
+<span class="wizard-count" id="stepCount">Step 1 of 7</span>
+<button class="btn" id="nextBtn" type="button">Next Step →</button>
 </div>
 
 <div class="message" id="message" role="status" aria-live="polite"></div>
@@ -673,8 +815,7 @@ Design should feel luxurious, clean and editorial."></textarea>
 </div>
 </div>
 
-<iframe class="preview-frame" id="preview" title="Generated website preview" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
-
+<iframe class="preview-frame" id="preview" title="Generated website preview" sandbox="allow-scripts allow-forms allow-popups"></iframe>
 <textarea class="code-output" id="sourceCode" spellcheck="false" aria-label="Generated HTML source"></textarea>
 
 <div class="output-actions">
@@ -682,7 +823,7 @@ Design should feel luxurious, clean and editorial."></textarea>
 <button class="btn secondary" id="copyBtn" type="button">Copy HTML</button>
 <button class="btn secondary" id="newTabBtn" type="button">Open Preview in New Tab</button>
 </div>
-<p class="output-note">Your generated website is a standalone HTML file. It does not require a server, API key or installation. Review the content and contact links before publishing.</p>
+<p class="output-note">Your website is a standalone HTML file. Review the generated text, contact details, images and SEO information before publishing. AI-generated content should always be checked for accuracy.</p>
 </div>
 
 </div>
@@ -737,7 +878,7 @@ Design should feel luxurious, clean and editorial."></textarea>
 <div class="tool-meta"><span class="tool-status">● Available</span><span class="tool-link">Open Tool ↗</span></div>
 </a>
 </div>
-<p class="tools-note" style="color:var(--muted);margin-top:22px">More free digital tools are in development.</p>
+<p style="color:var(--muted);margin-top:22px">More free digital tools are in development.</p>
 </div>
 </section>
 
@@ -801,12 +942,15 @@ Design should feel luxurious, clean and editorial."></textarea>
 <script>
 "use strict";
 
-document.getElementById("year").textContent=new Date().getFullYear();
-
 const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
+
+let currentStep=0;
 let selectedTemplate="editorial";
 let selectedPalette="ocean";
 let generatedHTML="";
+let aiGenerator=null;
+let aiLoading=false;
 
 const palettes={
 ocean:{name:"Ocean Blue",bg:"#f2eee7",surface:"#ffffff",text:"#102a43",muted:"#526777",primary:"#1d5673",accent:"#8fc7c2",line:"#d9e1df"},
@@ -821,219 +965,457 @@ olive:{name:"Olive & Cream",bg:"#f5f0dc",surface:"#fffdf5",text:"#343b24",muted:
 coral:{name:"Coral",bg:"#fff2e9",surface:"#ffffff",text:"#263b43",muted:"#687a7d",primary:"#d56c5b",accent:"#f1ad8d",line:"#ead9cf"}
 };
 
-const sectors={
-portfolio:{label:"Portfolio",subtitle:"A personal introduction and a showcase of professional work.",services:"Expertise",about:"About Me",contact:"Let's Connect",cta:"Explore My Work",items:["Professional Experience","Core Skills","Selected Projects","Education & Background"]},
-health:{label:"Healthcare",subtitle:"Professional care built around people, trust and wellbeing.",services:"Medical Services",about:"Our Approach",contact:"Book a Consultation",cta:"Discover Our Services",items:["Patient-Centred Care","Professional Expertise","Treatment Approach","Patient Information"]},
-beauty:{label:"Beauty & Wellness",subtitle:"A thoughtful approach to beauty, confidence and personal care.",services:"Our Treatments",about:"Our Philosophy",contact:"Book Your Appointment",cta:"Explore Treatments",items:["Personalized Treatments","Expert Care","Our Products","Your Experience"]},
-fitness:{label:"Fitness",subtitle:"Build strength, improve performance and move with purpose.",services:"Training Programs",about:"My Philosophy",contact:"Start Your Journey",cta:"Explore Programs",items:["Personal Training","Strength & Conditioning","Nutrition Guidance","Progress Tracking"]},
-food:{label:"Restaurant",subtitle:"A place where great ingredients, thoughtful preparation and memorable moments come together.",services:"Our Menu",about:"Our Story",contact:"Visit Us",cta:"Discover Our Menu",items:["Signature Dishes","Fresh Ingredients","Our Kitchen","Dining Experience"]},
-realestate:{label:"Real Estate",subtitle:"Thoughtful property guidance for your next move.",services:"Property Services",about:"Our Expertise",contact:"Find Your Property",cta:"Explore Properties",items:["Residential Properties","Property Consultation","Market Expertise","Investment Opportunities"]},
-agency:{label:"Creative Agency",subtitle:"Creative thinking and strategic execution for brands ready to move forward.",services:"What We Do",about:"Our Approach",contact:"Start a Project",cta:"Explore Our Work",items:["Brand Strategy","Creative Direction","Digital Campaigns","Content Production"]},
-technology:{label:"Technology",subtitle:"Building useful technology through thoughtful engineering and innovation.",services:"Solutions",about:"Our Technology",contact:"Talk to Our Team",cta:"Explore Solutions",items:["Digital Products","Software Development","Technology Consulting","Technical Support"]},
-education:{label:"Education",subtitle:"Learn with purpose, develop new skills and unlock your potential.",services:"Programs",about:"Our Learning Approach",contact:"Join a Program",cta:"Explore Courses",items:["Learning Programs","One-to-One Coaching","Workshops","Learning Resources"]},
-legal:{label:"Legal & Consulting",subtitle:"Clear guidance, professional insight and a structured approach to complex decisions.",services:"Practice Areas",about:"Professional Approach",contact:"Request a Consultation",cta:"Explore Our Expertise",items:["Legal Advisory","Business Consulting","Case Assessment","Professional Guidance"]},
-finance:{label:"Finance",subtitle:"Clear financial insight to support informed business decisions.",services:"Our Services",about:"Our Principles",contact:"Discuss Your Needs",cta:"Explore Services",items:["Financial Planning","Accounting Services","Business Advisory","Reporting & Analysis"]},
-travel:{label:"Travel & Hospitality",subtitle:"Discover meaningful places, thoughtful experiences and memorable journeys.",services:"Experiences",about:"Our Story",contact:"Plan Your Journey",cta:"Explore Destinations",items:["Travel Experiences","Accommodation","Local Discovery","Personalized Trips"]},
-construction:{label:"Architecture & Construction",subtitle:"Thoughtful design, technical expertise and quality built to last.",services:"Our Expertise",about:"Our Design Approach",contact:"Discuss Your Project",cta:"View Our Work",items:["Architecture","Interior Design","Construction Management","Project Planning"]},
-ecommerce:{label:"E-commerce",subtitle:"Discover products selected with quality, purpose and everyday value in mind.",services:"Featured Categories",about:"Our Brand",contact:"Customer Support",cta:"Explore Collection",items:["Featured Products","Product Quality","Customer Experience","Shipping & Support"]},
-events:{label:"Events & Photography",subtitle:"Capturing meaningful moments and creating experiences worth remembering.",services:"Our Services",about:"Our Creative Vision",contact:"Let's Work Together",cta:"View Our Portfolio",items:["Photography","Event Coverage","Creative Direction","Visual Storytelling"]}
+const sectorLabels={
+business:"Business & Corporate",
+portfolio:"Personal Portfolio",
+agency:"Creative Agency",
+health:"Healthcare",
+beauty:"Beauty & Wellness",
+fitness:"Fitness & Sports",
+food:"Restaurant & Cafe",
+realestate:"Real Estate",
+technology:"Technology",
+education:"Education",
+legal:"Legal & Consulting",
+finance:"Finance",
+travel:"Travel & Hospitality",
+construction:"Architecture & Construction",
+ecommerce:"E-commerce",
+events:"Events & Photography"
 };
 
 const templates={
-editorial:{name:"Editorial",font:"Georgia,serif",radius:"3px",hero:"editorial",spacing:"wide"},
-split:{name:"Split Layout",font:"Arial,sans-serif",radius:"14px",hero:"split",spacing:"normal"},
-cards:{name:"Grid System",font:"Arial,sans-serif",radius:"16px",hero:"cards",spacing:"normal"},
-luxury:{name:"Luxury",font:"Georgia,serif",radius:"2px",hero:"luxury",spacing:"wide"},
-bold:{name:"Bold Studio",font:"Arial,sans-serif",radius:"20px",hero:"bold",spacing:"compact"}
+editorial:{name:"Editorial",font:"Georgia,serif",radius:"3px"},
+split:{name:"Split Layout",font:"Arial,sans-serif",radius:"14px"},
+cards:{name:"Grid System",font:"Arial,sans-serif",radius:"16px"},
+luxury:{name:"Luxury",font:"Georgia,serif",radius:"2px"},
+bold:{name:"Bold Studio",font:"Arial,sans-serif",radius:"20px"}
+};
+
+const icons={
+star:'<svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+target:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',
+shield:'<svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="m8 12 2.5 2.5L16 9"/></svg>',
+heart:'<svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg>',
+briefcase:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></svg>',
+spark:'<svg viewBox="0 0 24 24"><path d="m12 2 1.8 7.2L21 12l-7.2 1.8L12 21l-1.8-7.2L3 12l7.2-2.8z"/></svg>',
+check:'<svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>',
+globe:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
 };
 
 function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,char=>({
+return String(value??"").replace(/[&<>"']/g,c=>({
 "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[char]);
+})[c]);
 }
 
-function selectChoice(selector,attribute,value){
-document.querySelectorAll(selector).forEach(el=>{
-el.classList.toggle("active",el.getAttribute(attribute)===value);
-});
+function value(id){return $(id)?.value.trim()||"";}
+
+function splitLines(text){
+return text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
+.map(x=>x.replace(/^[-•*]\s*/,""));
 }
 
-document.querySelectorAll(".template-option").forEach(button=>{
-button.addEventListener("click",()=>{
-selectedTemplate=button.dataset.template;
-selectChoice(".template-option","data-template",selectedTemplate);
-});
-});
-
-document.querySelectorAll(".palette-option").forEach(button=>{
-button.addEventListener("click",()=>{
-selectedPalette=button.dataset.palette;
-selectChoice(".palette-option","data-palette",selectedPalette);
-});
-});
-
-$("brief").addEventListener("input",()=>{
-$("charCount").textContent=$("brief").value.length.toLocaleString()+" characters";
-});
+function selectedSections(){
+return [...document.querySelectorAll('input[name="sections"]:checked')].map(x=>x.value);
+}
 
 function showMessage(text,type){
 $("message").textContent=text;
 $("message").className="message show "+type;
 }
 
-function parseBrief(raw){
-const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-let title="";
-let groups=[];
-let current={heading:"",paragraphs:[]};
-
-lines.forEach(line=>{
-const isHeading=/^(#{1,3}\s+|[A-Z0-9][A-Z0-9 &/()'-]{2,}:?$)/.test(line);
-if(isHeading){
-if(current.heading||current.paragraphs.length)groups.push(current);
-current={heading:line.replace(/^#{1,3}\s+/,"").replace(/:$/,""),paragraphs:[]};
-}else{
-current.paragraphs.push(line.replace(/^[-•*]\s*/,""));
+function setStep(index){
+currentStep=Math.max(0,Math.min(6,index));
+document.querySelectorAll(".wizard-step").forEach((el,i)=>{
+el.classList.toggle("active",i===currentStep);
+});
+document.querySelectorAll(".progress-segment").forEach((el,i)=>{
+el.classList.toggle("active",i<=currentStep);
+});
+$("prevBtn").disabled=currentStep===0;
+$("nextBtn").style.display=currentStep===6?"none":"inline-flex";
+$("stepCount").textContent="Step "+(currentStep+1)+" of 7";
+if(currentStep===6)updateReview();
 }
+
+$("nextBtn").addEventListener("click",()=>{
+if(currentStep===0&&(!value("brandName")||!value("shortIntro"))){
+showMessage("Please enter the brand name and a short description first.","error");
+return;
+}
+if(currentStep===2&&!value("services")){
+showMessage("Please enter at least one service, product or area of expertise.","error");
+return;
+}
+setStep(currentStep+1);
+showMessage("","success");
 });
 
-if(current.heading||current.paragraphs.length)groups.push(current);
+$("prevBtn").addEventListener("click",()=>setStep(currentStep-1));
 
-if(groups.length && !groups[0].heading && groups[0].paragraphs.length){
-title=groups[0].paragraphs.shift();
-if(!groups[0].paragraphs.length)groups.shift();
+document.querySelectorAll(".template-option").forEach(button=>{
+button.addEventListener("click",()=>{
+selectedTemplate=button.dataset.template;
+document.querySelectorAll(".template-option").forEach(x=>x.classList.toggle("active",x===button));
+});
+});
+
+document.querySelectorAll(".palette-option").forEach(button=>{
+button.addEventListener("click",()=>{
+selectedPalette=button.dataset.palette;
+document.querySelectorAll(".palette-option").forEach(x=>x.classList.toggle("active",x===button));
+});
+});
+
+function updateReview(){
+const title=value("brandName")||"Your Brand";
+const desc=value("seoDescription")||value("tagline")||value("shortIntro")||"Your website description will appear here.";
+$("reviewTitle").textContent=title;
+$("reviewUrl").textContent=value("website")||"Your website preview";
+$("reviewDescription").textContent=desc.slice(0,180);
 }
 
-if(!title)title=lines[0]||"Welcome";
-if(!groups.length)groups=[{heading:"Our Story",paragraphs:lines.slice(1)}];
+document.querySelectorAll("#studio input,#studio textarea,#studio select").forEach(el=>{
+el.addEventListener("input",()=>{if(currentStep===6)updateReview();});
+el.addEventListener("change",()=>{if(currentStep===6)updateReview();});
+});
 
-groups=groups.map((group,index)=>({
-heading:group.heading||(["Our Story","What We Offer","Our Approach","More Information","Get in Touch"][index%5]),
-paragraphs:group.paragraphs
-})).filter(g=>g.paragraphs.length);
+/* Browser-based AI: no API key */
+async function loadAI(){
+if(aiGenerator){$("aiStatus").textContent="AI model: Ready";return true;}
+if(aiLoading)return false;
 
-return {title,groups,raw:raw};
+aiLoading=true;
+$("aiStatus").textContent="Loading local AI model. First download may take some time...";
+$("studioStatus").textContent="● Loading AI model";
+
+try{
+const {pipeline,env}=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2");
+env.allowLocalModels=false;
+env.useBrowserCache=true;
+
+aiGenerator=await pipeline(
+"text2text-generation",
+"Xenova/LaMini-Flan-T5-248M",
+{dtype:"q8"}
+);
+
+$("aiStatus").textContent="AI model: Ready in your browser";
+$("studioStatus").textContent="● AI ready";
+return true;
+}catch(error){
+console.error("AI loading error:",error);
+$("aiStatus").textContent="AI model unavailable. Standard generator remains available.";
+$("studioStatus").textContent="● Standard mode available";
+return false;
+}finally{
+aiLoading=false;
+}
 }
 
-function makeSection(group,index,sector,theme){
-const paragraphs=group.paragraphs.map(p=>`<p>${escapeHTML(p)}</p>`).join("");
-const cards=group.paragraphs.length>=3;
-if(cards){
-return `<section class="content-section section-${index}">
+$("aiLoadBtn").addEventListener("click",async()=>{
+$("aiLoadBtn").disabled=true;
+await loadAI();
+$("aiLoadBtn").disabled=false;
+});
+
+async function aiText(prompt,maxTokens=120){
+if(!aiGenerator)return "";
+try{
+const result=await aiGenerator(prompt,{max_new_tokens:maxTokens,do_sample:false});
+return result?.[0]?.generated_text?.trim()||"";
+}catch(error){
+console.warn("AI generation error:",error);
+return "";
+}
+}
+
+function cleanAI(text,fallback){
+if(!text)return fallback;
+return text.replace(/^["'\s]+|["'\s]+$/g,"").trim()||fallback;
+}
+
+function getData(){
+return {
+name:value("brandName"),
+tagline:value("tagline"),
+intro:value("shortIntro"),
+sector:value("sector"),
+sectorLabel:sectorLabels[value("sector")],
+language:value("siteLanguage"),
+audience:value("audience"),
+location:value("location"),
+positioning:value("positioning"),
+difference:value("difference"),
+services:splitLines(value("services")),
+about:value("aboutContent"),
+benefits:splitLines(value("benefits")),
+extra:splitLines(value("extraContent")),
+sections:selectedSections(),
+faq:value("faqContent"),
+testimonials:value("testimonialContent").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean),
+images:splitLines(value("galleryUrls")).filter(x=>/^https?:\/\//i.test(x)),
+email:value("email"),
+phone:value("phone"),
+website:value("website"),
+whatsapp:value("whatsapp").replace(/\D/g,""),
+instagram:value("instagram"),
+linkedin:value("linkedin"),
+address:value("address"),
+keywords:value("seoKeywords"),
+description:value("seoDescription"),
+cta:value("ctaText")||"Get in Touch",
+designNotes:value("designNotes"),
+tone:value("contentTone")
+};
+}
+
+function makeIcon(name){
+return icons[name]||icons.spark;
+}
+
+function makeFeatureCards(items){
+const iconNames=["star","target","shield","heart","briefcase","spark"];
+return `<div class="feature-grid">${items.map((item,i)=>`
+<article class="feature-card">
+<div class="feature-icon">${makeIcon(iconNames[i%iconNames.length])}</div>
+<h3>${escapeHTML(item)}</h3>
+<p>${escapeHTML("Discover a thoughtful approach designed around your needs and expectations.")}</p>
+</article>`).join("")}</div>`;
+}
+
+function makeImageGallery(images){
+if(!images.length){
+return `<div class="visual-placeholder"><div class="placeholder-mark">✦</div><span>YOUR BRAND · YOUR STORY</span></div>`;
+}
+return `<div class="image-grid">${images.slice(0,6).map((url,i)=>`
+<div class="image-tile image-tile-${i+1}">
+<img src="${escapeHTML(url)}" alt="Brand visual ${i+1}" loading="lazy">
+</div>`).join("")}</div>`;
+}
+
+function makeFAQ(text){
+const blocks=text.split(/\n(?=Question:)/i).map(x=>x.trim()).filter(Boolean);
+if(!blocks.length)return "";
+return `<div class="faq-list">${blocks.map(block=>{
+const q=(block.match(/Question:\s*(.*)/i)||[])[1]||"Frequently asked question";
+const a=(block.match(/Answer:\s*([\s\S]*)/i)||[])[1]||"Please contact us for more information.";
+return `<details class="faq-item"><summary>${escapeHTML(q)}</summary><p>${escapeHTML(a)}</p></details>`;
+}).join("")}</div>`;
+}
+
+function makeContact(data){
+const links=[];
+if(data.email)links.push(`<a href="mailto:${escapeHTML(data.email)}">${escapeHTML(data.email)}</a>`);
+if(data.phone)links.push(`<a href="tel:${escapeHTML(data.phone.replace(/\s/g,""))}">${escapeHTML(data.phone)}</a>`);
+if(data.whatsapp)links.push(`<a href="https://wa.me/${escapeHTML(data.whatsapp)}" target="_blank" rel="noopener">WhatsApp ↗</a>`);
+if(data.instagram)links.push(`<a href="${escapeHTML(data.instagram)}" target="_blank" rel="noopener">Instagram ↗</a>`);
+if(data.linkedin)links.push(`<a href="${escapeHTML(data.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>`);
+return links.join("");
+}
+
+function sectionBlock(id,title,content,kicker){
+return `<section class="content-section" id="${id}">
 <div class="section-wrap">
-<div class="section-kicker">0${index+1} / ${escapeHTML(sector.label)}</div>
-<h2>${escapeHTML(group.heading)}</h2>
-<div class="content-grid">${group.paragraphs.map((p,i)=>`
-<article class="content-card">
-<span class="card-number">0${i+1}</span>
-<p>${escapeHTML(p)}</p>
-</article>`).join("")}</div>
-</div></section>`;
-}
-return `<section class="content-section section-${index}">
-<div class="section-wrap simple-section">
-<div class="section-kicker">0${index+1} / ${escapeHTML(sector.label)}</div>
-<h2>${escapeHTML(group.heading)}</h2>
-<div class="paragraphs">${paragraphs}</div>
-</div></section>`;
+<div class="section-kicker">${escapeHTML(kicker||"DISCOVER MORE")}</div>
+<h2>${escapeHTML(title)}</h2>
+${content}
+</div>
+</section>`;
 }
 
-function generateDocument(){
-const brief=$("brief").value.trim();
-if(brief.length<20){
-showMessage("Please enter more information about your project before generating the website.","error");
-$("brief").focus();
+async function generateDocument(){
+const data=getData();
+if(!data.name||!data.intro||!data.services.length){
+showMessage("Please complete the required brand name, introduction and services fields.","error");
 return;
 }
 
-const data=parseBrief(brief);
-const sector=sectors[$("sector").value];
+$("generateBtn").disabled=true;
+$("generateBtn").textContent="Creating your website...";
+$("studioStatus").textContent="● Preparing your website";
+
+try{
+const useAI=value("aiMode")!=="standard";
+let aiTagline=data.tagline;
+let aiDescription=data.description;
+let aiAbout=data.about;
+
+if(useAI&&!aiGenerator){
+if(value("aiMode")==="ai"){
+await loadAI();
+}else{
+/* Automatic mode does not force a large model download.
+   It uses the standard generator unless the model is already loaded. */
+}
+}
+
+if(useAI&&aiGenerator){
+$("studioStatus").textContent="● AI is refining your content";
+const promptBase=`Write concise professional website copy. Do not invent facts. Brand: ${data.name}. Industry: ${data.sectorLabel}. Audience: ${data.audience}. Description: ${data.intro}. Tone: ${data.tone}.`;
+if(!aiTagline){
+aiTagline=await aiText(promptBase+" Create one short brand tagline. Return only the tagline.",35);
+}
+if(!aiDescription){
+aiDescription=await aiText(promptBase+" Write an SEO meta description under 155 characters. Return only the description.",55);
+}
+if(!aiAbout&&data.about){
+aiAbout=await aiText(promptBase+" Rewrite this about text clearly without adding facts: "+data.about,110);
+}
+}
+
+aiTagline=cleanAI(aiTagline,data.tagline||data.intro.slice(0,100));
+aiDescription=cleanAI(aiDescription,data.description||data.intro.slice(0,155));
+aiAbout=cleanAI(aiAbout,data.about);
+
+const html=buildWebsite(data,{tagline:aiTagline,description:aiDescription,about:aiAbout});
+generatedHTML=html;
+$("sourceCode").value=html;
+$("preview").srcdoc=html;
+$("outputSection").classList.add("show");
+$("studioStatus").textContent=aiGenerator&&useAI?"● Website generated with local AI":"● Website generated";
+showMessage("Your website has been generated. Review the preview and download your HTML file.","success");
+$("outputSection").scrollIntoView({behavior:"smooth",block:"start"});
+}catch(error){
+console.error(error);
+showMessage("Something went wrong while generating the website. Please try again.","error");
+}finally{
+$("generateBtn").disabled=false;
+$("generateBtn").textContent="✦ Generate Website";
+}
+}
+
+function buildWebsite(data,ai){
 const theme=palettes[selectedPalette];
 const template=templates[selectedTemplate];
-const language=$("language").value;
-const contentStyle=$("contentStyle").value;
-const contactOption=$("contactOption").value;
+const lang=data.language||"en";
+const title=data.name;
+const description=(ai.description||data.intro).slice(0,160);
+const sections=data.sections;
+const heroText=ai.tagline||data.tagline||data.intro;
+const cta=data.cta;
 
-let title=data.title;
-let groups=data.groups;
+let navItems=[
+["about","About"],
+["services","Services"],
+["contact","Contact"]
+];
 
-if(contentStyle==="minimal"){
-groups=groups.map(g=>({...g,paragraphs:g.paragraphs.slice(0,2)}));
-}
-
-if(contentStyle==="detailed"){
-groups=groups.map(g=>({...g,paragraphs:g.paragraphs}));
-}
-
-const pageTitle=title;
-const description=groups.flatMap(g=>g.paragraphs).slice(0,2).join(" ").slice(0,155)||sector.subtitle;
-const heroText=groups[0]?.paragraphs[0]||sector.subtitle;
-
-const heroClass=template.hero;
-const heroMarkup=`
+const hero=`
 <header class="site-header">
 <div class="site-nav">
 <a class="site-logo" href="#top">${escapeHTML(title)}</a>
-<nav>
-<a href="#story">${language==="tr"?"Hikâye":"Story"}</a>
-<a href="#offerings">${escapeHTML(sector.services)}</a>
-<a href="#contact">${escapeHTML(sector.contact)}</a>
-</nav>
-<a class="nav-cta" href="#contact">${escapeHTML(sector.cta)}</a>
+<nav>${navItems.map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join("")}</nav>
+<a class="nav-cta" href="#contact">${escapeHTML(cta)}</a>
 </div>
 </header>
-
-<section class="hero hero-${heroClass}" id="top">
-<div class="hero-inner">
-<div class="eyebrow">${escapeHTML(sector.label)}</div>
+<section class="hero hero-${selectedTemplate}" id="top">
+<div class="hero-copy">
+<div class="eyebrow">${escapeHTML(data.sectorLabel)}${data.location?" · "+escapeHTML(data.location):""}</div>
 <h1>${escapeHTML(title)}</h1>
-<p class="hero-description">${escapeHTML(heroText)}</p>
-<a class="primary-btn" href="#offerings">${escapeHTML(sector.cta)} <span>↗</span></a>
-<div class="hero-bottom-note">${escapeHTML(sector.subtitle)}</div>
+<p class="hero-tagline">${escapeHTML(heroText)}</p>
+<p class="hero-description">${escapeHTML(data.intro)}</p>
+<a class="primary-btn" href="#contact">${escapeHTML(cta)} <span>↗</span></a>
+<div class="hero-meta">${escapeHTML(data.positioning)}${data.audience?" · "+escapeHTML(data.audience.slice(0,90)):""}</div>
 </div>
-<div class="hero-visual" aria-hidden="true">
-<div class="visual-orbit orbit-one"></div>
-<div class="visual-orbit orbit-two"></div>
-<div class="visual-center">${escapeHTML(title.slice(0,2).toUpperCase())}</div>
-<div class="visual-label">${escapeHTML(sector.label)}</div>
+<div class="hero-art">
+<div class="art-ring ring-one"></div>
+<div class="art-ring ring-two"></div>
+<div class="art-symbol">${escapeHTML(title.slice(0,2).toUpperCase())}</div>
+<div class="art-caption">${escapeHTML(data.sectorLabel)}</div>
 </div>
 </section>`;
 
-const contentMarkup=groups.map((g,i)=>makeSection(g,i,sector,theme)).join("");
+let content="";
 
-const contactText=contactOption==="email"
-?"Get in touch by email to discuss your requirements and next steps."
-:contactOption==="simple"
-?"Contact us for further information."
-:"We would love to hear from you. Get in touch to discuss your needs and discover how we can help.";
+if(sections.includes("about")){
+const aboutText=ai.about||data.about||data.intro;
+content+=sectionBlock("about","A little about us",`<div class="split-content"><div class="section-lead">${escapeHTML(aboutText)}</div><div class="support-copy">${escapeHTML(data.difference||"Our focus is on delivering a thoughtful experience shaped around the people we serve.")}</div></div>`,"OUR STORY");
+}
 
-const contactEmail=(brief.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)||[])[0]||"";
-const emailMarkup=contactEmail
-?`<a class="contact-link" href="mailto:${escapeHTML(contactEmail)}">${escapeHTML(contactEmail)} ↗</a>`
-:`<span class="contact-link">Add your contact details here</span>`;
+if(sections.includes("services")){
+content+=sectionBlock("services","What we offer",makeFeatureCards(data.services),"SERVICES & EXPERTISE");
+}
 
-const html=`<!doctype html>
-<html lang="${language==="same"?"en":escapeHTML(language)}">
+if(sections.includes("benefits")&&data.benefits.length){
+content+=sectionBlock("benefits","Why choose us",makeFeatureCards(data.benefits),"THE DIFFERENCE");
+}
+
+if(sections.includes("process")){
+const processItems=["Understand your goals","Create a clear plan","Deliver with care","Review and improve"];
+content+=sectionBlock("process","A clear approach",`<div class="process-grid">${processItems.map((x,i)=>`<article><span>0${i+1}</span><h3>${x}</h3><p>${escapeHTML(data.positioning)} is at the heart of every step.</p></article>`).join("")}</div>`,"HOW WE WORK");
+}
+
+if(sections.includes("gallery")){
+content+=sectionBlock("gallery","A closer look",makeImageGallery(data.images),"VISUAL SHOWCASE");
+}
+
+if(sections.includes("testimonials")&&data.testimonials.length){
+content+=sectionBlock("testimonials","Words from our clients",`<div class="quote-grid">${data.testimonials.map(t=>`<blockquote>“${escapeHTML(t)}”</blockquote>`).join("")}</div>`,"TESTIMONIALS");
+}
+
+if(sections.includes("faq")&&data.faq){
+content+=sectionBlock("faq","Frequently asked questions",makeFAQ(data.faq),"NEED TO KNOW");
+}
+
+if(data.extra.length){
+content+=sectionBlock("details","More to discover",makeFeatureCards(data.extra),"ADDITIONAL INFORMATION");
+}
+
+const contactLinks=makeContact(data);
+const contactSection=sections.includes("contact")?`
+<section class="site-contact" id="contact">
+<div class="contact-inner">
+<div class="section-kicker">LET'S CONNECT</div>
+<h2>Let's make something meaningful.</h2>
+<p>${escapeHTML(data.difference||data.intro)}</p>
+<div class="contact-links">${contactLinks||"<span>Contact details can be added here.</span>"}</div>
+${data.address?`<p class="address">${escapeHTML(data.address)}</p>`:""}
+</div>
+</section>`:"";
+
+const socialSameAs=[data.instagram,data.linkedin].filter(Boolean);
+const schema={
+"@context":"https://schema.org",
+"@type":"Organization",
+"name":data.name,
+"description":description,
+"url":data.website||undefined,
+"email":data.email||undefined,
+"telephone":data.phone||undefined,
+"address":data.address?{"@type":"PostalAddress","streetAddress":data.address}:undefined,
+"sameAs":socialSameAs.length?socialSameAs:undefined
+};
+Object.keys(schema).forEach(k=>schema[k]===undefined&&delete schema[k]);
+
+const keywords=data.keywords||[data.sectorLabel,data.name,data.location].filter(Boolean).join(", ");
+const canonical=data.website&&/^https?:\/\//i.test(data.website)?`<link rel="canonical" href="${escapeHTML(data.website)}">`:"";
+
+return `<!doctype html>
+<html lang="${escapeHTML(lang)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="${escapeHTML(description)}">
 <meta name="theme-color" content="${theme.bg}">
+<meta name="description" content="${escapeHTML(description)}">
+<meta name="keywords" content="${escapeHTML(keywords)}">
 <meta name="robots" content="index,follow">
-<title>${escapeHTML(pageTitle)} | ${escapeHTML(sector.label)}</title>
+${canonical}
+<title>${escapeHTML(title)} | ${escapeHTML(data.sectorLabel)}</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="${escapeHTML(pageTitle)}">
+<meta property="og:title" content="${escapeHTML(title)}">
 <meta property="og:description" content="${escapeHTML(description)}">
+<meta property="og:locale" content="${escapeHTML(lang)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${escapeHTML(pageTitle)}">
+<meta name="twitter:title" content="${escapeHTML(title)}">
 <meta name="twitter:description" content="${escapeHTML(description)}">
+<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,"\\u003c")}<\/script>
 <style>
 :root{
 --bg:${theme.bg};--surface:${theme.surface};--ink:${theme.text};
 --muted:${theme.muted};--primary:${theme.primary};--accent:${theme.accent};
---line:${theme.line};--radius:${template.radius};
---font:${template.font};
+--line:${theme.line};--radius:${template.radius};--font:${template.font}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -1045,117 +1427,110 @@ a{color:inherit;text-decoration:none}
 .site-nav nav{display:flex;gap:25px;font:600 .85rem Arial,sans-serif;color:var(--muted)}
 .site-nav nav a:hover{color:var(--primary)}
 .nav-cta,.primary-btn{display:inline-flex;align-items:center;gap:14px;padding:12px 18px;background:var(--primary);color:white;border-radius:var(--radius);font:700 .85rem Arial,sans-serif}
-.hero{min-height:610px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px;padding:85px max(calc((100% - 1180px)/2),5vw);overflow:hidden}
-.hero-inner{max-width:650px}
+.hero{min-height:620px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px;padding:85px max(calc((100% - 1180px)/2),5vw);overflow:hidden}
+.hero-copy{max-width:680px}
 .eyebrow,.section-kicker{font:800 .72rem Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--primary)}
 .hero h1{font-size:clamp(3.2rem,7vw,6.5rem);letter-spacing:-.075em;line-height:.99;margin:23px 0;overflow-wrap:anywhere}
-.hero-description{max-width:580px;font-size:1.12rem;color:var(--muted);line-height:1.8}
+.hero-tagline{font-size:1.3rem;font-weight:700;max-width:580px}
+.hero-description{max-width:580px;font-size:1rem;color:var(--muted);line-height:1.8}
 .primary-btn{margin-top:24px;padding:15px 21px}
-.hero-bottom-note{margin-top:55px;padding-top:15px;border-top:1px solid var(--line);font-size:.83rem;color:var(--muted);max-width:440px}
-.hero-visual{min-height:360px;position:relative;display:grid;place-items:center}
-.visual-orbit{position:absolute;border:1px solid var(--primary);border-radius:50%;opacity:.3}
-.orbit-one{width:340px;height:340px}
-.orbit-two{width:250px;height:250px;border-style:dashed}
-.visual-center{width:165px;height:165px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:white;font-size:3rem;font-weight:800;letter-spacing:-.08em;box-shadow:0 30px 90px color-mix(in srgb,var(--primary) 25%,transparent)}
-.visual-label{position:absolute;bottom:35px;right:4%;background:var(--surface);padding:12px 17px;border:1px solid var(--line);border-radius:var(--radius);font-size:.8rem}
-.hero-editorial{background:var(--bg)}
-.hero-editorial .hero-visual{background:var(--surface)}
+.hero-meta{margin-top:48px;padding-top:15px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);max-width:490px}
+.hero-art{min-height:360px;position:relative;display:grid;place-items:center;background:var(--surface);border-radius:var(--radius);overflow:hidden}
+.art-ring{position:absolute;border:1px solid var(--primary);border-radius:50%;opacity:.3}
+.ring-one{width:340px;height:340px}
+.ring-two{width:245px;height:245px;border-style:dashed}
+.art-symbol{width:165px;height:165px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:white;font-size:3rem;font-weight:800;letter-spacing:-.08em;box-shadow:0 30px 90px #0002}
+.art-caption{position:absolute;bottom:25px;right:25px;background:var(--bg);padding:10px 15px;border:1px solid var(--line);border-radius:var(--radius);font:700 .75rem Arial,sans-serif}
 .hero-split{background:var(--surface)}
-.hero-split .hero-visual{background:var(--primary);color:white}
-.hero-cards{background:var(--bg)}
-.hero-cards .visual-center{border-radius:var(--radius)}
+.hero-split .hero-art{background:var(--primary)}
+.hero-split .art-symbol{background:var(--accent);color:var(--ink)}
+.hero-cards .hero-art{border-radius:25px}
 .hero-luxury{background:var(--surface);text-align:center;grid-template-columns:1fr}
-.hero-luxury .hero-inner{margin:auto}
-.hero-luxury .hero-visual{display:none}
-.hero-luxury .hero-description{margin:auto}
-.hero-luxury .hero-bottom-note{margin:45px auto 0}
+.hero-luxury .hero-copy{margin:auto}
+.hero-luxury .hero-art{display:none}
+.hero-luxury .hero-description,.hero-luxury .hero-tagline{margin-left:auto;margin-right:auto}
 .hero-bold{background:var(--primary);color:white}
 .hero-bold .eyebrow,.hero-bold .section-kicker{color:var(--accent)}
-.hero-bold .hero-description,.hero-bold .hero-bottom-note{color:#ffffffc9}
-.hero-bold .hero-bottom-note{border-color:#ffffff55}
+.hero-bold .hero-description,.hero-bold .hero-meta{color:#ffffffc9}
+.hero-bold .hero-meta{border-color:#ffffff55}
 .hero-bold .primary-btn{background:var(--accent);color:var(--ink)}
-.hero-bold .visual-center{background:var(--accent);color:var(--ink)}
+.hero-bold .art-symbol{background:var(--accent);color:var(--ink)}
 .content-section{padding:90px 24px;border-top:1px solid var(--line)}
-.section-wrap{width:min(1050px,100%);margin:auto}
 .content-section:nth-of-type(even){background:var(--surface)}
+.section-wrap{width:min(1050px,100%);margin:auto}
 .content-section h2{font-size:clamp(2rem,4vw,3.7rem);line-height:1.1;letter-spacing:-.055em;margin:12px 0 32px;max-width:850px}
-.simple-section{display:grid;grid-template-columns:.65fr 1.35fr;gap:40px;align-items:start}
-.simple-section .section-kicker{grid-column:1/-1}
-.simple-section h2{margin:0}
-.paragraphs{max-width:700px;color:var(--muted);font-size:1.05rem}
-.paragraphs p{margin:0 0 20px}
-.content-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.content-card{padding:25px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius)}
-.content-card p{margin:12px 0 0;color:var(--muted)}
-.card-number{font:800 .75rem Arial,sans-serif;color:var(--primary)}
+.split-content{display:grid;grid-template-columns:1.1fr .9fr;gap:50px}
+.section-lead{font-size:1.25rem;line-height:1.8}
+.support-copy{color:var(--muted);font-size:1rem}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature-card{padding:25px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);min-height:190px}
+.feature-card h3{font-size:1.05rem;margin:16px 0 8px}
+.feature-card p{color:var(--muted);font-size:.9rem;margin:0}
+.feature-icon{width:42px;height:42px;background:var(--surface);border-radius:12px;display:grid;place-items:center;color:var(--primary)}
+.feature-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.process-grid article{padding:22px;background:var(--bg);border-top:2px solid var(--primary);border-radius:0 0 var(--radius) var(--radius)}
+.process-grid span{font:800 .8rem Arial,sans-serif;color:var(--primary)}
+.process-grid h3{font-size:1rem;margin:13px 0 5px}
+.process-grid p{font-size:.86rem;color:var(--muted)}
+.visual-placeholder{min-height:300px;display:grid;place-items:center;align-content:center;gap:12px;background:linear-gradient(140deg,var(--primary),var(--accent));color:white;border-radius:var(--radius)}
+.placeholder-mark{font-size:5rem;line-height:1}
+.visual-placeholder span{font:800 .7rem Arial,sans-serif;letter-spacing:.2em}
+.image-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.image-tile{height:240px;border-radius:var(--radius);overflow:hidden;background:var(--line)}
+.image-tile img{width:100%;height:100%;object-fit:cover}
+.image-tile:nth-child(2){transform:translateY(22px)}
+.quote-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.quote-grid blockquote{margin:0;padding:25px;background:var(--bg);border-left:3px solid var(--primary);font-size:1.1rem}
+.faq-list{max-width:850px}
+.faq-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.faq-item summary{font-weight:750;cursor:pointer}
+.faq-item p{color:var(--muted)}
 .site-contact{padding:100px 24px;background:var(--ink);color:var(--bg)}
 .contact-inner{width:min(1050px,100%);margin:auto}
+.site-contact .section-kicker{color:var(--accent)}
 .site-contact h2{font-size:clamp(2.7rem,6vw,5.5rem);line-height:1;letter-spacing:-.07em;margin:20px 0}
 .site-contact p{max-width:650px;color:color-mix(in srgb,var(--bg) 72%,transparent);font-size:1.05rem}
-.contact-link{display:inline-block;margin-top:18px;padding:14px 20px;border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);overflow-wrap:anywhere}
+.contact-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.contact-links a,.contact-links span{display:inline-block;padding:12px 17px;border:1px solid var(--accent);color:var(--accent);border-radius:var(--radius);overflow-wrap:anywhere}
+.address{white-space:pre-line}
 .site-footer{padding:25px 24px;background:var(--surface);color:var(--muted);font: .8rem Arial,sans-serif}
 .footer-inner{width:min(1050px,100%);margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 @media(max-width:760px){
-.site-nav{min-height:70px}
-.site-nav nav{display:none}
-.site-logo{max-width:65%}
-.hero{grid-template-columns:1fr;min-height:0;padding:75px 25px;gap:20px}
-.hero-visual{min-height:280px}
-.orbit-one{width:270px;height:270px}
-.orbit-two{width:200px;height:200px}
-.visual-center{width:130px;height:130px}
+.site-nav{min-height:70px}.site-nav nav{display:none}.site-logo{max-width:65%}
+.hero{grid-template-columns:1fr;min-height:0;padding:75px 25px;gap:25px}
+.hero-art{min-height:280px}.ring-one{width:270px;height:270px}.ring-two{width:200px;height:200px}.art-symbol{width:130px;height:130px}
 .hero-luxury{padding:90px 25px}
 .content-section{padding:65px 22px}
-.simple-section{grid-template-columns:1fr;gap:15px}
-.simple-section .section-kicker{grid-column:auto}
-.content-grid{grid-template-columns:1fr}
+.split-content{grid-template-columns:1fr;gap:15px}
+.feature-grid{grid-template-columns:repeat(2,1fr)}
+.process-grid{grid-template-columns:repeat(2,1fr)}
+.image-grid{grid-template-columns:repeat(2,1fr)}
 .site-contact{padding:75px 24px}
 }
-@media(max-width:430px){
+@media(max-width:480px){
 .nav-cta{font-size:.72rem;padding:10px}
 .hero h1{font-size:3.25rem}
+.feature-grid,.process-grid,.quote-grid{grid-template-columns:1fr}
+.image-tile{height:180px}
 }
 </style>
 </head>
 <body>
-${heroMarkup}
-${contentMarkup}
-<section class="site-contact" id="contact">
-<div class="contact-inner">
-<div class="section-kicker">${escapeHTML(sector.contact)}</div>
-<h2>${escapeHTML(sector.contact)}</h2>
-<p>${escapeHTML(contactText)}</p>
-${emailMarkup}
-</div>
-</section>
+${hero}
+${content}
+${contactSection}
 <footer class="site-footer">
 <div class="footer-inner">
 <span>© ${new Date().getFullYear()} ${escapeHTML(title)}. All rights reserved.</span>
-<span>${escapeHTML(sector.label)} · ${escapeHTML(theme.name)} · ${escapeHTML(template.name)}</span>
+<span>${escapeHTML(data.sectorLabel)} · ${escapeHTML(theme.name)} · ${escapeHTML(template.name)}</span>
 </div>
 </footer>
 </body>
 </html>`;
-
-generatedHTML=html;
-$("sourceCode").value=html;
-$("preview").srcdoc=html;
-$("outputSection").classList.add("show");
-$("studioStatus").textContent="● Website generated";
-showMessage("Your website has been generated successfully. Preview it below or download the HTML file.","success");
-$("outputSection").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 $("generateBtn").addEventListener("click",generateDocument);
-
-$("clearBtn").addEventListener("click",()=>{
-if(!confirm("Clear the brief and reset your selections?"))return;
-$("brief").value="";
-$("charCount").textContent="0 characters";
-$("outputSection").classList.remove("show");
-$("message").className="message";
-$("studioStatus").textContent="● Ready to create";
-});
 
 document.querySelectorAll(".tab-btn").forEach(button=>{
 button.addEventListener("click",()=>{
@@ -1172,7 +1547,7 @@ const blob=new Blob([generatedHTML],{type:"text/html;charset=utf-8"});
 const url=URL.createObjectURL(blob);
 const link=document.createElement("a");
 link.href=url;
-link.download="website-"+Date.now()+".html";
+link.download=(value("brandName").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"website")+".html";
 document.body.appendChild(link);
 link.click();
 link.remove();
