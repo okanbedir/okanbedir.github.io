@@ -1,0 +1,1234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="robots" content="index,follow">
+
+<title>YouTube Playlist Extractor – Free Online Tool | Okan Bedir</title>
+<meta name="description" content="Extract YouTube playlist video IDs, titles and links with this free online tool. Copy video IDs, search videos and export your playlist to CSV or TXT.">
+<meta name="keywords" content="YouTube playlist extractor, YouTube video ID extractor, playlist video links, export YouTube playlist, free YouTube tools">
+<meta name="author" content="Okan Bedir">
+<link rel="canonical" href="https://okanbedir.github.io/youtube-playlist-extractor.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="YouTube Playlist Extractor – Free Online Tool">
+<meta property="og:description" content="Extract video IDs, titles and links from YouTube playlists. Free and easy to use.">
+<meta property="og:url" content="https://okanbedir.github.io/youtube-playlist-extractor.html">
+<meta property="og:site_name" content="Okan Bedir">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="YouTube Playlist Extractor">
+<meta name="twitter:description" content="Extract YouTube playlist video IDs and links for free.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "YouTube Playlist Extractor",
+  "url": "https://okanbedir.github.io/youtube-playlist-extractor.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "description": "A free browser-based tool to extract video IDs, titles and links from public YouTube playlists.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<style>
+:root{
+  --bg:#0b1020;
+  --panel:#121b30;
+  --text:#f4f7ff;
+  --muted:#aab5ca;
+  --line:#ffffff1c;
+  --a:#9baaff;
+  --b:#68e1c1;
+  --danger:#ff7777;
+  --w:1120px;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at 80% 0%,#6478ff24,transparent 38%),
+    var(--bg);
+  color:var(--text);
+  font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+a{color:inherit;text-decoration:none}
+
+.wrap{
+  width:min(var(--w),calc(100% - 36px));
+  margin:auto;
+}
+
+header{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  gap:15px;
+}
+
+.logo{
+  font-weight:850;
+  letter-spacing:.04em;
+}
+
+.logo span{color:var(--a)}
+
+.back-link{
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+.back-link:hover{color:white}
+
+.hero{
+  padding:65px 0 35px;
+  text-align:center;
+}
+
+.eyebrow{
+  color:var(--b);
+  font-size:.76rem;
+  font-weight:800;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+
+h1{
+  font-size:clamp(2.3rem,6vw,4rem);
+  line-height:1.1;
+  letter-spacing:-.055em;
+  margin:15px 0;
+}
+
+.gradient{
+  background:linear-gradient(100deg,var(--a),var(--b));
+  background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  max-width:650px;
+  margin:0 auto;
+  color:var(--muted);
+}
+
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:22px;
+}
+
+.panel h2{
+  font-size:1.15rem;
+  margin:0 0 7px;
+}
+
+.description{
+  color:var(--muted);
+  font-size:.9rem;
+  margin:0 0 20px;
+}
+
+label{
+  display:block;
+  font-size:.87rem;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+input{
+  width:100%;
+  padding:14px 15px;
+  background:#0b1020;
+  border:1px solid var(--line);
+  color:var(--text);
+  border-radius:10px;
+  font-size:15px;
+  outline:none;
+  min-width:0;
+}
+
+input:focus{
+  border-color:var(--a);
+  box-shadow:0 0 0 3px #9baaff18;
+}
+
+.input-group{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-bottom:15px;
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+}
+
+button,.button{
+  border:0;
+  padding:12px 17px;
+  border-radius:10px;
+  background:linear-gradient(120deg,var(--a),#b9c2ff);
+  color:#101528;
+  font-weight:800;
+  cursor:pointer;
+  font-size:.9rem;
+  transition:.2s;
+}
+
+button:hover,.button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.08);
+}
+
+button:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+  transform:none;
+}
+
+button.secondary{
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--line);
+}
+
+button.danger{
+  background:#ff777718;
+  color:#ff9999;
+  border:1px solid #ff777744;
+}
+
+.status{
+  display:none;
+  padding:13px 15px;
+  border-radius:10px;
+  margin-top:17px;
+  font-size:.9rem;
+  background:#ffffff0a;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+
+.status.visible{display:block}
+
+.status.success{
+  color:var(--b);
+  background:#68e1c112;
+}
+
+.status.error{
+  color:#ff9999;
+  background:#ff777712;
+}
+
+.progress{
+  height:5px;
+  background:#ffffff12;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:12px;
+  display:none;
+}
+
+.progress.active{display:block}
+
+.progress-bar{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--a),var(--b));
+  transition:width .25s;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.stat{
+  background:#ffffff08;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px;
+  text-align:center;
+}
+
+.stat strong{
+  display:block;
+  font-size:1.5rem;
+  color:var(--b);
+}
+
+.stat span{
+  color:var(--muted);
+  font-size:.8rem;
+}
+
+.results{display:none}
+.results.visible{display:block}
+
+.result-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:17px;
+}
+
+.result-top h2{margin:0}
+
+.result-top p{
+  color:var(--muted);
+  font-size:.85rem;
+  margin:3px 0 0;
+}
+
+.filters{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:12px;
+  margin-bottom:17px;
+}
+
+.video-list{
+  display:grid;
+  gap:10px;
+}
+
+.video-item{
+  display:grid;
+  grid-template-columns:110px 1fr;
+  gap:15px;
+  align-items:center;
+  background:#ffffff08;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:11px;
+}
+
+.thumbnail{
+  width:110px;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:8px;
+  background:#ffffff10;
+}
+
+.video-info{min-width:0}
+
+.video-title{
+  font-weight:750;
+  font-size:.94rem;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+  margin-bottom:5px;
+}
+
+.video-meta{
+  color:var(--muted);
+  font-size:.78rem;
+  overflow-wrap:anywhere;
+}
+
+.video-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:9px;
+}
+
+.video-actions button{
+  padding:6px 10px;
+  font-size:.76rem;
+}
+
+.empty{
+  padding:35px 15px;
+  text-align:center;
+  color:var(--muted);
+  border:1px dashed var(--line);
+  border-radius:12px;
+}
+
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.info-card{
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#ffffff08;
+}
+
+.info-card strong{
+  display:block;
+  margin-bottom:6px;
+}
+
+.info-card p{
+  color:var(--muted);
+  font-size:.86rem;
+  margin:0;
+}
+
+.note{
+  color:var(--muted);
+  font-size:.85rem;
+  margin-top:15px;
+}
+
+footer{
+  border-top:1px solid var(--line);
+  margin-top:50px;
+  padding:25px 0;
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+footer .wrap{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+@media(max-width:700px){
+  .input-group{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:520px){
+  .wrap{width:calc(100% - 24px)}
+  .hero{padding:45px 0 25px}
+  .panel{padding:17px}
+  .stats{gap:7px}
+  .stat{padding:12px 5px}
+  .stat strong{font-size:1.25rem}
+  .stat span{font-size:.7rem}
+  .video-item{grid-template-columns:85px 1fr;gap:10px}
+  .thumbnail{width:85px}
+  .filters{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header class="wrap">
+  <a class="logo" href="https://okanbedir.github.io/">OKAN<span>.</span>BEDIR</a>
+  <a class="back-link" href="https://okanbedir.github.io/">← Back to Website</a>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Free Online Tool</div>
+    <h1>YouTube Playlist<br><span class="gradient">Extractor</span></h1>
+    <p>
+      Extract video IDs, titles and direct links from YouTube playlists.
+      Copy your results or export them to CSV and TXT.
+    </p>
+  </section>
+
+  <section class="panel">
+
+    <h2>Extract Playlist Videos</h2>
+    <p class="description">
+      Enter your YouTube Data API v3 key and paste a playlist URL.
+      The tool retrieves all available playlist pages automatically.
+    </p>
+
+    <div class="input-group">
+
+      <div>
+        <label for="apiKey">YouTube Data API v3 Key</label>
+        <input
+          type="password"
+          id="apiKey"
+          placeholder="Enter your API key"
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </div>
+
+      <div>
+        <label for="playlistUrl">YouTube Playlist URL</label>
+        <input
+          type="url"
+          id="playlistUrl"
+          placeholder="https://www.youtube.com/playlist?list=..."
+          autocomplete="url"
+        >
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <button id="extractBtn" type="button">Extract Videos →</button>
+      <button class="secondary" id="clearBtn" type="button">Clear</button>
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <div id="progress" class="progress">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+
+    <p class="note">
+      Your API key is used directly in your browser and is not stored on our server.
+      Do not use an unrestricted API key.
+    </p>
+
+  </section>
+
+  <section id="results" class="results">
+
+    <div class="stats">
+
+      <div class="stat">
+        <strong id="totalCount">0</strong>
+        <span>Total Videos</span>
+      </div>
+
+      <div class="stat">
+        <strong id="visibleCount">0</strong>
+        <span>Visible Results</span>
+      </div>
+
+      <div class="stat">
+        <strong id="pageCount">0</strong>
+        <span>API Pages</span>
+      </div>
+
+    </div>
+
+    <div class="panel">
+
+      <div class="result-top">
+        <div>
+          <h2>Playlist Results</h2>
+          <p id="playlistInfo">Extracted video list</p>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-bottom:18px">
+        <button type="button" id="copyIdsBtn">Copy All IDs</button>
+        <button type="button" id="copyLinksBtn" class="secondary">Copy All Links</button>
+        <button type="button" id="copyTitlesBtn" class="secondary">Copy All Titles</button>
+        <button type="button" id="csvBtn" class="secondary">Export CSV</button>
+        <button type="button" id="txtBtn" class="secondary">Export TXT</button>
+      </div>
+
+      <div class="filters">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search video titles or IDs..."
+          aria-label="Search videos"
+        >
+        <button type="button" id="resetSearchBtn" class="secondary">Reset Search</button>
+      </div>
+
+      <div id="videoList" class="video-list"></div>
+
+    </div>
+
+  </section>
+
+  <section class="panel">
+
+    <h2>How It Works</h2>
+    <p class="description">Extract your playlist in three simple steps.</p>
+
+    <div class="info-grid">
+
+      <div class="info-card">
+        <strong>01. Enter API Key</strong>
+        <p>Provide your restricted YouTube Data API v3 key.</p>
+      </div>
+
+      <div class="info-card">
+        <strong>02. Paste Playlist</strong>
+        <p>Enter a YouTube playlist URL containing a playlist ID.</p>
+      </div>
+
+      <div class="info-card">
+        <strong>03. Export Results</strong>
+        <p>Copy video IDs and links or download your results.</p>
+      </div>
+
+    </div>
+
+    <p class="note">
+      This tool works with publicly accessible playlists. Private playlists
+      require authorized access and are not supported by this version.
+    </p>
+
+  </section>
+
+  <section class="panel">
+
+    <h2>Privacy &amp; API Usage</h2>
+
+    <p class="description">
+      Playlist information is retrieved directly from Google's YouTube Data API.
+      Your API key and playlist URL are sent to Google to process your request.
+      This website does not upload or store your playlist data on its own server.
+    </p>
+
+    <p class="note">
+      API usage is subject to Google's quotas and terms.
+      An API key is required. This tool does not bypass YouTube's access restrictions.
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Okan Bedir. All rights reserved.</span>
+    <span>Free Online Digital Tools</span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+const API_BASE = "https://www.googleapis.com/youtube/v3/playlistItems";
+
+const elements = {
+  apiKey: document.getElementById("apiKey"),
+  playlistUrl: document.getElementById("playlistUrl"),
+  extractBtn: document.getElementById("extractBtn"),
+  clearBtn: document.getElementById("clearBtn"),
+  status: document.getElementById("status"),
+  progress: document.getElementById("progress"),
+  progressBar: document.getElementById("progressBar"),
+  results: document.getElementById("results"),
+  totalCount: document.getElementById("totalCount"),
+  visibleCount: document.getElementById("visibleCount"),
+  pageCount: document.getElementById("pageCount"),
+  playlistInfo: document.getElementById("playlistInfo"),
+  videoList: document.getElementById("videoList"),
+  searchInput: document.getElementById("searchInput"),
+  resetSearchBtn: document.getElementById("resetSearchBtn"),
+  copyIdsBtn: document.getElementById("copyIdsBtn"),
+  copyLinksBtn: document.getElementById("copyLinksBtn"),
+  copyTitlesBtn: document.getElementById("copyTitlesBtn"),
+  csvBtn: document.getElementById("csvBtn"),
+  txtBtn: document.getElementById("txtBtn")
+};
+
+let videos = [];
+let apiPages = 0;
+let isLoading = false;
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function showStatus(message, type = "") {
+  elements.status.textContent = message;
+  elements.status.className = "status visible " + type;
+}
+
+function hideStatus() {
+  elements.status.textContent = "";
+  elements.status.className = "status";
+}
+
+function setProgress(percent) {
+  elements.progress.classList.add("active");
+  elements.progressBar.style.width = Math.min(100, percent) + "%";
+}
+
+function resetProgress() {
+  elements.progress.classList.remove("active");
+  elements.progressBar.style.width = "0%";
+}
+
+function extractPlaylistId(url) {
+  try {
+    const parsed = new URL(url.trim());
+    const host = parsed.hostname.toLowerCase();
+
+    if (
+      host !== "youtube.com" &&
+      host !== "www.youtube.com" &&
+      host !== "m.youtube.com" &&
+      host !== "music.youtube.com" &&
+      host !== "youtube-nocookie.com" &&
+      host !== "www.youtube-nocookie.com"
+    ) {
+      return null;
+    }
+
+    const playlistId = parsed.searchParams.get("list");
+
+    if (!playlistId) return null;
+
+    if (!/^[a-zA-Z0-9_-]+$/.test(playlistId)) {
+      return null;
+    }
+
+    return playlistId;
+
+  } catch (error) {
+    return null;
+  }
+}
+
+function getVideoUrl(videoId) {
+  return "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId);
+}
+
+function getThumbnail(video) {
+  if (video.snippet && video.snippet.thumbnails) {
+    const thumbnails = video.snippet.thumbnails;
+
+    return (
+      (thumbnails.medium && thumbnails.medium.url) ||
+      (thumbnails.default && thumbnails.default.url) ||
+      ""
+    );
+  }
+
+  return "";
+}
+
+function getErrorMessage(data, responseStatus) {
+  const error = data && data.error ? data.error : {};
+  const reason = error.errors && error.errors[0]
+    ? error.errors[0].reason
+    : "";
+
+  if (reason === "keyInvalid") {
+    return "The API key is invalid. Check your YouTube Data API v3 key.";
+  }
+
+  if (reason === "quotaExceeded" || reason === "dailyLimitExceeded") {
+    return "Your Google API quota has been exceeded. Please try again after the quota resets.";
+  }
+
+  if (reason === "accessNotConfigured") {
+    return "YouTube Data API v3 is not enabled for this Google Cloud project.";
+  }
+
+  if (reason === "forbidden") {
+    return "Access denied. Check your API key restrictions and playlist access.";
+  }
+
+  if (responseStatus === 403) {
+    return "Google denied this request. Check API restrictions, quota and playlist permissions.";
+  }
+
+  if (responseStatus === 404) {
+    return "The requested playlist could not be found.";
+  }
+
+  if (error.message) {
+    return error.message;
+  }
+
+  return "An unexpected API error occurred. Please try again.";
+}
+
+async function fetchPlaylistPage(apiKey, playlistId, pageToken) {
+
+  const params = new URLSearchParams({
+    part: "snippet",
+    maxResults: "50",
+    playlistId: playlistId,
+    key: apiKey,
+    fields: "nextPageToken,pageInfo(totalResults),items(snippet(title,resourceId/videoId,thumbnails/medium/url,thumbnails/default/url,channelTitle,publishedAt))"
+  });
+
+  if (pageToken) {
+    params.set("pageToken", pageToken);
+  }
+
+  const response = await fetch(API_BASE + "?" + params.toString());
+
+  let data;
+
+  try {
+    data = await response.json();
+  } catch (error) {
+    throw new Error("Google returned an unreadable response.");
+  }
+
+  if (!response.ok || data.error) {
+    throw new Error(getErrorMessage(data, response.status));
+  }
+
+  return data;
+}
+
+async function fetchAllVideos(apiKey, playlistId) {
+
+  const allVideos = [];
+  let pageToken = "";
+  let pageNumber = 0;
+
+  do {
+
+    pageNumber++;
+
+    showStatus(
+      "Retrieving playlist videos... Page " + pageNumber,
+      ""
+    );
+
+    const data = await fetchPlaylistPage(
+      apiKey,
+      playlistId,
+      pageToken
+    );
+
+    const items = Array.isArray(data.items) ? data.items : [];
+
+    for (const item of items) {
+
+      const snippet = item.snippet || {};
+      const videoId = snippet.resourceId
+        ? snippet.resourceId.videoId
+        : "";
+
+      if (!videoId) continue;
+
+      allVideos.push({
+        id: videoId,
+        title: snippet.title || "Untitled video",
+        channel: snippet.channelTitle || "",
+        publishedAt: snippet.publishedAt || "",
+        thumbnail: getThumbnail(item)
+      });
+
+    }
+
+    pageToken = data.nextPageToken || "";
+
+    setProgress(
+      pageToken ? Math.min(95, pageNumber * 10) : 100
+    );
+
+  } while (pageToken);
+
+  return {
+    videos: allVideos,
+    pages: pageNumber
+  };
+}
+
+function updateStats() {
+
+  const query = elements.searchInput.value.trim().toLowerCase();
+
+  const filtered = videos.filter(video => {
+    return (
+      video.title.toLowerCase().includes(query) ||
+      video.id.toLowerCase().includes(query) ||
+      video.channel.toLowerCase().includes(query)
+    );
+  });
+
+  elements.totalCount.textContent = videos.length;
+  elements.visibleCount.textContent = filtered.length;
+  elements.pageCount.textContent = apiPages;
+
+  return filtered;
+}
+
+function createVideoCard(video, index) {
+
+  const card = document.createElement("article");
+  card.className = "video-item";
+
+  if (video.thumbnail) {
+
+    const image = document.createElement("img");
+    image.className = "thumbnail";
+    image.src = video.thumbnail;
+    image.alt = "Video thumbnail";
+    image.loading = "lazy";
+    image.referrerPolicy = "no-referrer";
+
+    image.onerror = function() {
+      image.style.visibility = "hidden";
+    };
+
+    card.appendChild(image);
+
+  } else {
+
+    const placeholder = document.createElement("div");
+    placeholder.className = "thumbnail";
+    card.appendChild(placeholder);
+
+  }
+
+  const info = document.createElement("div");
+  info.className = "video-info";
+
+  const title = document.createElement("div");
+  title.className = "video-title";
+  title.textContent = (index + 1) + ". " + video.title;
+
+  const meta = document.createElement("div");
+  meta.className = "video-meta";
+  meta.textContent = "ID: " + video.id +
+    (video.channel ? " · " + video.channel : "");
+
+  const actions = document.createElement("div");
+  actions.className = "video-actions";
+
+  const copyButton = document.createElement("button");
+  copyButton.type = "button";
+  copyButton.className = "secondary";
+  copyButton.textContent = "Copy ID";
+
+  copyButton.addEventListener("click", async () => {
+    await copyText(video.id, "Video ID copied.");
+  });
+
+  const linkButton = document.createElement("button");
+  linkButton.type = "button";
+  linkButton.className = "secondary";
+  linkButton.textContent = "Copy Link";
+
+  linkButton.addEventListener("click", async () => {
+    await copyText(getVideoUrl(video.id), "Video link copied.");
+  });
+
+  const openLink = document.createElement("a");
+  openLink.className = "button";
+  openLink.textContent = "Open Video ↗";
+  openLink.href = getVideoUrl(video.id);
+  openLink.target = "_blank";
+  openLink.rel = "noopener noreferrer";
+
+  actions.append(copyButton, linkButton, openLink);
+  info.append(title, meta, actions);
+  card.appendChild(info);
+
+  return card;
+}
+
+function renderVideos() {
+
+  const filtered = updateStats();
+
+  elements.videoList.replaceChildren();
+
+  if (!filtered.length) {
+
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = videos.length
+      ? "No videos match your search."
+      : "No videos found.";
+
+    elements.videoList.appendChild(empty);
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+
+  filtered.forEach((video, index) => {
+    fragment.appendChild(createVideoCard(video, index));
+  });
+
+  elements.videoList.appendChild(fragment);
+}
+
+async function copyText(text, successMessage) {
+
+  try {
+
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      const copied = document.execCommand("copy");
+      textarea.remove();
+
+      if (!copied) {
+        throw new Error("Copy operation failed.");
+      }
+    }
+
+    showStatus(successMessage, "success");
+
+  } catch (error) {
+    showStatus(
+      "Could not copy automatically. Please try again or copy manually.",
+      "error"
+    );
+  }
+}
+
+function downloadFile(filename, content, mimeType) {
+
+  const blob = new Blob(
+    ["\uFEFF", content],
+    { type: mimeType }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = filename;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function csvEscape(value) {
+  return '"' + String(value).replace(/"/g, '""') + '"';
+}
+
+async function startExtraction() {
+
+  if (isLoading) return;
+
+  const apiKey = elements.apiKey.value.trim();
+  const playlistUrl = elements.playlistUrl.value.trim();
+
+  if (!apiKey) {
+    showStatus("Please enter your YouTube Data API v3 key.", "error");
+    elements.apiKey.focus();
+    return;
+  }
+
+  const playlistId = extractPlaylistId(playlistUrl);
+
+  if (!playlistId) {
+    showStatus(
+      "Invalid playlist URL. Please enter a valid YouTube playlist link containing a list ID.",
+      "error"
+    );
+    elements.playlistUrl.focus();
+    return;
+  }
+
+  isLoading = true;
+  elements.extractBtn.disabled = true;
+  elements.extractBtn.textContent = "Extracting...";
+  elements.results.classList.remove("visible");
+
+  videos = [];
+  apiPages = 0;
+
+  hideStatus();
+  resetProgress();
+
+  try {
+
+    showStatus("Connecting to YouTube Data API...", "");
+
+    const result = await fetchAllVideos(apiKey, playlistId);
+
+    videos = result.videos;
+    apiPages = result.pages;
+
+    elements.results.classList.add("visible");
+    elements.playlistInfo.textContent =
+      "Playlist ID: " + playlistId;
+
+    elements.searchInput.value = "";
+
+    renderVideos();
+
+    if (videos.length) {
+
+      showStatus(
+        "Success! " + videos.length +
+        " videos extracted from " + apiPages + " API page(s).",
+        "success"
+      );
+
+    } else {
+
+      showStatus(
+        "The playlist was found, but no accessible videos were returned.",
+        "error"
+      );
+
+    }
+
+  } catch (error) {
+
+    showStatus(error.message || "Something went wrong.", "error");
+
+  } finally {
+
+    isLoading = false;
+    elements.extractBtn.disabled = false;
+    elements.extractBtn.textContent = "Extract Videos →";
+
+    setTimeout(resetProgress, 900);
+
+  }
+}
+
+function clearAll() {
+
+  if (isLoading) return;
+
+  elements.apiKey.value = "";
+  elements.playlistUrl.value = "";
+  elements.searchInput.value = "";
+
+  videos = [];
+  apiPages = 0;
+
+  elements.results.classList.remove("visible");
+  elements.videoList.replaceChildren();
+
+  hideStatus();
+  resetProgress();
+}
+
+elements.extractBtn.addEventListener("click", startExtraction);
+
+elements.clearBtn.addEventListener("click", clearAll);
+
+elements.playlistUrl.addEventListener("keydown", event => {
+  if (event.key === "Enter") startExtraction();
+});
+
+elements.apiKey.addEventListener("keydown", event => {
+  if (event.key === "Enter") startExtraction();
+});
+
+elements.searchInput.addEventListener("input", renderVideos);
+
+elements.resetSearchBtn.addEventListener("click", () => {
+  elements.searchInput.value = "";
+  renderVideos();
+});
+
+elements.copyIdsBtn.addEventListener("click", async () => {
+
+  if (!videos.length) return;
+
+  await copyText(
+    videos.map(video => video.id).join("\n"),
+    "All video IDs copied."
+  );
+
+});
+
+elements.copyLinksBtn.addEventListener("click", async () => {
+
+  if (!videos.length) return;
+
+  await copyText(
+    videos.map(video => getVideoUrl(video.id)).join("\n"),
+    "All video links copied."
+  );
+
+});
+
+elements.copyTitlesBtn.addEventListener("click", async () => {
+
+  if (!videos.length) return;
+
+  await copyText(
+    videos.map(video => video.title).join("\n"),
+    "All video titles copied."
+  );
+
+});
+
+elements.csvBtn.addEventListener("click", () => {
+
+  if (!videos.length) return;
+
+  const rows = [
+    ["Title", "Video ID", "Video URL", "Channel", "Published At"]
+  ];
+
+  videos.forEach(video => {
+    rows.push([
+      video.title,
+      video.id,
+      getVideoUrl(video.id),
+      video.channel,
+      video.publishedAt
+    ]);
+  });
+
+  const csv = rows
+    .map(row => row.map(csvEscape).join(","))
+    .join("\r\n");
+
+  downloadFile(
+    "youtube-playlist-videos.csv",
+    csv,
+    "text/csv;charset=utf-8"
+  );
+
+});
+
+elements.txtBtn.addEventListener("click", () => {
+
+  if (!videos.length) return;
+
+  const content = videos.map((video, index) => {
+    return (
+      (index + 1) + ". " + video.title +
+      "\nVideo ID: " + video.id +
+      "\nURL: " + getVideoUrl(video.id) +
+      "\n"
+    );
+  }).join("\n");
+
+  downloadFile(
+    "youtube-playlist-videos.txt",
+    content,
+    "text/plain;charset=utf-8"
+  );
+
+});
+</script>
+
+</body>
+</html>
