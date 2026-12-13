@@ -1,0 +1,1658 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+
+<title>Free AI Background Remover Online | Remove BG – Okan Bedir</title>
+
+<meta name="description" content="Remove image backgrounds online for free with AI or classic color removal. Create transparent PNG images directly in your browser. No uploads, no account required.">
+
+<meta name="keywords" content="free background remover, AI background remover, remove background online, transparent PNG, image background eraser, portrait background removal, online image editor">
+
+<meta name="author" content="Okan Bedir">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
+<link rel="canonical" href="https://okanbedir.github.io/remove-bg.html">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Okan Bedir | Digital Tools">
+<meta property="og:title" content="Remove BG – Free AI Background Remover">
+<meta property="og:description" content="Remove image backgrounds with AI or classic color removal. Download transparent PNG images directly from your browser.">
+<meta property="og:url" content="https://okanbedir.github.io/remove-bg.html">
+<meta property="og:image" content="https://okanbedir.github.io/og-image.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Remove BG – Free Online Background Remover">
+<meta name="twitter:description" content="Remove backgrounds using AI or classic color removal. Free, simple and browser-based.">
+<meta name="twitter:image" content="https://okanbedir.github.io/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Remove BG",
+      "url": "https://okanbedir.github.io/remove-bg.html",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires a modern browser with JavaScript enabled",
+      "description": "A free browser-based image background removal tool with AI portrait segmentation and classic color removal.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@type": "Person",
+        "name": "Okan Bedir",
+        "url": "https://okanbedir.github.io/"
+      },
+      "featureList": [
+        "AI portrait background removal",
+        "Classic color removal",
+        "Transparent PNG export",
+        "Background preview",
+        "Browser-based image processing",
+        "No account required"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://okanbedir.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Remove BG",
+          "item": "https://okanbedir.github.io/remove-bg.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#0b1020;
+  --panel:#121b30;
+  --panel2:#18243b;
+  --text:#f4f7ff;
+  --muted:#aab5ca;
+  --line:#ffffff1c;
+  --a:#9baaff;
+  --b:#68e1c1;
+  --danger:#ff8181;
+  --w:1100px;
+}
+
+*{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at 75% 0%,#6478ff20,transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,sans-serif;
+  line-height:1.6;
+}
+
+button,input,select{
+  font:inherit;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.wrap{
+  width:min(var(--w),calc(100% - 36px));
+  margin:auto;
+}
+
+/* HEADER */
+
+header{
+  min-height:75px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  gap:15px;
+}
+
+.logo{
+  font-size:1.05rem;
+  font-weight:800;
+  letter-spacing:.04em;
+}
+
+.logo span{color:var(--a)}
+
+.nav-link{
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+.nav-link:hover{color:white}
+
+/* HERO */
+
+.hero{
+  padding:55px 0 35px;
+  text-align:center;
+}
+
+.eyebrow{
+  color:var(--b);
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+
+h1{
+  font-size:clamp(2.2rem,6vw,4rem);
+  line-height:1.1;
+  letter-spacing:-.055em;
+  margin:14px 0;
+}
+
+.gradient{
+  background:linear-gradient(100deg,var(--a),var(--b));
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  max-width:690px;
+  margin:0 auto;
+  color:var(--muted);
+}
+
+/* TOOL */
+
+.tool{
+  margin:20px auto 60px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:24px;
+  box-shadow:0 25px 70px #0003;
+}
+
+.mode-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:22px;
+}
+
+.mode{
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#ffffff05;
+  color:var(--muted);
+  cursor:pointer;
+  text-align:left;
+  transition:.2s;
+}
+
+.mode strong{
+  display:block;
+  color:var(--text);
+  margin-bottom:3px;
+}
+
+.mode small{
+  display:block;
+  font-size:.77rem;
+}
+
+.mode.active{
+  border-color:var(--a);
+  background:#9baaff16;
+  color:var(--text);
+}
+
+.upload{
+  border:2px dashed #9baaff65;
+  border-radius:16px;
+  padding:35px 20px;
+  text-align:center;
+  cursor:pointer;
+  background:#9baaff08;
+  transition:.2s;
+}
+
+.upload:hover,.upload.drag{
+  border-color:var(--b);
+  background:#68e1c10c;
+}
+
+.upload-icon{
+  font-size:2.5rem;
+  margin-bottom:8px;
+}
+
+.upload h3{
+  margin:0 0 5px;
+  font-size:1.15rem;
+}
+
+.upload p{
+  margin:0;
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+.upload input{display:none}
+
+.file-info{
+  color:var(--muted);
+  font-size:.8rem;
+  margin-top:10px;
+}
+
+/* SETTINGS */
+
+.settings{
+  margin-top:20px;
+  padding:19px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#ffffff05;
+}
+
+.settings h3{
+  margin:0 0 14px;
+  font-size:1rem;
+}
+
+.setting-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.field{
+  margin-bottom:14px;
+}
+
+.field label{
+  display:block;
+  color:var(--muted);
+  font-size:.84rem;
+  margin-bottom:7px;
+}
+
+.field input[type=color]{
+  width:100%;
+  height:42px;
+  padding:4px;
+  border:1px solid var(--line);
+  background:var(--panel2);
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.field input[type=range]{
+  width:100%;
+  accent-color:var(--a);
+}
+
+.range-value{
+  float:right;
+  color:var(--b);
+  font-weight:700;
+}
+
+.hint{
+  color:var(--muted);
+  font-size:.78rem;
+  margin:8px 0 0;
+}
+
+/* BUTTONS */
+
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  border:0;
+  border-radius:10px;
+  padding:13px 19px;
+  cursor:pointer;
+  font-weight:750;
+  transition:.2s;
+}
+
+.btn:hover{transform:translateY(-1px)}
+
+.btn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.btn-primary{
+  color:#101528;
+  background:linear-gradient(120deg,var(--a),#c0c8ff);
+}
+
+.btn-green{
+  color:#071a17;
+  background:linear-gradient(120deg,var(--b),#a2f2d8);
+}
+
+.btn-outline{
+  color:var(--text);
+  border:1px solid var(--line);
+  background:transparent;
+}
+
+.btn-full{width:100%}
+
+.action-area{
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+/* STATUS */
+
+.status{
+  display:none;
+  margin-top:18px;
+  padding:14px;
+  border-radius:11px;
+  background:#9baaff12;
+  color:var(--text);
+  font-size:.87rem;
+}
+
+.status.show{display:block}
+
+.status.error{
+  color:#ffb1b1;
+  background:#ff818112;
+}
+
+.progress{
+  width:100%;
+  height:6px;
+  background:#ffffff15;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:10px;
+}
+
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--a),var(--b));
+  transition:width .3s;
+}
+
+/* RESULTS */
+
+.results{
+  display:none;
+  margin-top:27px;
+}
+
+.results.show{display:block}
+
+.results-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.results-title h3{
+  margin:0;
+  font-size:1.15rem;
+}
+
+.result-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.result-box{
+  min-width:0;
+}
+
+.result-label{
+  color:var(--muted);
+  font-size:.82rem;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.image-stage{
+  min-height:250px;
+  height:360px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background-color:#202a3e;
+  background-image:
+    linear-gradient(45deg,#ffffff0c 25%,transparent 25%),
+    linear-gradient(-45deg,#ffffff0c 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#ffffff0c 75%),
+    linear-gradient(-45deg,transparent 75%,#ffffff0c 75%);
+  background-size:20px 20px;
+  background-position:0 0,0 10px,10px -10px,-10px 0;
+}
+
+.image-stage img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+.preview-bg{
+  transition:background .2s;
+}
+
+.preview-controls{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+
+.bg-option{
+  width:29px;
+  height:29px;
+  border:2px solid #ffffff45;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.bg-option.selected{
+  outline:2px solid var(--b);
+  outline-offset:2px;
+}
+
+.custom-bg{
+  width:30px;
+  height:30px;
+  border:0;
+  padding:0;
+  border-radius:50%;
+  cursor:pointer;
+  background:transparent;
+}
+
+/* INFO */
+
+.info{
+  margin-top:24px;
+  padding:18px;
+  background:#68e1c10b;
+  border:1px solid #68e1c128;
+  border-radius:13px;
+}
+
+.info h3{
+  margin:0 0 7px;
+  font-size:.98rem;
+}
+
+.info p{
+  color:var(--muted);
+  font-size:.85rem;
+  margin:0;
+}
+
+/* CONTENT */
+
+section.content{
+  padding:55px 0;
+  border-top:1px solid var(--line);
+}
+
+.content-head{
+  max-width:700px;
+  margin-bottom:25px;
+}
+
+.content-head h2{
+  font-size:clamp(1.8rem,4vw,2.6rem);
+  line-height:1.15;
+  letter-spacing:-.04em;
+  margin:10px 0;
+}
+
+.content-head p{
+  color:var(--muted);
+  margin:0;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.card{
+  padding:22px;
+  border:1px solid var(--line);
+  background:#ffffff07;
+  border-radius:14px;
+}
+
+.card .icon{
+  font-size:1.5rem;
+}
+
+.card h3{
+  font-size:1rem;
+  margin:10px 0 6px;
+}
+
+.card p{
+  font-size:.88rem;
+  color:var(--muted);
+  margin:0;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+}
+
+.step{
+  padding:18px;
+  border-top:2px solid var(--a);
+  background:#ffffff07;
+  border-radius:0 0 12px 12px;
+}
+
+.step b{
+  color:var(--b);
+  font-size:.78rem;
+}
+
+.step h3{
+  font-size:.98rem;
+  margin:8px 0 4px;
+}
+
+.step p{
+  color:var(--muted);
+  font-size:.84rem;
+  margin:0;
+}
+
+.faq{
+  display:grid;
+  gap:10px;
+  max-width:800px;
+}
+
+details{
+  padding:17px 19px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#ffffff07;
+}
+
+summary{
+  font-weight:700;
+  cursor:pointer;
+}
+
+details p{
+  color:var(--muted);
+  font-size:.88rem;
+  margin-bottom:0;
+}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:25px 0;
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:580px){
+  .wrap{width:calc(100% - 26px)}
+  header{min-height:65px}
+  .hero{padding:42px 0 25px}
+  .tool{padding:15px;border-radius:16px}
+  .mode-tabs{gap:7px}
+  .mode{padding:11px}
+  .mode strong{font-size:.85rem}
+  .mode small{font-size:.68rem}
+  .upload{padding:28px 13px}
+  .setting-row,.result-grid,.cards,.steps{grid-template-columns:1fr}
+  .image-stage{height:290px;min-height:220px}
+  .action-area{grid-template-columns:1fr}
+  .results-title{align-items:flex-start}
+  section.content{padding:43px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header class="wrap">
+
+<a class="logo" href="index.html">OKAN<span>.</span>BEDIR</a>
+
+<a class="nav-link" href="index.html">← Back to Home</a>
+
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<div class="wrap hero">
+
+<div class="eyebrow">FREE ONLINE IMAGE TOOL</div>
+
+<h1>
+Remove backgrounds.<br>
+<span class="gradient">Keep what matters.</span>
+</h1>
+
+<p>
+Remove image backgrounds with AI portrait processing or classic color removal. Create transparent PNG images directly in your browser. No account or API key required.
+</p>
+
+</div>
+
+<!-- APPLICATION -->
+
+<div class="wrap">
+
+<div class="tool">
+
+<!-- MODES -->
+
+<div class="mode-tabs">
+
+<button class="mode active" id="aiMode" type="button">
+<strong>✦ AI Mode</strong>
+<small>Automatic portrait background removal</small>
+</button>
+
+<button class="mode" id="classicMode" type="button">
+<strong>◈ Classic Mode</strong>
+<small>Color selection and manual removal</small>
+</button>
+
+</div>
+
+<!-- UPLOAD -->
+
+<label class="upload" id="uploadArea" for="imageInput">
+
+<div class="upload-icon">📁</div>
+
+<h3>Upload your image</h3>
+
+<p>Click to browse or drag and drop your image here.</p>
+
+<p style="margin-top:10px">
+JPG · PNG · WebP · Maximum 15 MB
+</p>
+
+<input
+type="file"
+id="imageInput"
+accept="image/jpeg,image/png,image/webp"
+>
+
+</label>
+
+<div class="file-info" id="fileInfo">
+Your image stays on your device.
+</div>
+
+<!-- CLASSIC SETTINGS -->
+
+<div class="settings" id="classicSettings" hidden>
+
+<h3>Classic Removal Settings</h3>
+
+<div class="setting-row">
+
+<div class="field">
+<label for="bgColor">Background color</label>
+<input type="color" id="bgColor" value="#ffffff">
+<p class="hint">Choose the color you want to remove.</p>
+</div>
+
+<div class="field">
+<label for="tolerance">
+Color tolerance
+<span class="range-value" id="toleranceValue">65</span>
+</label>
+<input type="range" id="tolerance" min="0" max="220" value="65">
+<p class="hint">Higher values remove more similar colors.</p>
+</div>
+
+</div>
+
+<div class="field">
+<label for="softness">
+Edge softness
+<span class="range-value" id="softnessValue">25</span>
+</label>
+<input type="range" id="softness" min="0" max="120" value="25">
+<p class="hint">Creates a smoother transition around object edges.</p>
+</div>
+
+<p class="hint">
+Tip: White or plain-colored backgrounds generally produce better results with Classic Mode.
+</p>
+
+</div>
+
+<!-- ACTIONS -->
+
+<div class="action-area">
+
+<button class="btn btn-primary btn-full" id="processBtn" disabled>
+✦ Remove Background
+</button>
+
+<button class="btn btn-outline btn-full" id="resetBtn">
+↻ Reset
+</button>
+
+</div>
+
+<!-- STATUS -->
+
+<div class="status" id="statusBox" role="status" aria-live="polite">
+
+<div id="statusText">Preparing...</div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+</div>
+
+<!-- RESULTS -->
+
+<div class="results" id="results">
+
+<div class="results-title">
+<h3>Your Result</h3>
+<span style="color:var(--b);font-size:.8rem">Transparent PNG</span>
+</div>
+
+<div class="result-grid">
+
+<div class="result-box">
+
+<div class="result-label">ORIGINAL IMAGE</div>
+
+<div class="image-stage">
+<img id="originalPreview" alt="Original uploaded image">
+</div>
+
+</div>
+
+<div class="result-box">
+
+<div class="result-label">BACKGROUND REMOVED</div>
+
+<div class="image-stage preview-bg" id="outputStage">
+<img id="resultPreview" alt="Background removed transparent image">
+</div>
+
+</div>
+
+</div>
+
+<div class="preview-controls">
+
+<span style="color:var(--muted);font-size:.8rem;margin-right:5px">
+Preview background:
+</span>
+
+<button class="bg-option selected" type="button" data-bg="checker" style="background:repeating-conic-gradient(#aaa 0% 25%,#fff 0% 50%) 50%/12px 12px" aria-label="Checkerboard"></button>
+
+<button class="bg-option" type="button" data-bg="#ffffff" style="background:#fff" aria-label="White"></button>
+
+<button class="bg-option" type="button" data-bg="#111827" style="background:#111827" aria-label="Dark"></button>
+
+<button class="bg-option" type="button" data-bg="#68e1c1" style="background:#68e1c1" aria-label="Green"></button>
+
+<input type="color" class="custom-bg" id="customBg" value="#dbeafe" aria-label="Custom preview background">
+
+</div>
+
+<div class="action-area">
+
+<button class="btn btn-green btn-full" id="downloadBtn">
+↓ Download Transparent PNG
+</button>
+
+<button class="btn btn-outline btn-full" id="newImageBtn">
+＋ New Image
+</button>
+
+</div>
+
+<div class="file-info" id="resultInfo"></div>
+
+</div>
+
+<!-- PRIVACY -->
+
+<div class="info">
+
+<h3>🔒 Your privacy matters</h3>
+
+<p>
+Image processing runs locally in your browser. Your uploaded image is not sent to our website or stored on our server. The AI model and required software are downloaded from external CDNs when needed. Your image itself stays on your device.
+</p>
+
+</div>
+
+</div>
+</div>
+
+<!-- FEATURES -->
+
+<section class="content">
+
+<div class="wrap">
+
+<div class="content-head">
+
+<div class="eyebrow">FEATURES</div>
+
+<h2>Two ways to remove image backgrounds.</h2>
+
+<p>
+Choose the processing method that works best for your image.
+</p>
+
+</div>
+
+<div class="cards">
+
+<article class="card">
+<div class="icon">✦</div>
+<h3>AI Portrait Removal</h3>
+<p>Automatically separates people from their backgrounds using an AI portrait matting model.</p>
+</article>
+
+<article class="card">
+<div class="icon">◈</div>
+<h3>Classic Color Removal</h3>
+<p>Remove a selected background color using adjustable color tolerance and edge softness.</p>
+</article>
+
+<article class="card">
+<div class="icon">▧</div>
+<h3>Transparent PNG</h3>
+<p>Export your edited image as a PNG file with an alpha transparency channel.</p>
+</article>
+
+<article class="card">
+<div class="icon">⚡</div>
+<h3>Browser-Based Processing</h3>
+<p>Process your images locally without uploading them to an image processing server.</p>
+</article>
+
+<article class="card">
+<div class="icon">📱</div>
+<h3>Mobile Friendly</h3>
+<p>Use the tool on smartphones, tablets and desktop browsers.</p>
+</article>
+
+<article class="card">
+<div class="icon">🔒</div>
+<h3>No Account Required</h3>
+<p>Start editing without creating an account or entering an API key.</p>
+</article>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="content">
+
+<div class="wrap">
+
+<div class="content-head">
+
+<div class="eyebrow">HOW IT WORKS</div>
+
+<h2>Remove a background in three simple steps.</h2>
+
+</div>
+
+<div class="steps">
+
+<div class="step">
+<b>01 / UPLOAD</b>
+<h3>Select an Image</h3>
+<p>Choose a JPG, PNG or WebP image from your device.</p>
+</div>
+
+<div class="step">
+<b>02 / PROCESS</b>
+<h3>Choose Your Method</h3>
+<p>Use AI portrait processing or adjust classic color removal settings.</p>
+</div>
+
+<div class="step">
+<b>03 / DOWNLOAD</b>
+<h3>Save Your PNG</h3>
+<p>Preview the transparent result and download your image.</p>
+</div>
+
+<div class="step">
+<b>04 / CREATE</b>
+<h3>Use Anywhere</h3>
+<p>Add your transparent image to designs, websites and presentations.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="content">
+
+<div class="wrap">
+
+<div class="content-head">
+<div class="eyebrow">FAQ</div>
+<h2>Frequently asked questions.</h2>
+</div>
+
+<div class="faq">
+
+<details>
+<summary>Is Remove BG completely free?</summary>
+<p>Yes. This tool does not require an account, subscription or paid API key. AI model downloads and browser processing are free to use, subject to the availability and terms of the external services hosting the model.</p>
+</details>
+
+<details>
+<summary>Does AI Mode work with every image?</summary>
+<p>AI Mode uses MODNet, a model designed primarily for human portrait matting. It works best with photographs of people. It is not a universal object segmentation model, so product and general object images may require Classic Mode or another specialized model.</p>
+</details>
+
+<details>
+<summary>Are my images uploaded to a server?</summary>
+<p>No. Image processing happens locally in your browser. The AI software and model files are downloaded separately, but your selected image is not uploaded to our website.</p>
+</details>
+
+<details>
+<summary>Why does AI Mode take longer the first time?</summary>
+<p>The browser must download the AI model and supporting software. The model can be cached by your browser, which may make subsequent use faster.</p>
+</details>
+
+<details>
+<summary>Why does Classic Mode sometimes remove parts of my subject?</summary>
+<p>Classic Mode removes pixels based on color similarity. If your subject contains colors similar to the selected background, some of those areas may also become transparent. Reduce the tolerance or choose a more accurate background color.</p>
+</details>
+
+<details>
+<summary>Why should I download a PNG file?</summary>
+<p>PNG supports transparency, allowing you to use your isolated subject on different backgrounds without a solid-colored rectangle.</p>
+</details>
+
+</div>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<div class="wrap footer-inner">
+
+<span>© <span id="year"></span> Okan Bedir. All rights reserved.</span>
+
+<span>
+Free Online Tools · Digital Solutions
+</span>
+
+</div>
+
+</footer>
+
+<script type="module">
+
+import { pipeline, env } from
+'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+
+const $ = id => document.getElementById(id);
+
+const imageInput = $('imageInput');
+const uploadArea = $('uploadArea');
+const processBtn = $('processBtn');
+const resetBtn = $('resetBtn');
+const aiMode = $('aiMode');
+const classicMode = $('classicMode');
+const classicSettings = $('classicSettings');
+
+const statusBox = $('statusBox');
+const statusText = $('statusText');
+const progressBar = $('progressBar');
+
+const results = $('results');
+const originalPreview = $('originalPreview');
+const resultPreview = $('resultPreview');
+const outputStage = $('outputStage');
+
+let currentMode = 'ai';
+let currentFile = null;
+let originalURL = null;
+let outputURL = null;
+let originalImage = null;
+let aiPipeline = null;
+let isProcessing = false;
+let selectedBackground = 'checker';
+
+let currentOutputBlob = null;
+
+const MAX_FILE_SIZE = 15 * 1024 * 1024;
+const MAX_PIXELS = 16000000;
+
+// Disable automatic remote model execution.
+// The model is downloaded, then executed locally.
+env.allowRemoteModels = true;
+env.allowLocalModels = false;
+
+// MODE SWITCHING
+
+function setMode(mode){
+
+  if(isProcessing) return;
+
+  currentMode = mode;
+
+  aiMode.classList.toggle('active',mode === 'ai');
+  classicMode.classList.toggle('active',mode === 'classic');
+
+  classicSettings.hidden = mode !== 'classic';
+
+  if(mode === 'ai'){
+    processBtn.innerHTML = '✦ Remove Background with AI';
+  }else{
+    processBtn.innerHTML = '◈ Remove Background';
+  }
+
+  if(currentOutputBlob){
+    clearResult();
+  }
+}
+
+aiMode.addEventListener('click',()=>setMode('ai'));
+classicMode.addEventListener('click',()=>setMode('classic'));
+
+// STATUS
+
+function showStatus(message,progress=null,error=false){
+
+  statusBox.classList.add('show');
+  statusBox.classList.toggle('error',error);
+
+  statusText.textContent = message;
+
+  if(progress !== null){
+    progressBar.style.width =
+      Math.max(0,Math.min(100,progress)) + '%';
+  }else{
+    progressBar.style.width = '0%';
+  }
+}
+
+function hideStatus(){
+  statusBox.classList.remove('show','error');
+  progressBar.style.width='0%';
+}
+
+// FILE UPLOAD
+
+imageInput.addEventListener('change',e=>{
+  const file=e.target.files[0];
+  if(file) loadFile(file);
+});
+
+uploadArea.addEventListener('dragover',e=>{
+  e.preventDefault();
+  uploadArea.classList.add('drag');
+});
+
+uploadArea.addEventListener('dragleave',()=>{
+  uploadArea.classList.remove('drag');
+});
+
+uploadArea.addEventListener('drop',e=>{
+  e.preventDefault();
+  uploadArea.classList.remove('drag');
+
+  const file=e.dataTransfer.files[0];
+  if(file) loadFile(file);
+});
+
+async function loadFile(file){
+
+  if(isProcessing) return;
+
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+    alert('Please select a JPG, PNG or WebP image.');
+    return;
+  }
+
+  if(file.size > MAX_FILE_SIZE){
+    alert('Maximum image size is 15 MB.');
+    return;
+  }
+
+  const tempURL=URL.createObjectURL(file);
+  const img=new Image();
+
+  img.onload=()=>{
+
+    if(img.width * img.height > MAX_PIXELS){
+      URL.revokeObjectURL(tempURL);
+      alert('This image is too large. Maximum supported dimensions are approximately 16 megapixels.');
+      return;
+    }
+
+    if(originalURL) URL.revokeObjectURL(originalURL);
+
+    currentFile=file;
+    originalURL=tempURL;
+    originalImage=img;
+
+    clearResult();
+
+    originalPreview.src=originalURL;
+
+    $('fileInfo').textContent =
+      file.name + ' · ' +
+      img.width + ' × ' + img.height + ' · ' +
+      (file.size/1024/1024).toFixed(2) + ' MB';
+
+    processBtn.disabled=false;
+
+    hideStatus();
+  };
+
+  img.onerror=()=>{
+    URL.revokeObjectURL(tempURL);
+    alert('Unable to load this image.');
+  };
+
+  img.src=tempURL;
+}
+
+// CLEAR RESULTS
+
+function clearResult(){
+
+  if(outputURL){
+    URL.revokeObjectURL(outputURL);
+    outputURL=null;
+  }
+
+  currentOutputBlob=null;
+
+  resultPreview.removeAttribute('src');
+
+  results.classList.remove('show');
+}
+
+// AI MODEL
+
+async function getAIModel(){
+
+  if(aiPipeline) return aiPipeline;
+
+  showStatus(
+    'Downloading AI software and portrait model. This may take a moment on first use...',
+    5
+  );
+
+  try{
+
+    aiPipeline=await pipeline(
+      'background-removal',
+      'Xenova/modnet',
+      {
+        dtype:'fp32',
+        progress_callback:data=>{
+
+          if(data.status === 'progress'){
+
+            const percentage =
+              Number.isFinite(data.progress)
+              ? data.progress
+              : 0;
+
+            showStatus(
+              'Downloading AI model: ' + percentage.toFixed(0) + '%',
+              percentage
+            );
+
+          }else if(data.status === 'done'){
+
+            showStatus(
+              'AI model downloaded successfully.',
+              100
+            );
+
+          }else if(data.status === 'initiate'){
+
+            showStatus(
+              'Preparing AI model files...',
+              3
+            );
+
+          }
+
+        }
+      }
+    );
+
+    return aiPipeline;
+
+  }catch(error){
+
+    aiPipeline=null;
+    throw error;
+
+  }
+}
+
+// AI REMOVAL
+
+async function removeWithAI(){
+
+  showStatus(
+    'Preparing AI portrait processing...',
+    10
+  );
+
+  const model=await getAIModel();
+
+  showStatus(
+    'Analyzing image and separating the foreground...',
+    65
+  );
+
+  const output=await model(originalImage);
+
+  if(!output || !output[0]){
+    throw new Error('AI model did not return an image.');
+  }
+
+  const resultCanvas=output[0].toCanvas();
+
+  const blob=await new Promise(resolve=>{
+    resultCanvas.toBlob(resolve,'image/png');
+  });
+
+  if(!blob){
+    throw new Error('Unable to create transparent PNG.');
+  }
+
+  return blob;
+}
+
+// CLASSIC COLOR REMOVAL
+
+function hexToRgb(hex){
+
+  return {
+    r:parseInt(hex.slice(1,3),16),
+    g:parseInt(hex.slice(3,5),16),
+    b:parseInt(hex.slice(5,7),16)
+  };
+
+}
+
+async function removeClassic(){
+
+  showStatus('Analyzing image colors...',15);
+
+  await new Promise(resolve=>setTimeout(resolve,30));
+
+  const canvas=document.createElement('canvas');
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+
+  canvas.width=originalImage.naturalWidth;
+  canvas.height=originalImage.naturalHeight;
+
+  ctx.drawImage(originalImage,0,0);
+
+  const imageData=ctx.getImageData(
+    0,0,canvas.width,canvas.height
+  );
+
+  const data=imageData.data;
+
+  const color=hexToRgb($('bgColor').value);
+
+  const tolerance=Number($('tolerance').value);
+  const softness=Number($('softness').value);
+
+  const total=data.length;
+
+  const batchSize=1000000;
+
+  for(let start=0;start<total;start+=batchSize){
+
+    const end=Math.min(start+batchSize,total);
+
+    for(let i=start;i<end;i+=4){
+
+      const dr=data[i]-color.r;
+      const dg=data[i+1]-color.g;
+      const db=data[i+2]-color.b;
+
+      const distance=Math.sqrt(
+        dr*dr+dg*dg+db*db
+      );
+
+      if(distance<=tolerance){
+
+        data[i+3]=0;
+
+      }else if(softness>0 && distance<tolerance+softness){
+
+        const alpha=
+          (distance-tolerance)/softness;
+
+        data[i+3]=Math.round(
+          data[i+3]*Math.max(0,Math.min(1,alpha))
+        );
+
+      }
+
+    }
+
+    showStatus(
+      'Removing background: ' +
+      Math.round(end/total*100) + '%',
+      20+(end/total*70)
+    );
+
+    await new Promise(resolve=>setTimeout(resolve,0));
+
+  }
+
+  ctx.putImageData(imageData,0,0);
+
+  const blob=await new Promise(resolve=>{
+    canvas.toBlob(resolve,'image/png');
+  });
+
+  if(!blob){
+    throw new Error('Unable to create PNG image.');
+  }
+
+  return blob;
+}
+
+// MAIN PROCESS
+
+processBtn.addEventListener('click',async()=>{
+
+  if(!currentFile || !originalImage || isProcessing) return;
+
+  isProcessing=true;
+  processBtn.disabled=true;
+  resetBtn.disabled=true;
+
+  clearResult();
+
+  try{
+
+    let blob;
+
+    if(currentMode==='ai'){
+
+      blob=await removeWithAI();
+
+    }else{
+
+      blob=await removeClassic();
+
+    }
+
+    if(!blob || blob.type!=='image/png'){
+      throw new Error('Invalid PNG output.');
+    }
+
+    currentOutputBlob=blob;
+    outputURL=URL.createObjectURL(blob);
+
+    resultPreview.src=outputURL;
+
+    results.classList.add('show');
+
+    $('resultInfo').textContent =
+      'PNG · ' +
+      (blob.size/1024).toFixed(1) +
+      ' KB · Original dimensions preserved where supported.';
+
+    showStatus('Background removal completed successfully!',100);
+
+    setTimeout(()=>{
+      results.scrollIntoView({
+        behavior:'smooth',
+        block:'start'
+      });
+    },100);
+
+  }catch(error){
+
+    console.error(error);
+
+    showStatus(
+      'Processing failed: ' +
+      (error.message || 'Please try another image or mode.'),
+      0,
+      true
+    );
+
+  }finally{
+
+    isProcessing=false;
+    processBtn.disabled=!currentFile;
+    resetBtn.disabled=false;
+
+  }
+
+});
+
+// DOWNLOAD
+
+$('downloadBtn').addEventListener('click',()=>{
+
+  if(!currentOutputBlob || !outputURL) return;
+
+  const link=document.createElement('a');
+
+  const baseName=currentFile.name.replace(/\.[^/.]+$/,'');
+
+  link.href=outputURL;
+  link.download=baseName+'_no_bg.png';
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+});
+
+// BACKGROUND PREVIEW
+
+function setPreviewBackground(value){
+
+  selectedBackground=value;
+
+  if(value==='checker'){
+
+    outputStage.style.backgroundColor='#202a3e';
+
+    outputStage.style.backgroundImage=
+      'linear-gradient(45deg,#ffffff18 25%,transparent 25%),' +
+      'linear-gradient(-45deg,#ffffff18 25%,transparent 25%),' +
+      'linear-gradient(45deg,transparent 75%,#ffffff18 75%),' +
+      'linear-gradient(-45deg,transparent 75%,#ffffff18 75%)';
+
+    outputStage.style.backgroundSize='20px 20px';
+
+    outputStage.style.backgroundPosition=
+      '0 0,0 10px,10px -10px,-10px 0';
+
+  }else{
+
+    outputStage.style.background=value;
+    outputStage.style.backgroundImage='none';
+
+  }
+
+  document.querySelectorAll('.bg-option').forEach(button=>{
+    button.classList.toggle(
+      'selected',
+      button.dataset.bg===value
+    );
+  });
+
+}
+
+document.querySelectorAll('.bg-option').forEach(button=>{
+
+  button.addEventListener('click',()=>{
+    setPreviewBackground(button.dataset.bg);
+  });
+
+});
+
+$('customBg').addEventListener('input',e=>{
+  setPreviewBackground(e.target.value);
+});
+
+// RANGE LABELS
+
+$('tolerance').addEventListener('input',e=>{
+  $('toleranceValue').textContent=e.target.value;
+});
+
+$('softness').addEventListener('input',e=>{
+  $('softnessValue').textContent=e.target.value;
+});
+
+// RESET
+
+function resetTool(){
+
+  if(isProcessing) return;
+
+  imageInput.value='';
+
+  currentFile=null;
+  originalImage=null;
+
+  if(originalURL){
+    URL.revokeObjectURL(originalURL);
+    originalURL=null;
+  }
+
+  clearResult();
+
+  originalPreview.removeAttribute('src');
+
+  $('fileInfo').textContent='Your image stays on your device.';
+
+  processBtn.disabled=true;
+
+  hideStatus();
+
+  $('tolerance').value=65;
+  $('toleranceValue').textContent='65';
+
+  $('softness').value=25;
+  $('softnessValue').textContent='25';
+
+  $('bgColor').value='#ffffff';
+
+  setMode('ai');
+
+}
+
+resetBtn.addEventListener('click',resetTool);
+$('newImageBtn').addEventListener('click',resetTool);
+
+// YEAR
+
+$('year').textContent=new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
