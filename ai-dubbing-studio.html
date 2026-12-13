@@ -223,11 +223,24 @@ async function getPipeline(task, model, options={}) {
       $("log").textContent=`Downloading ${model}: ${pct}%`;
     } else if(p.status==="ready") $("log").textContent=`Loaded ${model}`;
   }};
-  if(navigator.gpu){
-    try { return await pipeline(task,model,{...common,device:"webgpu"}); }
-    catch(e){ console.warn("WebGPU unavailable for",model,"— retrying with WASM",e); }
+
+  // Use ONNX Runtime's WASM backend directly.
+  // This avoids a WebGPU adapter failure stopping model initialization.
+  // Single-thread mode is more compatible with GitHub Pages and mobile browsers.
+  try {
+    if (env.backends?.onnx?.wasm) {
+      env.backends.onnx.wasm.numThreads = 1;
+      env.backends.onnx.wasm.proxy = false;
+    }
+    return await pipeline(task, model, {...common, device:"wasm"});
+  } catch (error) {
+    console.error(`WASM backend failed for ${model}:`, error);
+    throw new Error(
+      `Could not initialize the local AI model "${model}" using WebAssembly. ` +
+      `Try the latest Chrome/Edge, close other tabs, and reload the page. ` +
+      `Technical detail: ${error?.message || error}`
+    );
   }
-  return await pipeline(task,model,{...common,device:"wasm"});
 }
 
 async function extractMono16k(file) {
@@ -285,7 +298,7 @@ $("startBtn").addEventListener("click", async()=>{
       [{start:0,end:state.duration,original:cleanText(asrOutput.text),translated:""}];
     if(!state.segments.length || !state.segments[0].original) throw new Error("No clear dialogue was detected in this video.");
     setStatus("Loading translation model",38,"NLLB-200 is a large multilingual model. Keep the tab open.");
-    if(!state.translator) state.translator=await getPipeline("translation","Xenova/nllb-200-distilled-600M",{dtype:"q4"});
+    if(!state.translator) state.translator=await getPipeline("translation","Xenova/nllb-200-distilled-600M",{dtype:"q8"});
     for(let i=0;i<state.segments.length;i++){
       const seg=state.segments[i];
       setStatus(`Translating dialogue ${i+1}/${state.segments.length}`,40+25*(i/state.segments.length),`Source language: ${detected}. Target language: Turkish.`);
