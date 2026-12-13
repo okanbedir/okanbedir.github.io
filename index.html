@@ -417,23 +417,15 @@ text-transform:uppercase;
 color:var(--b)
 }
 
-.tool-status.soon{color:#f5c778}
-
 .tool-link{
 color:var(--a);
 font-size:.9rem;
 font-weight:750
 }
 
-.tool-card.disabled{
-opacity:.82;
-cursor:default
-}
-
-.tool-card.disabled:hover{
-transform:none;
-border-color:var(--line);
-background:linear-gradient(145deg,#ffffff0d,#ffffff04)
+.tool-card:focus-visible{
+outline:2px solid var(--a);
+outline-offset:4px
 }
 
 .tools-note{
@@ -684,27 +676,27 @@ Remove image backgrounds with AI directly in your browser. Create transparent PN
 
 </a>
 
-<div class="tool-card disabled" aria-label="YouTube Playlist Extractor coming soon">
+<a class="tool-card" href="https://okanbedir.github.io/youtube-playlist-extractor.html">
 
 <div class="tool-icon youtube">▶</div>
 
 <h3>YouTube Playlist Extractor</h3>
 
 <p>
-Extract video titles, video IDs and links from YouTube playlists. Copy or export your video lists easily.
+Extract video titles, video IDs and links from YouTube playlists. Search, copy and export your video lists to CSV or TXT.
 </p>
 
 <div class="tool-meta">
-<span class="tool-status soon">● Coming Soon</span>
-<span class="tool-link">Coming Soon</span>
+<span class="tool-status">● Available</span>
+<span class="tool-link">Open Tool ↗</span>
 </div>
 
-</div>
+</a>
 
 </div>
 
 <p class="tools-note">
-More free digital tools are currently in development. Built to be simple, practical and accessible.
+More free digital tools are in development. Built to be simple, practical and accessible.
 </p>
 
 </div>
