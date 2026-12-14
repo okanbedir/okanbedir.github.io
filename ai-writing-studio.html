@@ -8,7 +8,7 @@
 
 <title>AI Writing Studio – Free AI Writer | Okan Bedir</title>
 <meta name="description" content="Free AI Writing Studio powered by an open-source browser-based AI model. Generate, rewrite, improve, summarize and edit text privately. No API key or account required.">
-<meta name="keywords" content="free AI writer, AI writing assistant, AI text generator, rewrite text, grammar checker, AI summarizer, browser AI, offline AI writing">
+<meta name="keywords" content="free AI writer, AI writing assistant, AI text generator, rewrite text, grammar checker, AI summarizer, browser AI">
 <meta name="author" content="Okan Bedir">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://okanbedir.github.io/ai-writing-studio.html">
@@ -17,13 +17,13 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Okan Bedir | Digital Tools">
 <meta property="og:title" content="AI Writing Studio – Free AI Writing Assistant">
-<meta property="og:description" content="Write, rewrite, improve and summarize with AI running directly in your browser. No API key required.">
+<meta property="og:description" content="Write, rewrite, improve and summarize with AI running directly in your browser.">
 <meta property="og:url" content="https://okanbedir.github.io/ai-writing-studio.html">
 <meta property="og:image" content="https://okanbedir.github.io/og-image.jpg">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI Writing Studio – Free AI Writer">
-<meta name="twitter:description" content="Your private, browser-based AI writing assistant. No API keys, no account and no text uploads.">
+<meta name="twitter:description" content="Your private, browser-based AI writing assistant.">
 <meta name="twitter:image" content="https://okanbedir.github.io/og-image.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,53 +32,33 @@
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+  "@context":"https://schema.org",
+  "@graph":[
     {
-      "@type": "WebApplication",
-      "name": "AI Writing Studio",
-      "url": "https://okanbedir.github.io/ai-writing-studio.html",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Any",
-      "browserRequirements": "Requires a modern browser with JavaScript and WebAssembly support",
-      "description": "A free, browser-based AI writing assistant for generating, rewriting, improving and summarizing text using an open-source AI model.",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "creator": {
-        "@type": "Person",
-        "name": "Okan Bedir",
-        "url": "https://okanbedir.github.io/"
-      },
-      "featureList": [
+      "@type":"WebApplication",
+      "name":"AI Writing Studio",
+      "url":"https://okanbedir.github.io/ai-writing-studio.html",
+      "applicationCategory":"ProductivityApplication",
+      "operatingSystem":"Any",
+      "description":"A free browser-based AI writing assistant for generating, rewriting, improving and summarizing text.",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "creator":{"@type":"Person","name":"Okan Bedir","url":"https://okanbedir.github.io/"},
+      "featureList":[
         "AI text generation",
         "Text rewriting",
         "Grammar improvement",
         "Text summarization",
         "Content expansion",
-        "Writing tone adjustment",
         "Browser-based AI inference",
         "No API key required",
         "Local text processing"
       ]
     },
     {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://okanbedir.github.io/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "AI Writing Studio",
-          "item": "https://okanbedir.github.io/ai-writing-studio.html"
-        }
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://okanbedir.github.io/"},
+        {"@type":"ListItem","position":2,"name":"AI Writing Studio","item":"https://okanbedir.github.io/ai-writing-studio.html"}
       ]
     }
   ]
@@ -100,7 +80,6 @@
 }
 
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
 
 body{
@@ -136,7 +115,6 @@ header{
   font-weight:800;
   letter-spacing:.04em;
 }
-
 .logo span{color:var(--a)}
 .nav-link{color:var(--muted);font-size:.9rem}
 .nav-link:hover{color:white}
@@ -226,9 +204,7 @@ h1{
   gap:14px;
 }
 
-.editor-box{
-  min-width:0;
-}
+.editor-box{min-width:0}
 
 .editor-label{
   display:flex;
@@ -238,14 +214,8 @@ h1{
   margin-bottom:9px;
 }
 
-.editor-label strong{
-  font-size:.85rem;
-}
-
-.editor-label span{
-  color:var(--muted);
-  font-size:.75rem;
-}
+.editor-label strong{font-size:.85rem}
+.editor-label span{color:var(--muted);font-size:.75rem}
 
 textarea{
   display:block;
@@ -268,20 +238,8 @@ textarea:focus{
 }
 
 textarea::placeholder{color:#78859d}
-
-textarea:disabled{
-  opacity:.65;
-  cursor:wait;
-}
-
-.output-area{
-  background:#ffffff05;
-}
-
-.output-area:empty:before{
-  content:"Your AI-generated text will appear here...";
-  color:#78859d;
-}
+textarea:disabled{opacity:.65;cursor:wait}
+.output-area{background:#ffffff05}
 
 .input-meta{
   display:flex;
@@ -300,10 +258,7 @@ textarea:disabled{
   background:#ffffff05;
 }
 
-.settings h3{
-  margin:0 0 14px;
-  font-size:1rem;
-}
+.settings h3{margin:0 0 14px;font-size:1rem}
 
 .setting-row{
   display:grid;
@@ -320,8 +275,7 @@ textarea:disabled{
   margin-bottom:7px;
 }
 
-.field select,
-.field input{
+.field select{
   width:100%;
   min-height:43px;
   padding:9px 11px;
@@ -332,13 +286,8 @@ textarea:disabled{
   outline:none;
 }
 
-.field select:focus,
-.field input:focus{border-color:var(--a)}
-
-.field option{
-  background:var(--panel2);
-  color:var(--text);
-}
+.field select:focus{border-color:var(--a)}
+.field option{background:var(--panel2);color:var(--text)}
 
 .hint{
   color:var(--muted);
@@ -360,20 +309,11 @@ textarea:disabled{
 }
 
 .btn:hover{transform:translateY(-1px)}
-.btn:disabled{
-  opacity:.45;
-  cursor:not-allowed;
-  transform:none;
-}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 
 .btn-primary{
   color:#101528;
   background:linear-gradient(120deg,var(--a),#c0c8ff);
-}
-
-.btn-green{
-  color:#071a17;
-  background:linear-gradient(120deg,var(--b),#a2f2d8);
 }
 
 .btn-outline{
@@ -391,13 +331,6 @@ textarea:disabled{
   gap:10px;
 }
 
-.secondary-actions{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-  margin-top:10px;
-}
-
 .status{
   display:none;
   margin-top:18px;
@@ -410,15 +343,8 @@ textarea:disabled{
 }
 
 .status.show{display:block}
-.status.error{
-  color:#ffb1b1;
-  background:#ff818112;
-}
-
-.status.success{
-  color:var(--b);
-  background:#68e1c112;
-}
+.status.error{color:#ffb1b1;background:#ff818112}
+.status.success{color:var(--b);background:#68e1c112}
 
 .status-top{
   display:flex;
@@ -479,10 +405,7 @@ textarea:disabled{
   flex-wrap:wrap;
 }
 
-.output-tools small{
-  color:var(--muted);
-  font-size:.75rem;
-}
+.output-tools small{color:var(--muted);font-size:.75rem}
 
 .small-btn{
   padding:8px 12px;
@@ -496,15 +419,6 @@ textarea:disabled{
 
 .small-btn:hover{border-color:var(--a)}
 
-.result-stats{
-  display:flex;
-  gap:14px;
-  flex-wrap:wrap;
-  color:var(--muted);
-  font-size:.76rem;
-  margin-top:10px;
-}
-
 .info{
   margin-top:24px;
   padding:18px;
@@ -513,16 +427,8 @@ textarea:disabled{
   border-radius:13px;
 }
 
-.info h3{
-  margin:0 0 7px;
-  font-size:.98rem;
-}
-
-.info p{
-  color:var(--muted);
-  font-size:.85rem;
-  margin:0;
-}
+.info h3{margin:0 0 7px;font-size:.98rem}
+.info p{color:var(--muted);font-size:.85rem;margin:0}
 
 section.content{
   padding:55px 0;
@@ -541,10 +447,7 @@ section.content{
   margin:10px 0;
 }
 
-.content-head p{
-  color:var(--muted);
-  margin:0;
-}
+.content-head p{color:var(--muted);margin:0}
 
 .cards{
   display:grid;
@@ -576,11 +479,7 @@ section.content{
   border-radius:0 0 12px 12px;
 }
 
-.step b{
-  color:var(--b);
-  font-size:.78rem;
-}
-
+.step b{color:var(--b);font-size:.78rem}
 .step h3{font-size:.98rem;margin:8px 0 4px}
 .step p{color:var(--muted);font-size:.84rem;margin:0}
 
@@ -597,16 +496,8 @@ details{
   background:#ffffff07;
 }
 
-summary{
-  font-weight:700;
-  cursor:pointer;
-}
-
-details p{
-  color:var(--muted);
-  font-size:.88rem;
-  margin-bottom:0;
-}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);font-size:.88rem;margin-bottom:0}
 
 footer{
   border-top:1px solid var(--line);
@@ -640,7 +531,6 @@ footer{
   textarea{min-height:230px}
   .action-area{grid-template-columns:1fr 1fr}
   .action-area .btn-primary{grid-column:1/-1}
-  .secondary-actions{grid-template-columns:1fr 1fr}
   section.content{padding:43px 0}
 }
 </style>
@@ -649,186 +539,162 @@ footer{
 <body>
 
 <header class="wrap">
-<a class="logo" href="index.html">OKAN<span>.</span>BEDIR</a>
-<a class="nav-link" href="index.html">← Back to Home</a>
+  <a class="logo" href="index.html">OKAN<span>.</span>BEDIR</a>
+  <a class="nav-link" href="index.html">← Back to Home</a>
 </header>
 
 <main>
 
 <div class="wrap hero">
-<div class="eyebrow">FREE BROWSER-BASED AI WRITING TOOL</div>
-<h1>
-Words that work.<br>
-<span class="gradient">Ideas that flow.</span>
-</h1>
-<p>
-Generate, rewrite, improve and summarize text with an AI model running directly in your browser. No API key, no account and no text uploads required.
-</p>
+  <div class="eyebrow">FREE BROWSER-BASED AI WRITING TOOL</div>
+  <h1>Words that work.<br><span class="gradient">Ideas that flow.</span></h1>
+  <p>
+    Generate, rewrite, improve and summarize text with an AI model running directly in your browser.
+    No API key, no account and no text uploads required.
+  </p>
 </div>
 
 <div class="wrap">
 <div class="tool">
 
 <div class="mode-tabs">
-<button class="mode active" data-mode="generate" type="button">
-<strong>✦ Generate</strong>
-<small>Create new content from an idea</small>
-</button>
-<button class="mode" data-mode="improve" type="button">
-<strong>◈ Improve</strong>
-<small>Improve clarity and writing quality</small>
-</button>
-<button class="mode" data-mode="rewrite" type="button">
-<strong>↻ Rewrite</strong>
-<small>Express ideas differently</small>
-</button>
-<button class="mode" data-mode="summarize" type="button">
-<strong>▤ Summarize</strong>
-<small>Extract the essential points</small>
-</button>
-<button class="mode" data-mode="expand" type="button">
-<strong>＋ Expand</strong>
-<small>Develop and elaborate on text</small>
-</button>
-<button class="mode" data-mode="grammar" type="button">
-<strong>✓ Grammar</strong>
-<small>Correct grammar and spelling</small>
-</button>
-<button class="mode" data-mode="continue" type="button">
-<strong>✎ Continue</strong>
-<small>Continue writing from your text</small>
-</button>
-<button class="mode" data-mode="translate" type="button">
-<strong>◎ Translate</strong>
-<small>Translate into another language</small>
-</button>
+  <button class="mode active" data-mode="generate" type="button">
+    <strong>✦ Generate</strong><small>Create new content from an idea</small>
+  </button>
+  <button class="mode" data-mode="improve" type="button">
+    <strong>◈ Improve</strong><small>Improve clarity and writing quality</small>
+  </button>
+  <button class="mode" data-mode="rewrite" type="button">
+    <strong>↻ Rewrite</strong><small>Express ideas differently</small>
+  </button>
+  <button class="mode" data-mode="summarize" type="button">
+    <strong>▤ Summarize</strong><small>Extract the essential points</small>
+  </button>
+  <button class="mode" data-mode="expand" type="button">
+    <strong>＋ Expand</strong><small>Develop and elaborate on text</small>
+  </button>
+  <button class="mode" data-mode="grammar" type="button">
+    <strong>✓ Grammar</strong><small>Correct grammar and spelling</small>
+  </button>
+  <button class="mode" data-mode="continue" type="button">
+    <strong>✎ Continue</strong><small>Continue writing from your text</small>
+  </button>
+  <button class="mode" data-mode="translate" type="button">
+    <strong>◎ Translate</strong><small>Translate into another language</small>
+  </button>
 </div>
 
 <div class="editor-grid">
 
-<div class="editor-box">
-<div class="editor-label">
-<strong id="inputLabel">YOUR IDEA</strong>
-<span id="inputRequired">Required</span>
-</div>
-<textarea
-id="inputText"
-maxlength="12000"
-placeholder="Describe what you want to write about...
+  <div class="editor-box">
+    <div class="editor-label">
+      <strong id="inputLabel">YOUR IDEA</strong>
+      <span id="inputRequired">Required</span>
+    </div>
+    <textarea id="inputText" maxlength="12000"
+      placeholder="Describe what you want to write about...&#10;&#10;Example: Write an engaging introduction about the future of artificial intelligence."
+      spellcheck="true"></textarea>
+    <div class="input-meta">
+      <span id="inputWordCount">0 words</span>
+      <span id="inputCharCount">0 / 12,000</span>
+    </div>
+  </div>
 
-Example: Write an engaging introduction about the future of artificial intelligence."
-spellcheck="true"></textarea>
-<div class="input-meta">
-<span id="inputWordCount">0 words</span>
-<span id="inputCharCount">0 / 12,000</span>
-</div>
-</div>
-
-<div class="editor-box">
-<div class="editor-label">
-<strong>AI OUTPUT</strong>
-<span id="outputState">Waiting for input</span>
-</div>
-<textarea
-id="outputText"
-class="output-area"
-readonly
-placeholder="Your AI-generated text will appear here..."
-></textarea>
-<div class="output-tools">
-<small id="outputWordCount">0 words</small>
-<div style="display:flex;gap:7px">
-<button class="small-btn" id="copyBtn" type="button">▣ Copy</button>
-<button class="small-btn" id="downloadBtn" type="button">↓ TXT</button>
-</div>
-</div>
-</div>
+  <div class="editor-box">
+    <div class="editor-label">
+      <strong>AI OUTPUT</strong>
+      <span id="outputState">Waiting for input</span>
+    </div>
+    <textarea id="outputText" class="output-area" readonly
+      placeholder="Your AI-generated text will appear here..."></textarea>
+    <div class="output-tools">
+      <small id="outputWordCount">0 words</small>
+      <div style="display:flex;gap:7px">
+        <button class="small-btn" id="copyBtn" type="button">▣ Copy</button>
+        <button class="small-btn" id="downloadBtn" type="button">↓ TXT</button>
+      </div>
+    </div>
+  </div>
 
 </div>
 
 <div class="settings">
-<h3>Writing Preferences</h3>
+  <h3>Writing Preferences</h3>
 
-<div class="setting-row">
+  <div class="setting-row">
+    <div class="field">
+      <label for="tone">Writing tone</label>
+      <select id="tone">
+        <option value="natural and balanced">Natural</option>
+        <option value="professional and authoritative">Professional</option>
+        <option value="friendly and conversational">Friendly</option>
+        <option value="formal and academic">Academic</option>
+        <option value="creative and expressive">Creative</option>
+        <option value="persuasive and compelling">Persuasive</option>
+        <option value="simple and easy to understand">Simple</option>
+        <option value="engaging and attention-grabbing">Engaging</option>
+      </select>
+    </div>
 
-<div class="field">
-<label for="tone">Writing tone</label>
-<select id="tone">
-<option value="natural and balanced">Natural</option>
-<option value="professional and authoritative">Professional</option>
-<option value="friendly and conversational">Friendly</option>
-<option value="formal and academic">Academic</option>
-<option value="creative and expressive">Creative</option>
-<option value="persuasive and compelling">Persuasive</option>
-<option value="simple and easy to understand">Simple</option>
-<option value="engaging and attention-grabbing">Engaging</option>
-</select>
-</div>
+    <div class="field">
+      <label for="length">Output length</label>
+      <select id="length">
+        <option value="short">Short</option>
+        <option value="medium" selected>Medium</option>
+        <option value="long">Long</option>
+      </select>
+    </div>
 
-<div class="field">
-<label for="length">Output length</label>
-<select id="length">
-<option value="short">Short</option>
-<option value="medium" selected>Medium</option>
-<option value="long">Long</option>
-</select>
-</div>
+    <div class="field">
+      <label for="language">Output language</label>
+      <select id="language">
+        <option value="English" selected>English</option>
+        <option value="Turkish">Turkish</option>
+        <option value="German">German</option>
+        <option value="French">French</option>
+        <option value="Spanish">Spanish</option>
+        <option value="Italian">Italian</option>
+        <option value="Portuguese">Portuguese</option>
+        <option value="Dutch">Dutch</option>
+      </select>
+    </div>
+  </div>
 
-<div class="field">
-<label for="language">Output language</label>
-<select id="language">
-<option value="English" selected>English</option>
-<option value="Turkish">Turkish</option>
-<option value="German">German</option>
-<option value="French">French</option>
-<option value="Spanish">Spanish</option>
-<option value="Italian">Italian</option>
-<option value="Portuguese">Portuguese</option>
-<option value="Dutch">Dutch</option>
-</select>
-</div>
-
-</div>
-
-<p class="hint" id="settingsHint">
-Choose your preferred tone, length and output language.
-</p>
+  <p class="hint" id="settingsHint">
+    Choose your preferred tone, length and output language.
+  </p>
 </div>
 
 <div class="action-area">
-<button class="btn btn-primary btn-full" id="generateBtn" disabled>
-✦ Generate with AI
-</button>
-<button class="btn btn-outline btn-full" id="clearBtn">
-↻ Clear
-</button>
-<button class="btn btn-outline btn-full" id="sampleBtn">
-✎ Example
-</button>
+  <button class="btn btn-primary btn-full" id="generateBtn" disabled>✦ Generate with AI</button>
+  <button class="btn btn-outline btn-full" id="clearBtn">↻ Clear</button>
+  <button class="btn btn-outline btn-full" id="sampleBtn">✎ Example</button>
 </div>
 
 <div class="status" id="statusBox" role="status" aria-live="polite">
-<div class="status-top">
-<strong id="statusTitle">Preparing AI...</strong>
-<span id="statusPercent">0%</span>
-</div>
-<div id="statusText">Please wait.</div>
-<div class="progress">
-<div class="progress-bar" id="progressBar"></div>
-</div>
+  <div class="status-top">
+    <strong id="statusTitle">Preparing AI...</strong>
+    <span id="statusPercent">0%</span>
+  </div>
+  <div id="statusText">Please wait.</div>
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
 </div>
 
 <div class="model-info">
-<span><i class="dot" id="modelDot"></i><span id="modelState">AI model not loaded</span></span>
-<span>◈ Browser-based processing</span>
-<span>🔒 Private text processing</span>
+  <span><i class="dot off" id="modelDot"></i><span id="modelState">AI model not loaded</span></span>
+  <span>◈ Browser-based processing</span>
+  <span>🔒 Private text processing</span>
 </div>
 
 <div class="info">
-<h3>🔒 Your privacy matters</h3>
-<p>
-Your text is processed locally in your browser. It is not sent to our website or an AI inference server. The AI software and model files are downloaded from public model hosting services when needed. Your browser may cache the model for future sessions. Internet access is required for the initial download.
-</p>
+  <h3>🔒 Your privacy matters</h3>
+  <p>
+    Your text is processed locally in your browser. It is not sent to our website or an AI inference server.
+    The AI software and model files are downloaded from public model hosting services when needed.
+    Your browser may cache the model for future sessions. Internet access is required for the initial download.
+  </p>
 </div>
 
 </div>
@@ -836,134 +702,87 @@ Your text is processed locally in your browser. It is not sent to our website or
 
 <section class="content">
 <div class="wrap">
-<div class="content-head">
-<div class="eyebrow">FEATURES</div>
-<h2>Everything you need to write better.</h2>
-<p>A practical AI writing workspace powered by a downloadable open-source model.</p>
-</div>
+  <div class="content-head">
+    <div class="eyebrow">FEATURES</div>
+    <h2>Everything you need to write better.</h2>
+    <p>A practical AI writing workspace powered by a downloadable open-source model.</p>
+  </div>
 
-<div class="cards">
-<article class="card">
-<div class="icon">✦</div>
-<h3>AI Text Generation</h3>
-<p>Turn ideas, topics and instructions into written content using a local AI model.</p>
-</article>
-
-<article class="card">
-<div class="icon">↻</div>
-<h3>Smart Rewriting</h3>
-<p>Rephrase existing content while maintaining its original meaning and intent.</p>
-</article>
-
-<article class="card">
-<div class="icon">✓</div>
-<h3>Grammar Improvement</h3>
-<p>Improve grammar, spelling, clarity and sentence structure.</p>
-</article>
-
-<article class="card">
-<div class="icon">▤</div>
-<h3>Text Summarization</h3>
-<p>Condense longer passages into shorter, more focused summaries.</p>
-</article>
-
-<article class="card">
-<div class="icon">◎</div>
-<h3>Multilingual Writing</h3>
-<p>Generate and transform text in several supported languages.</p>
-</article>
-
-<article class="card">
-<div class="icon">🔒</div>
-<h3>Private Processing</h3>
-<p>Your writing stays in your browser. No account or API key is required.</p>
-</article>
-</div>
+  <div class="cards">
+    <article class="card"><div class="icon">✦</div><h3>AI Text Generation</h3><p>Turn ideas, topics and instructions into written content using a local AI model.</p></article>
+    <article class="card"><div class="icon">↻</div><h3>Smart Rewriting</h3><p>Rephrase existing content while maintaining its original meaning and intent.</p></article>
+    <article class="card"><div class="icon">✓</div><h3>Grammar Improvement</h3><p>Improve grammar, spelling, clarity and sentence structure.</p></article>
+    <article class="card"><div class="icon">▤</div><h3>Text Summarization</h3><p>Condense longer passages into shorter, more focused summaries.</p></article>
+    <article class="card"><div class="icon">◎</div><h3>Multilingual Writing</h3><p>Generate and transform text in several supported languages.</p></article>
+    <article class="card"><div class="icon">🔒</div><h3>Private Processing</h3><p>Your writing stays in your browser. No account or API key is required.</p></article>
+  </div>
 </div>
 </section>
 
 <section class="content">
 <div class="wrap">
-<div class="content-head">
-<div class="eyebrow">HOW IT WORKS</div>
-<h2>Your AI writing assistant in three steps.</h2>
-</div>
+  <div class="content-head">
+    <div class="eyebrow">HOW IT WORKS</div>
+    <h2>Your AI writing assistant in four steps.</h2>
+  </div>
 
-<div class="steps">
-<div class="step">
-<b>01 / OPEN</b>
-<h3>Launch the Studio</h3>
-<p>Open the tool in a modern browser on your computer or smartphone.</p>
-</div>
-<div class="step">
-<b>02 / LOAD</b>
-<h3>Download the AI Model</h3>
-<p>Load the model once. Your browser can cache its files for later sessions.</p>
-</div>
-<div class="step">
-<b>03 / WRITE</b>
-<h3>Enter Your Instructions</h3>
-<p>Choose a writing mode, tone, length and target language.</p>
-</div>
-<div class="step">
-<b>04 / EXPORT</b>
-<h3>Copy or Download</h3>
-<p>Copy your result or save it as a plain text file.</p>
-</div>
-</div>
+  <div class="steps">
+    <div class="step"><b>01 / OPEN</b><h3>Launch the Studio</h3><p>Open the tool in a modern browser on your computer or smartphone.</p></div>
+    <div class="step"><b>02 / LOAD</b><h3>Download the AI Model</h3><p>Load the model once. Your browser can cache its files for later sessions.</p></div>
+    <div class="step"><b>03 / WRITE</b><h3>Enter Your Instructions</h3><p>Choose a writing mode, tone, length and target language.</p></div>
+    <div class="step"><b>04 / EXPORT</b><h3>Copy or Download</h3><p>Copy your result or save it as a plain text file.</p></div>
+  </div>
 </div>
 </section>
 
 <section class="content">
 <div class="wrap">
-<div class="content-head">
-<div class="eyebrow">FAQ</div>
-<h2>Frequently asked questions.</h2>
-</div>
+  <div class="content-head">
+    <div class="eyebrow">FAQ</div>
+    <h2>Frequently asked questions.</h2>
+  </div>
 
-<div class="faq">
+  <div class="faq">
+    <details>
+      <summary>Is AI Writing Studio completely free?</summary>
+      <p>Yes. The application does not require a subscription, paid API or account. The open-source model is downloaded from a public model repository. Hosting, model availability and the model's license are subject to their respective providers' terms.</p>
+    </details>
 
-<details>
-<summary>Is AI Writing Studio completely free?</summary>
-<p>Yes. The application does not require a subscription, paid API or account. The open-source model is downloaded from a public model repository. Hosting, model availability and the model's license are subject to their respective providers' terms.</p>
-</details>
+    <details>
+      <summary>Does this tool use a real AI model?</summary>
+      <p>Yes. It uses a pretrained language model through Transformers.js. Text generation is performed locally in your browser rather than through a remote AI inference API.</p>
+    </details>
 
-<details>
-<summary>Does this tool use a real AI model?</summary>
-<p>Yes. It uses a pretrained language model through Transformers.js. Text generation is performed locally in your browser rather than through a remote AI inference API.</p>
-</details>
+    <details>
+      <summary>Is my text uploaded to a server?</summary>
+      <p>No. Your submitted text is passed directly to the model running in your browser. Model files and software libraries are downloaded separately, but your writing is not uploaded to our website or an AI server.</p>
+    </details>
 
-<details>
-<summary>Is my text uploaded to a server?</summary>
-<p>No. Your submitted text is passed directly to the model running in your browser. Model files and software libraries are downloaded separately, but your writing is not uploaded to our website or an AI server.</p>
-</details>
+    <details>
+      <summary>Why does the first AI operation take longer?</summary>
+      <p>The browser must download the model weights and supporting software. Depending on your connection, this can take several minutes. Subsequent sessions may be faster because downloaded files can be cached.</p>
+    </details>
 
-<details>
-<summary>Why does the first AI operation take longer?</summary>
-<p>The browser must download the model weights and supporting software. Depending on your connection, this can take several minutes. Subsequent sessions may be faster because downloaded files can be cached.</p>
-</details>
+    <details>
+      <summary>Does the tool work without WebGPU?</summary>
+      <p>Yes. This version uses WebAssembly (WASM) and CPU processing. It does not require WebGPU support.</p>
+    </details>
 
-<details>
-<summary>Does the tool work without WebGPU?</summary>
-<p>The application attempts to use WebGPU where available and falls back to WebAssembly when WebGPU initialization or execution fails. Performance depends on your device, browser and available memory.</p>
-</details>
+    <details>
+      <summary>Can I use it on a mobile phone?</summary>
+      <p>Yes, the interface is responsive and supports modern mobile browsers. However, AI models can require considerable memory and processing power. Some phones may process text slowly or encounter memory limitations.</p>
+    </details>
 
-<details>
-<summary>Can I use it on a mobile phone?</summary>
-<p>Yes, the interface is responsive and supports modern mobile browsers. However, AI models can require considerable memory and processing power. Some phones may process text slowly or encounter memory limitations.</p>
-</details>
+    <details>
+      <summary>Can AI-generated text contain mistakes?</summary>
+      <p>Yes. This is a compact language model and its results may contain factual inaccuracies, grammatical mistakes or incomplete responses. Always review important content before publishing or relying on it.</p>
+    </details>
 
-<details>
-<summary>Can AI-generated text contain mistakes?</summary>
-<p>Yes. This is a compact language model and its results may contain factual inaccuracies, grammatical mistakes or incomplete responses. Always review important content before publishing or relying on it.</p>
-</details>
-
-<details>
-<summary>Does it work completely offline?</summary>
-<p>After all required software and model files have been downloaded and cached, inference can work without an internet connection. However, reliable offline availability depends on browser caching and the files remaining available locally. This page does not currently include a dedicated service worker.</p>
-</details>
-
-</div>
+    <details>
+      <summary>Does it work completely offline?</summary>
+      <p>After all required software and model files have been downloaded and cached, inference may work without an internet connection. Reliable offline availability depends on browser caching. This page does not currently include a dedicated service worker.</p>
+    </details>
+  </div>
 </div>
 </section>
 
@@ -971,12 +790,19 @@ Your text is processed locally in your browser. It is not sent to our website or
 
 <footer>
 <div class="wrap footer-inner">
-<span>© <span id="year"></span> Okan Bedir. All rights reserved.</span>
-<span>Free Online Tools · Digital Solutions</span>
+  <span>© <span id="year"></span> Okan Bedir. All rights reserved.</span>
+  <span>Free Online Tools · Digital Solutions</span>
 </div>
 </footer>
 
 <script type="module">
+
+// ==================================================
+// AI WRITING STUDIO
+// Lightweight browser-based model
+// Transformers.js + LaMini-Flan-T5-77M
+// WASM / CPU execution
+// ==================================================
 
 import { pipeline, env } from
 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
@@ -987,18 +813,26 @@ const $ = id => document.getElementById(id);
 // CONFIGURATION
 // --------------------------------------------------
 
-const MODEL_ID = 'Xenova/LaMini-Flan-T5-248M';
-
+const MODEL_ID = 'Xenova/LaMini-Flan-T5-77M';
 const MAX_INPUT = 12000;
+const MODEL_INPUT_LIMIT = 1800;
 
 env.allowRemoteModels = true;
 env.allowLocalModels = false;
 env.useBrowserCache = true;
 
+// Avoid aggressive multi-threading on mobile devices.
+try {
+  env.backends.onnx.wasm.numThreads = 1;
+} catch (error) {
+  console.warn('WASM thread configuration unavailable:', error);
+}
+
 let aiPipeline = null;
+let modelPromise = null;
 let currentMode = 'generate';
 let isProcessing = false;
-let activeDevice = null;
+let loadingWarningTimer = null;
 
 // --------------------------------------------------
 // ELEMENTS
@@ -1025,77 +859,77 @@ const modeButtons = document.querySelectorAll('.mode');
 
 const modes = {
 
-  generate:{
-    label:'YOUR IDEA',
-    placeholder:'Describe what you want to write about...\n\nExample: Write an engaging introduction about the future of artificial intelligence.',
-    button:'✦ Generate with AI',
-    instruction:'Write original content based on the following instruction.'
+  generate: {
+    label: 'YOUR IDEA',
+    placeholder: 'Describe what you want to write about...\n\nExample: Write an engaging introduction about artificial intelligence.',
+    button: '✦ Generate with AI',
+    instruction: 'Write original content based on the following instruction.'
   },
 
-  improve:{
-    label:'TEXT TO IMPROVE',
-    placeholder:'Paste your text here to improve its clarity, readability and overall quality.',
-    button:'◈ Improve Text',
-    instruction:'Improve the following text. Correct grammar, spelling, clarity and sentence structure. Preserve the original meaning.'
+  improve: {
+    label: 'TEXT TO IMPROVE',
+    placeholder: 'Paste your text here to improve its clarity and quality.',
+    button: '◈ Improve Text',
+    instruction: 'Improve the following text. Correct grammar, spelling, clarity and sentence structure. Preserve its meaning.'
   },
 
-  rewrite:{
-    label:'TEXT TO REWRITE',
-    placeholder:'Paste the text you want to rewrite...',
-    button:'↻ Rewrite Text',
-    instruction:'Rewrite the following text using different wording. Preserve its original meaning and important information.'
+  rewrite: {
+    label: 'TEXT TO REWRITE',
+    placeholder: 'Paste the text you want to rewrite...',
+    button: '↻ Rewrite Text',
+    instruction: 'Rewrite the following text using different wording. Preserve its original meaning.'
   },
 
-  summarize:{
-    label:'TEXT TO SUMMARIZE',
-    placeholder:'Paste an article, paragraph or longer text to summarize...',
-    button:'▤ Summarize Text',
-    instruction:'Create a concise summary of the following text. Include its most important information.'
+  summarize: {
+    label: 'TEXT TO SUMMARIZE',
+    placeholder: 'Paste an article or text to summarize...',
+    button: '▤ Summarize Text',
+    instruction: 'Summarize the following text. Include only the most important information.'
   },
 
-  expand:{
-    label:'TEXT TO EXPAND',
-    placeholder:'Enter a short paragraph or idea that you want to develop...',
-    button:'＋ Expand Text',
-    instruction:'Expand the following text with relevant explanations and details while maintaining its original topic.'
+  expand: {
+    label: 'TEXT TO EXPAND',
+    placeholder: 'Enter a short paragraph or idea...',
+    button: '＋ Expand Text',
+    instruction: 'Expand the following text with relevant explanations and details.'
   },
 
-  grammar:{
-    label:'TEXT TO CORRECT',
-    placeholder:'Paste your text here to correct grammatical and spelling mistakes...',
-    button:'✓ Correct Grammar',
-    instruction:'Correct all grammar, punctuation and spelling mistakes in the following text. Preserve the original wording wherever possible.'
+  grammar: {
+    label: 'TEXT TO CORRECT',
+    placeholder: 'Paste your text here to correct grammar and spelling...',
+    button: '✓ Correct Grammar',
+    instruction: 'Correct grammar, punctuation and spelling mistakes. Preserve the original meaning and wording wherever possible.'
   },
 
-  continue:{
-    label:'TEXT TO CONTINUE',
-    placeholder:'Write the beginning of your text. The AI will continue from where you stopped...',
-    button:'✎ Continue Writing',
-    instruction:'Continue the following text naturally. Maintain its existing topic, writing style and direction.'
+  continue: {
+    label: 'TEXT TO CONTINUE',
+    placeholder: 'Write the beginning of your text...',
+    button: '✎ Continue Writing',
+    instruction: 'Continue the following text naturally. Maintain its topic and writing style.'
   },
 
-  translate:{
-    label:'TEXT TO TRANSLATE',
-    placeholder:'Enter the text you want to translate...',
-    button:'◎ Translate Text',
-    instruction:'Translate the following text accurately into the requested target language.'
+  translate: {
+    label: 'TEXT TO TRANSLATE',
+    placeholder: 'Enter the text you want to translate...',
+    button: '◎ Translate Text',
+    instruction: 'Translate the following text accurately into the requested target language.'
   }
 
 };
 
 // --------------------------------------------------
-// UI MODE
+// MODE SELECTION
 // --------------------------------------------------
 
-function setMode(mode){
+function setMode(mode) {
 
-  if(isProcessing) return;
+  if (isProcessing) return;
 
   currentMode = mode;
 
   const config = modes[mode];
 
-  modeButtons.forEach(button=>{
+  modeButtons.forEach(button => {
     button.classList.toggle(
       'active',
       button.dataset.mode === mode
@@ -1103,15 +937,13 @@ function setMode(mode){
   });
 
   $('inputLabel').textContent = config.label;
-
   inputText.placeholder = config.placeholder;
-
   generateBtn.textContent = config.button;
 
   $('settingsHint').textContent =
     mode === 'translate'
-    ? 'Select the target language for your translation.'
-    : 'Choose your preferred tone, length and output language.';
+      ? 'Select the target language for your translation.'
+      : 'Choose your preferred tone, length and output language.';
 
   outputText.value = '';
   $('outputState').textContent = 'Waiting for input';
@@ -1120,8 +952,8 @@ function setMode(mode){
   hideStatus();
 }
 
-modeButtons.forEach(button=>{
-  button.addEventListener('click',()=>{
+modeButtons.forEach(button => {
+  button.addEventListener('click', () => {
     setMode(button.dataset.mode);
   });
 });
@@ -1130,7 +962,7 @@ modeButtons.forEach(button=>{
 // COUNTERS
 // --------------------------------------------------
 
-function countWords(text){
+function countWords(text) {
 
   const trimmed = text.trim();
 
@@ -1140,7 +972,7 @@ function countWords(text){
 
 }
 
-function updateCounts(){
+function updateCounts() {
 
   const input = inputText.value;
   const output = outputText.value;
@@ -1160,8 +992,7 @@ function updateCounts(){
 
 }
 
-inputText.addEventListener('input',updateCounts);
-outputText.addEventListener('input',updateCounts);
+inputText.addEventListener('input', updateCounts);
 
 // --------------------------------------------------
 // STATUS
@@ -1172,7 +1003,7 @@ function showStatus(
   message,
   progress = 0,
   type = ''
-){
+) {
 
   statusBox.classList.add('show');
 
@@ -1181,17 +1012,17 @@ function showStatus(
     'success'
   );
 
-  if(type){
+  if (type) {
     statusBox.classList.add(type);
   }
 
-  statusTitle.textContent = title;
-  statusText.textContent = message;
-
   const percentage = Math.max(
     0,
-    Math.min(100,progress)
+    Math.min(100, progress)
   );
+
+  statusTitle.textContent = title;
+  statusText.textContent = message;
 
   statusPercent.textContent =
     Math.round(percentage) + '%';
@@ -1201,7 +1032,7 @@ function showStatus(
 
 }
 
-function hideStatus(){
+function hideStatus() {
 
   statusBox.classList.remove(
     'show',
@@ -1218,163 +1049,144 @@ function hideStatus(){
 // MODEL STATUS
 // --------------------------------------------------
 
-function setModelState(loaded,device=null){
+function setModelState(loaded) {
 
-  const dot = $('modelDot');
+  $('modelDot').classList.toggle(
+    'off',
+    !loaded
+  );
 
-  dot.classList.toggle('off',!loaded);
+  $('modelState').textContent =
+    loaded
+      ? 'AI model ready · WASM'
+      : 'AI model not loaded';
 
-  if(loaded){
+}
 
-    $('modelState').textContent =
-      'AI model ready · ' +
-      (device || 'Browser');
+// --------------------------------------------------
+// MODEL PROGRESS
+// --------------------------------------------------
 
-  }else{
+function handleModelProgress(data) {
 
-    $('modelState').textContent =
-      'AI model not loaded';
+  if (!data) return;
+
+  if (data.status === 'initiate') {
+
+    showStatus(
+      'Downloading AI model',
+      'Starting download: ' + (data.file || 'model file'),
+      5
+    );
+
+  }
+
+  else if (data.status === 'progress') {
+
+    const progress = Number(data.progress) || 0;
+
+    // Progress events are file-specific.
+    // Keep the displayed value below 90 until
+    // the complete model pipeline is initialized.
+
+    const visualProgress = Math.min(
+      88,
+      5 + progress * 0.83
+    );
+
+    showStatus(
+      'Downloading AI model',
+      (data.file || 'Model file') +
+      ' · ' + Math.round(progress) + '%',
+      visualProgress
+    );
+
+  }
+
+  else if (data.status === 'done') {
+
+    showStatus(
+      'Preparing AI engine',
+      'A model file has downloaded. Initializing the browser AI runtime...',
+      90
+    );
 
   }
 
 }
 
 // --------------------------------------------------
-// MODEL LOADING
+// MODEL LOADER
 // --------------------------------------------------
 
-async function createModel(device){
+async function getAIModel() {
 
-  return await pipeline(
-    'text2text-generation',
-    MODEL_ID,
-    {
-      dtype:'q8',
-      device:device,
+  if (aiPipeline) {
+    return aiPipeline;
+  }
 
-      progress_callback:data=>{
-
-        if(data.status === 'progress'){
-
-          const progress =
-            Number.isFinite(data.progress)
-            ? data.progress
-            : 0;
-
-          showStatus(
-            'Downloading AI model',
-            (data.file || 'Model file') +
-            ' · ' + progress.toFixed(0) + '%',
-            progress
-          );
-
-        }else if(data.status === 'initiate'){
-
-          showStatus(
-            'Preparing AI model',
-            'Downloading required model files...',
-            3
-          );
-
-        }else if(data.status === 'done'){
-
-          showStatus(
-            'Model file downloaded',
-            'Preparing the AI engine...',
-            95
-          );
-
-        }
-
-      }
-
-    }
-
-  );
-
-}
-
-async function getAIModel(){
-
-  if(aiPipeline) return aiPipeline;
+  if (modelPromise) {
+    return modelPromise;
+  }
 
   showStatus(
     'Initializing AI',
-    'Checking browser capabilities...',
+    'Preparing the lightweight AI model...',
     2
   );
 
-  let webgpuAvailable = false;
+  setModelState(false);
 
-  try{
+  modelPromise = (async () => {
 
-    webgpuAvailable =
-      typeof navigator !== 'undefined' &&
-      'gpu' in navigator;
+    try {
 
-  }catch(e){
-
-    webgpuAvailable = false;
-
-  }
-
-  // Try WebGPU first if the browser exposes it.
-  if(webgpuAvailable){
-
-    try{
-
-      showStatus(
-        'Starting WebGPU',
-        'Attempting GPU accelerated inference...',
-        5
+      const model = await pipeline(
+        'text2text-generation',
+        MODEL_ID,
+        {
+          dtype: 'q8',
+          progress_callback: handleModelProgress
+        }
       );
 
-      aiPipeline = await createModel('webgpu');
+      aiPipeline = model;
 
-      activeDevice = 'WebGPU';
+      setModelState(true);
 
-      setModelState(true,activeDevice);
+      showStatus(
+        'AI model ready',
+        'The model has loaded successfully. You can now generate text.',
+        100,
+        'success'
+      );
 
       return aiPipeline;
 
-    }catch(error){
+    } catch (error) {
 
-      console.warn(
-        'WebGPU initialization failed. Falling back to WASM.',
-        error
-      );
+      console.error('Model initialization error:', error);
 
       aiPipeline = null;
 
-      showStatus(
-        'Switching to compatibility mode',
-        'WebGPU is unavailable for this model. Trying WebAssembly...',
-        8
-      );
+      throw error;
 
     }
 
-  }
+  })();
 
-  // WASM fallback.
-  try{
+  try {
 
-    aiPipeline = await createModel('wasm');
+    return await modelPromise;
 
-    activeDevice = 'WASM';
+  } catch (error) {
 
-    setModelState(true,activeDevice);
-
-    return aiPipeline;
-
-  }catch(error){
-
-    aiPipeline = null;
+    modelPromise = null;
 
     setModelState(false);
 
     throw new Error(
-      'Unable to load the AI model. Please check your internet connection, browser compatibility and available memory. Details: ' +
+      'The AI model could not be loaded. Check your internet connection and available device memory. Details: ' +
       (error.message || 'Unknown error')
     );
 
@@ -1386,67 +1198,61 @@ async function getAIModel(){
 // PROMPT BUILDER
 // --------------------------------------------------
 
-function getWordTarget(){
+function getWordTarget() {
 
   const length = $('length').value;
 
-  if(length === 'short'){
-    return 'Keep the output short and concise, approximately 40 to 70 words when appropriate.';
+  if (length === 'short') {
+    return 'Keep the response short and concise, approximately 30 to 50 words.';
   }
 
-  if(length === 'long'){
-    return 'Provide a detailed and comprehensive response, approximately 150 to 220 words when appropriate.';
+  if (length === 'long') {
+    return 'Provide a detailed response, approximately 100 to 150 words.';
   }
 
-  return 'Provide a balanced response, approximately 80 to 130 words when appropriate.';
+  return 'Provide a balanced response, approximately 60 to 90 words.';
 
 }
 
-function buildPrompt(){
+function buildPrompt() {
 
   const config = modes[currentMode];
 
   const tone = $('tone').value;
-
   const language = $('language').value;
 
-  const originalText = inputText.value.trim();
-
-  const instruction = config.instruction;
+  // Keep prompts short to reduce memory usage.
+  const originalText = inputText.value
+    .trim()
+    .slice(0, MODEL_INPUT_LIMIT);
 
   const lengthInstruction =
     currentMode === 'summarize'
-    ? 'Keep the summary concise and preserve the key facts.'
-    : currentMode === 'grammar'
-    ? 'Do not unnecessarily expand or change the text.'
-    : getWordTarget();
-
-  const toneInstruction =
-    currentMode === 'grammar'
-    ? 'Prioritize grammatical accuracy.'
-    : 'Use a ' + tone + ' writing style.';
+      ? 'Create a concise summary and preserve key facts.'
+      : currentMode === 'grammar'
+        ? 'Correct errors without unnecessarily expanding the text.'
+        : getWordTarget();
 
   return `
-Task: ${instruction}
+Task: ${config.instruction}
 
 Output language: ${language}.
 
-Writing style: ${toneInstruction}
+Writing style: ${tone}.
 
 Length: ${lengthInstruction}
 
-Important:
+Rules:
 - Return only the final result.
 - Do not explain your process.
-- Do not include unnecessary introductions.
 - Preserve important names and facts.
-- Avoid inventing specific facts.
-- Make the response coherent and readable.
+- Do not invent information.
+- Use clear and natural language.
 
-Text or instruction:
+Input:
 ${originalText}
 
-Final result:
+Result:
 `.trim();
 
 }
@@ -1455,13 +1261,13 @@ Final result:
 // TEXT GENERATION
 // --------------------------------------------------
 
-async function generateText(){
+async function generateText() {
 
-  if(isProcessing) return;
+  if (isProcessing) return;
 
   const originalText = inputText.value.trim();
 
-  if(!originalText){
+  if (!originalText) {
 
     showStatus(
       'Input required',
@@ -1483,65 +1289,87 @@ async function generateText(){
   sampleBtn.disabled = true;
 
   inputText.disabled = true;
+
   outputText.value = '';
 
-  $('outputState').textContent = 'Generating...';
+  $('outputState').textContent = 'Preparing...';
 
   updateCounts();
 
-  try{
+  // If model loading takes a long time, show a useful
+  // message instead of leaving the user with a frozen-looking UI.
+
+  loadingWarningTimer = setTimeout(() => {
+
+    if (isProcessing && !aiPipeline) {
+
+      showStatus(
+        'Model is still loading',
+        'The download or initialization is taking longer than expected. Keep this page open and check your connection.',
+        90
+      );
+
+    }
+
+  }, 45000);
+
+  try {
 
     const model = await getAIModel();
+
+    if (loadingWarningTimer) {
+      clearTimeout(loadingWarningTimer);
+      loadingWarningTimer = null;
+    }
 
     const prompt = buildPrompt();
 
     showStatus(
       'AI is writing',
-      'Analyzing your instructions and generating text...',
+      'Generating your text. This may take a little while on mobile devices...',
       96
     );
 
-    // Give the browser a chance to update the interface.
-    await new Promise(resolve=>setTimeout(resolve,50));
+    $('outputState').textContent = 'Generating...';
+
+    // Allow the browser to paint the updated status.
+    await new Promise(resolve => setTimeout(resolve, 50));
+
+    const maxTokens =
+      $('length').value === 'long' ? 120 :
+      $('length').value === 'short' ? 45 : 75;
 
     const output = await model(
       prompt,
       {
-        max_new_tokens:
-          $('length').value === 'long' ? 180 :
-          $('length').value === 'short' ? 75 : 120,
-
-        do_sample:true,
-
-        temperature:0.7,
-
-        top_p:0.9,
-
-        repetition_penalty:1.15
-
+        max_new_tokens: maxTokens,
+        do_sample: false,
+        repetition_penalty: 1.1
       }
     );
 
-    if(
+    if (
       !output ||
       !output[0] ||
       !output[0].generated_text
-    ){
+    ) {
 
       throw new Error(
-        'The AI model returned an empty response.'
+        'The AI model returned an empty response. Please try again.'
       );
 
     }
 
     let result = output[0].generated_text.trim();
 
-    // Remove prompt echo if the model returns it.
-    if(result.startsWith(prompt)){
+    // Some text-to-text models may return the prompt
+    // together with the generated text.
+
+    if (result.startsWith(prompt)) {
       result = result.slice(prompt.length).trim();
     }
 
-    if(!result){
+    if (!result) {
 
       throw new Error(
         'The generated response was empty. Please try again.'
@@ -1560,13 +1388,11 @@ async function generateText(){
       'success'
     );
 
-    updateCounts();
+    setModelState(true);
 
-    setModelState(true,activeDevice);
+  } catch (error) {
 
-  }catch(error){
-
-    console.error('AI Writing Studio error:',error);
+    console.error('AI Writing Studio error:', error);
 
     showStatus(
       'Generation failed',
@@ -1578,13 +1404,16 @@ async function generateText(){
 
     $('outputState').textContent = 'Generation failed';
 
-    // Keep a successfully loaded model available
-    // unless initialization itself failed.
-    if(!aiPipeline){
+    if (!aiPipeline) {
       setModelState(false);
     }
 
-  }finally{
+  } finally {
+
+    if (loadingWarningTimer) {
+      clearTimeout(loadingWarningTimer);
+      loadingWarningTimer = null;
+    }
 
     isProcessing = false;
 
@@ -1599,41 +1428,45 @@ async function generateText(){
 
 }
 
-generateBtn.addEventListener('click',generateText);
+generateBtn.addEventListener('click', generateText);
 
 // --------------------------------------------------
 // COPY
 // --------------------------------------------------
 
-$('copyBtn').addEventListener('click',async()=>{
+$('copyBtn').addEventListener('click', async () => {
 
   const text = outputText.value.trim();
 
-  if(!text) return;
+  if (!text) return;
 
-  try{
+  try {
 
     await navigator.clipboard.writeText(text);
 
     $('copyBtn').textContent = '✓ Copied';
 
-    setTimeout(()=>{
-      $('copyBtn').textContent = '▣ Copy';
-    },1600);
-
-  }catch(error){
+  } catch (error) {
 
     outputText.focus();
     outputText.select();
 
-    try{
+    try {
+
       document.execCommand('copy');
       $('copyBtn').textContent = '✓ Copied';
-    }catch(e){
+
+    } catch (e) {
+
       $('copyBtn').textContent = 'Copy manually';
+
     }
 
   }
+
+  setTimeout(() => {
+    $('copyBtn').textContent = '▣ Copy';
+  }, 1600);
 
 });
 
@@ -1641,15 +1474,15 @@ $('copyBtn').addEventListener('click',async()=>{
 // DOWNLOAD
 // --------------------------------------------------
 
-$('downloadBtn').addEventListener('click',()=>{
+$('downloadBtn').addEventListener('click', () => {
 
   const text = outputText.value.trim();
 
-  if(!text) return;
+  if (!text) return;
 
   const blob = new Blob(
     [text],
-    {type:'text/plain;charset=utf-8'}
+    {type: 'text/plain;charset=utf-8'}
   );
 
   const url = URL.createObjectURL(blob);
@@ -1665,12 +1498,14 @@ $('downloadBtn').addEventListener('click',()=>{
 
   link.remove();
 
-  URL.revokeObjectURL(url);
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 1000);
 
 });
 
 // --------------------------------------------------
-// EXAMPLE
+// EXAMPLES
 // --------------------------------------------------
 
 const examples = {
@@ -1701,9 +1536,9 @@ const examples = {
 
 };
 
-sampleBtn.addEventListener('click',()=>{
+sampleBtn.addEventListener('click', () => {
 
-  if(isProcessing) return;
+  if (isProcessing) return;
 
   inputText.value = examples[currentMode];
 
@@ -1717,9 +1552,9 @@ sampleBtn.addEventListener('click',()=>{
 // CLEAR
 // --------------------------------------------------
 
-clearBtn.addEventListener('click',()=>{
+clearBtn.addEventListener('click', () => {
 
-  if(isProcessing) return;
+  if (isProcessing) return;
 
   inputText.value = '';
   outputText.value = '';
@@ -1738,16 +1573,16 @@ clearBtn.addEventListener('click',()=>{
 // KEYBOARD SHORTCUT
 // --------------------------------------------------
 
-inputText.addEventListener('keydown',event=>{
+inputText.addEventListener('keydown', event => {
 
-  if(
+  if (
     (event.ctrlKey || event.metaKey) &&
     event.key === 'Enter'
-  ){
+  ) {
 
     event.preventDefault();
 
-    if(!generateBtn.disabled){
+    if (!generateBtn.disabled) {
       generateText();
     }
 
@@ -1756,11 +1591,10 @@ inputText.addEventListener('keydown',event=>{
 });
 
 // --------------------------------------------------
-// INIT
+// INITIALIZATION
 // --------------------------------------------------
 
-$('year').textContent =
-  new Date().getFullYear();
+$('year').textContent = new Date().getFullYear();
 
 setModelState(false);
 
