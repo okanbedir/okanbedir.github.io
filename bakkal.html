@@ -1,0 +1,1357 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101711">
+<meta name="description" content="MAHALLE - Sonsuz Bakkal Yönetim Simülasyonu">
+<title>MAHALLE | Bakkal Tycoon</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --bg:#101711;
+  --panel:#1b261e;
+  --panel2:#222f25;
+  --border:#344438;
+  --green:#a6e5a8;
+  --green2:#60bb75;
+  --text:#f1f4ed;
+  --muted:#9ba99b;
+  --red:#ff7777;
+  --yellow:#f6cd74;
+  --blue:#83baff;
+}
+
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  padding-bottom:105px;
+}
+button,input {font:inherit}
+button {cursor:pointer}
+.app {
+  max-width:510px;
+  margin:auto;
+  min-height:100vh;
+  background:var(--bg);
+}
+header {
+  padding:20px 18px 15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+}
+.brand {
+  font-family:'Space Grotesk';
+  font-size:23px;
+  font-weight:700;
+  letter-spacing:-1px;
+}
+.brand span {color:var(--green)}
+.subtitle {
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+.day {
+  text-align:right;
+  font-size:12px;
+  color:var(--muted);
+}
+.day strong {
+  display:block;
+  font-size:17px;
+  color:var(--green);
+}
+main {padding:15px 15px 25px}
+.section {display:none}
+.section.active {display:block}
+
+.hero {
+  background:linear-gradient(135deg,#263d2b,#17241b);
+  border:1px solid #405b43;
+  padding:17px;
+  border-radius:18px;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after {
+  content:"🏪";
+  position:absolute;
+  right:15px;
+  top:18px;
+  font-size:62px;
+  opacity:.85;
+}
+.hero small {color:#b4c9b2}
+.hero h2 {
+  margin:7px 0 4px;
+  font-family:'Space Grotesk';
+  font-size:23px;
+}
+.hero p {
+  font-size:12px;
+  color:#b9cbbb;
+  margin:0;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+  margin:13px 0;
+}
+.stat {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:13px;
+  border-radius:13px;
+}
+.stat small {color:var(--muted);font-size:11px}
+.stat strong {
+  display:block;
+  font-size:19px;
+  margin-top:5px;
+  font-family:'Space Grotesk';
+}
+.green {color:var(--green)}
+.red {color:var(--red)}
+.yellow {color:var(--yellow)}
+.blue {color:var(--blue)}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:14px;
+  margin-bottom:12px;
+}
+.card-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:700;
+  margin-bottom:12px;
+}
+.card-title small {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:500;
+}
+.progress {
+  height:7px;
+  background:#344438;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:8px;
+}
+.progress div {
+  height:100%;
+  background:var(--green2);
+  transition:.3s;
+}
+.btn {
+  border:0;
+  border-radius:10px;
+  padding:11px 13px;
+  font-weight:700;
+  font-size:12px;
+  color:#102015;
+  background:var(--green);
+}
+.btn:active {transform:scale(.97)}
+.btn.secondary {
+  background:#344438;
+  color:var(--text);
+}
+.btn.danger {background:#773c3c;color:white}
+.btn.bluebtn {background:#315b86;color:white}
+.btn.full {width:100%;padding:14px}
+.btn:disabled {opacity:.35;cursor:not-allowed}
+
+.actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.product {
+  display:flex;
+  gap:11px;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.product:last-child {border:0}
+.product-icon {
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  background:var(--panel2);
+  border-radius:12px;
+  font-size:23px;
+  flex-shrink:0;
+}
+.product-info {flex:1;min-width:0}
+.product-info strong {font-size:13px}
+.product-info small {
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  margin-top:4px;
+}
+.product-actions {
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.mini {
+  border:1px solid var(--border);
+  color:var(--text);
+  background:#2a392d;
+  border-radius:8px;
+  padding:7px 10px;
+  font-size:11px;
+}
+input {
+  width:100%;
+  padding:12px;
+  border-radius:9px;
+  background:#111a13;
+  border:1px solid var(--border);
+  color:white;
+  outline:none;
+}
+label {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin:12px 0 6px;
+}
+.notice {
+  border-radius:12px;
+  background:#2b392e;
+  border:1px solid #485c48;
+  padding:12px;
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:12px;
+}
+.notice strong {color:var(--green)}
+.event {
+  border-left:3px solid var(--yellow);
+  padding:10px 12px;
+  background:#282c23;
+  border-radius:0 10px 10px 0;
+  margin:8px 0;
+  font-size:12px;
+  line-height:1.5;
+}
+.event small {color:var(--muted)}
+.ai {
+  background:linear-gradient(135deg,#23352c,#1b2824);
+  border:1px solid #42664d;
+  border-radius:15px;
+  padding:14px;
+  margin-bottom:12px;
+}
+.ai-head {
+  display:flex;
+  gap:9px;
+  align-items:center;
+  margin-bottom:8px;
+}
+.ai-icon {
+  background:#345a40;
+  border-radius:10px;
+  padding:8px;
+  font-size:20px;
+}
+.ai p {
+  font-size:12px;
+  line-height:1.65;
+  color:#d2dfd0;
+  margin:0;
+}
+.nav {
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:510px;
+  background:#172119f5;
+  border-top:1px solid var(--border);
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  padding:9px 4px max(10px,env(safe-area-inset-bottom));
+  z-index:10;
+  backdrop-filter:blur(15px);
+}
+.nav button {
+  background:none;
+  border:0;
+  color:var(--muted);
+  font-size:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+}
+.nav button span {font-size:21px}
+.nav button.active {color:var(--green)}
+.nav button.active span {transform:translateY(-2px)}
+.modal-bg {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000b;
+  z-index:20;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-bg.show {display:flex}
+.modal {
+  width:100%;
+  max-width:420px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+  max-height:85vh;
+  overflow:auto;
+}
+.modal h3 {margin-top:0}
+.log {
+  font-size:11px;
+  line-height:1.6;
+  color:#c2cec1;
+  padding:8px 0;
+  border-bottom:1px solid var(--border);
+}
+.log:last-child {border:0}
+.empty {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:25px;
+}
+h3 {font-size:15px}
+h2 {font-size:19px}
+.tag {
+  display:inline-block;
+  font-size:9px;
+  background:#344438;
+  color:var(--green);
+  padding:4px 7px;
+  border-radius:5px;
+}
+.footer-note {
+  color:#68786a;
+  text-align:center;
+  font-size:10px;
+  padding:15px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div>
+    <div class="brand">MAHALLE<span>.</span></div>
+    <div class="subtitle">GROCERY TYCOON SIMULATOR</div>
+  </div>
+  <div class="day">
+    <span id="season">İlkbahar</span>
+    <strong id="dayText">1. GÜN</strong>
+  </div>
+</header>
+
+<main>
+
+<section id="home" class="section active">
+
+<div class="hero">
+  <small>İŞLETME DURUMU</small>
+  <h2 id="shopName">Köşe Bakkalı</h2>
+  <p id="shopLevel">Mahalle esnafı · Seviye 1</p>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <small>NAKİT BAKİYE</small>
+    <strong class="green" id="cash">₺10.000</strong>
+  </div>
+  <div class="stat">
+    <small>BUGÜNÜN CİROSU</small>
+    <strong id="revenue">₺0</strong>
+  </div>
+  <div class="stat">
+    <small>TOPLAM BORÇ</small>
+    <strong class="red" id="debt">₺0</strong>
+  </div>
+  <div class="stat">
+    <small>İTİBAR</small>
+    <strong class="yellow" id="reputation">50/100</strong>
+  </div>
+</div>
+
+<div class="ai">
+  <div class="ai-head">
+    <div class="ai-icon">🧠</div>
+    <div>
+      <strong>MAHALLE AI</strong>
+      <div><span class="tag">AKTİF EKONOMİ YÖNETİCİSİ</span></div>
+    </div>
+  </div>
+  <p id="aiMessage">İşletmeni analiz ediyorum. İlk müşterilerini bekliyorum.</p>
+</div>
+
+<div class="card">
+  <div class="card-title">
+    <span>🏪 Günlük işletme durumu</span>
+    <small id="customerCount">0 müşteri</small>
+  </div>
+  <div style="display:flex;justify-content:space-between;font-size:11px">
+    <span>Mağaza itibarı</span><strong id="repLabel">50%</strong>
+  </div>
+  <div class="progress"><div id="repBar" style="width:50%"></div></div>
+  <div style="display:flex;justify-content:space-between;font-size:11px;margin-top:15px">
+    <span>Müşteri memnuniyeti</span><strong id="satisfactionLabel">70%</strong>
+  </div>
+  <div class="progress"><div id="satBar" style="width:70%"></div></div>
+</div>
+
+<div class="card">
+  <div class="card-title">
+    <span>📅 Günlük faaliyet</span>
+    <small>Canlı simülasyon</small>
+  </div>
+  <div id="dailyEvents">
+    <div class="empty">Henüz faaliyet yok.</div>
+  </div>
+  <button class="btn full" onclick="nextDay()">☀️ GÜNÜ TAMAMLA</button>
+  <p style="text-align:center;color:var(--muted);font-size:10px;margin-bottom:0">Günü bitirince müşteriler, satışlar, masraflar ve ekonomik olaylar hesaplanır.</p>
+</div>
+
+<div class="actions">
+  <button class="btn secondary" onclick="switchTab('market')">📦 Ürün al</button>
+  <button class="btn secondary" onclick="switchTab('finance')">💳 Finans yönetimi</button>
+</div>
+</section>
+
+<section id="market" class="section">
+  <h2>📦 Tedarik & Market</h2>
+  <div class="notice">Toptancıdan ürün satın al. Stoklarını yönet. Alış fiyatları piyasa koşullarına göre değişir.</div>
+  <div class="card">
+    <div class="card-title">🏬 Toptancı fiyatları <small>Güncel piyasa</small></div>
+    <div id="supplierList"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">🛒 Mağaza stokların</div>
+    <div id="stockList"></div>
+  </div>
+</section>
+
+<section id="sales" class="section">
+  <h2>💰 Satış & Fiyatlandırma</h2>
+  <div class="notice">Ürün fiyatlarını kendin belirle. Çok yüksek fiyat müşteriyi kaçırır, çok düşük fiyat kârını azaltır.</div>
+  <div class="card">
+    <div class="card-title">🏷️ Ürün fiyatları</div>
+    <div id="priceList"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">📊 Satış istatistikleri</div>
+    <div id="salesStats"></div>
+  </div>
+</section>
+
+<section id="finance" class="section">
+  <h2>🏦 Finans Merkezi</h2>
+  <div class="stats">
+    <div class="stat"><small>NAKİT</small><strong id="cash2">₺0</strong></div>
+    <div class="stat"><small>BORÇ</small><strong class="red" id="debt2">₺0</strong></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💳 Banka kredisi</div>
+    <p style="font-size:11px;color:var(--muted)">Faiz oranı: <strong id="interest">Günlük %0.3</strong></p>
+    <label>Kredi tutarı (₺)</label>
+    <input type="number" id="loanAmount" value="5000" min="1000">
+    <button class="btn full" style="margin-top:10px" onclick="takeLoan()">KREDİ ÇEK</button>
+    <hr style="border-color:var(--border);margin:15px 0">
+    <label>Borç ödeme tutarı (₺)</label>
+    <input type="number" id="repayAmount" value="1000" min="1">
+    <button class="btn secondary full" style="margin-top:10px" onclick="repayLoan()">BORÇ ÖDE</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧾 İşletme giderleri</div>
+    <div id="expenseList"></div>
+    <p style="font-size:10px;color:var(--muted)">Kira, elektrik, su ve personel maaşı ay sonunda tahsil edilir. Kredi faizi her gün işler. Vergi aylık hesaplanır.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💼 İşletme geliştirme</div>
+    <div id="upgradeList"></div>
+  </div>
+</section>
+
+<section id="city" class="section">
+  <h2>🌆 Mahalle & Yönetim</h2>
+  <div class="ai">
+    <div class="ai-head"><div class="ai-icon">🤖</div><strong>Yapay zekâ piyasa analizi</strong></div>
+    <p id="marketAnalysis">Piyasa analiz ediliyor.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📰 Mahalle haberleri</div>
+    <div id="newsList"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📈 İşletme geçmişi</div>
+    <div id="historyList"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚙️ İşletme ayarları</div>
+    <label>Bakkalının adı</label>
+    <input id="nameInput" maxlength="25" value="Köşe Bakkalı">
+    <button class="btn full" style="margin-top:10px" onclick="changeName()">İSMİ GÜNCELLE</button>
+    <button class="btn secondary full" style="margin-top:9px" onclick="saveGame()">💾 Oyunu kaydet</button>
+    <button class="btn danger full" style="margin-top:9px" onclick="resetGame()">YENİ OYUNA BAŞLA</button>
+  </div>
+</section>
+
+<div class="footer-note">MAHALLE TYCOON · INFINITE BUSINESS SIMULATOR</div>
+</main>
+
+<nav class="nav">
+  <button class="active" onclick="switchTab('home',this)"><span>🏠</span>İşletme</button>
+  <button onclick="switchTab('market',this)"><span>📦</span>Tedarik</button>
+  <button onclick="switchTab('sales',this)"><span>💰</span>Satış</button>
+  <button onclick="switchTab('finance',this)"><span>🏦</span>Finans</button>
+  <button onclick="switchTab('city',this)"><span>🌆</span>Mahalle</button>
+</nav>
+
+</div>
+
+<div class="modal-bg" id="modal">
+ <div class="modal">
+   <h3 id="modalTitle">Bilgi</h3>
+   <p id="modalText" style="font-size:13px;line-height:1.7;color:var(--muted);white-space:pre-line"></p>
+   <button class="btn full" onclick="closeModal()">DEVAM ET</button>
+ </div>
+</div>
+
+<script>
+"use strict";
+
+/* ==========================================
+   MAHALLE TYCOON - GAME ENGINE
+========================================== */
+
+const PRODUCTS = [
+ {id:"bread",name:"Ekmek",icon:"🍞",cost:10,price:15,stock:35,base:10,need:1.5},
+ {id:"milk",name:"Süt",icon:"🥛",cost:28,price:38,stock:15,base:28,need:1.1},
+ {id:"water",name:"Su",icon:"💧",cost:5,price:9,stock:50,base:5,need:1.3},
+ {id:"cola",name:"Kola",icon:"🥤",cost:25,price:35,stock:20,base:25,need:1.0},
+ {id:"egg",name:"Yumurta",icon:"🥚",cost:65,price:85,stock:8,base:65,need:1.1},
+ {id:"cheese",name:"Peynir",icon:"🧀",cost:100,price:135,stock:6,base:100,need:.7},
+ {id:"chips",name:"Cips",icon:"🍟",cost:18,price:28,stock:18,base:18,need:.9},
+ {id:"chocolate",name:"Çikolata",icon:"🍫",cost:20,price:32,stock:15,base:20,need:1.0},
+ {id:"tea",name:"Çay",icon:"🍵",cost:85,price:115,stock:7,base:85,need:.8},
+ {id:"detergent",name:"Deterjan",icon:"🧴",cost:120,price:160,stock:5,base:120,need:.4}
+];
+
+const DEFAULT = {
+ day:1,
+ cash:10000,
+ debt:0,
+ reputation:50,
+ satisfaction:70,
+ customers:0,
+ totalRevenue:0,
+ totalProfit:0,
+ totalExpenses:0,
+ dailyRevenue:0,
+ dailyProfit:0,
+ dailyCustomers:0,
+ name:"Köşe Bakkalı",
+ level:1,
+ upgrades:0,
+ storage:100,
+ staff:0,
+ rent:1500,
+ electric:350,
+ water:120,
+ salary:0,
+ taxReserve:0,
+ interest:.003,
+ marketInflation:1,
+ economy:1,
+ products:PRODUCTS.map(p=>({...p,sales:0})),
+ history:[],
+ news:[],
+ lastEvent:"Mahalle sakin bir gün geçiriyor.",
+ bankrupt:false,
+ streak:0,
+ lastDay:0
+};
+
+let game = loadGame();
+let eventsToday = [];
+let activeTab="home";
+
+function money(n) {
+ return "₺"+Math.floor(n).toLocaleString("tr-TR");
+}
+function random(a,b) {
+ return Math.floor(Math.random()*(b-a+1))+a;
+}
+function clamp(n,a,b) {
+ return Math.max(a,Math.min(b,n));
+}
+function getProduct(id) {
+ return game.products.find(p=>p.id===id);
+}
+function log(message) {
+ game.history.unshift({day:game.day,text:message});
+ game.history=game.history.slice(0,60);
+}
+function notify(title,text) {
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalText").textContent=text;
+ document.getElementById("modal").classList.add("show");
+}
+function closeModal() {
+ document.getElementById("modal").classList.remove("show");
+}
+
+/* ==========================================
+   SAVE SYSTEM
+========================================== */
+
+function saveGame() {
+ try {
+  localStorage.setItem("mahalle_tycoon_v1",JSON.stringify(game));
+ } catch(e) {
+  console.warn("Kayıt yapılamadı",e);
+ }
+}
+
+function loadGame() {
+ try {
+  const saved=localStorage.getItem("mahalle_tycoon_v1");
+  if(saved) {
+   const parsed=JSON.parse(saved);
+   const fresh=structuredClone(DEFAULT);
+   Object.assign(fresh,parsed);
+   fresh.products=DEFAULT.products.map(base=>{
+    const old=parsed.products?.find(p=>p.id===base.id);
+    return old?{...base,...old}:base;
+   });
+   return fresh;
+  }
+ } catch(e) {}
+ return structuredClone(DEFAULT);
+}
+
+function resetGame() {
+ if(!confirm("Bütün ilerlemen silinecek. Yeni oyuna başlamak istiyor musun?"))return;
+ localStorage.removeItem("mahalle_tycoon_v1");
+ location.reload();
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+function switchTab(tab,button) {
+ activeTab=tab;
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(tab).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else {
+  const buttons=[...document.querySelectorAll(".nav button")];
+  const index=["home","market","sales","finance","city"].indexOf(tab);
+  if(buttons[index])buttons[index].classList.add("active");
+ }
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ==========================================
+   AI GAME DIRECTOR
+========================================== */
+
+const AI = {
+
+ analyze() {
+  const stock=game.products.reduce((s,p)=>s+p.stock,0);
+  const low=game.products.filter(p=>p.stock<5);
+  const margin=game.totalRevenue>0?
+   game.totalProfit/game.totalRevenue:0;
+
+  if(game.cash<0) {
+   return "KRİTİK UYARI: Nakit bakiyen negatif. Acil finansman veya gider azaltma gerekiyor.";
+  }
+  if(game.debt>game.cash*3) {
+   return "Borç yükün çok yükseldi. Yeni kredi almaktan kaçın ve kâr marjını artır.";
+  }
+  if(low.length>=4) {
+   return "Raflarında ciddi stok açığı var. Müşteri kaybetmeden toptancıdan ürün almalısın.";
+  }
+  if(game.reputation<25) {
+   return "Mahallede itibarın düşüyor. Fiyatlarını gözden geçir ve müşteri memnuniyetini artır.";
+  }
+  if(game.cash>20000 && game.level<5) {
+   return "Nakit gücün gelişiyor. Mağaza kapasitesini artırarak daha fazla satış yapabilirsin.";
+  }
+  if(margin<.10 && game.totalRevenue>0) {
+   return "Kâr marjın oldukça düşük. Alış ve satış fiyatlarını karşılaştır.";
+  }
+  if(stock>game.storage) {
+   return "Depolama kapasiteni aştın. Fazla stok satın almamaya dikkat et.";
+  }
+  if(game.day%7===0) {
+   return "Haftalık değerlendirme: Nakit akışını ve stok devir hızını kontrol et.";
+  }
+  return "İşletme dengeli ilerliyor. Müşteri taleplerini takip et, popüler ürünlerin stoklarını koru.";
+ },
+
+ director() {
+  const pressure=
+   (game.debt/Math.max(game.cash,100))*0.25+
+   (100-game.reputation)*0.006+
+   (game.day/100)*0.15+
+   (game.level-1)*0.04;
+
+  const difficulty=clamp(pressure,0,1);
+  const roll=Math.random();
+
+  if(roll<.13+difficulty*.10) return "inflation";
+  if(roll<.25+difficulty*.10) return "demand";
+  if(roll<.34+difficulty*.10) return "supplier";
+  if(roll<.43) return "power";
+  if(roll<.51) return "competition";
+  if(roll<.59) return "inspection";
+  if(roll<.67) return "festival";
+  if(roll<.73) return "customer";
+  return "calm";
+ },
+
+ event() {
+  const type=this.director();
+  let text="Mahallede sıradan bir gün.";
+  let title="GÜNLÜK RAPOR";
+
+  switch(type) {
+   case "inflation":
+    game.marketInflation*=1.025;
+    game.products.forEach(p=>p.cost=Math.ceil(p.cost*1.025));
+    title="📈 TEDARİK ZAMMI";
+    text="Toptancılar fiyatlarına zam yaptı. Alış maliyetleri yükseldi.";
+    break;
+
+   case "demand":
+    game.economy=1.25;
+    title="🛍️ TALEP ARTIŞI";
+    text="Mahallede alışveriş hareketlendi. Bugün müşteri talebi yüksek.";
+    break;
+
+   case "supplier":
+    game.economy=.85;
+    title="🚚 TEDARİK SORUNU";
+    text="Lojistik aksaklıkları nedeniyle ürün temini zorlaştı.";
+    break;
+
+   case "power":
+    game.electric+=random(100,350);
+    title="⚡ ELEKTRİK KESİNTİSİ";
+    text="Elektrik kesintisi yaşandı. Ek masraf oluştu.";
+    break;
+
+   case "competition":
+    game.reputation=clamp(game.reputation-random(2,5),0,100);
+    title="🏪 YENİ RAKİP";
+    text="Yakınlarda yeni bir market açıldı. Rekabet arttı.";
+    break;
+
+   case "inspection":
+    if(Math.random()<.5) {
+     game.cash-=random(150,500);
+     title="🧾 VERGİ DENETİMİ";
+     text="Denetim sonucunda idari masraf oluştu.";
+    } else {
+     game.reputation=clamp(game.reputation+2,0,100);
+     title="✅ DENETİM BAŞARILI";
+     text="İşletmen denetimi sorunsuz geçti.";
+    }
+    break;
+
+   case "festival":
+    game.economy=1.45;
+    game.reputation=clamp(game.reputation+3,0,100);
+    title="🎉 MAHALLE ŞENLİĞİ";
+    text="Mahalle etkinliği sayesinde müşteri trafiği arttı.";
+    break;
+
+   case "customer":
+    game.reputation=clamp(game.reputation+random(1,3),0,100);
+    title="❤️ SADIK MÜŞTERİ";
+    text="Mahalle sakinleri bakkalını tavsiye ediyor. İtibarın yükseldi.";
+    break;
+
+   default:
+    title="☀️ SAKİN GÜN";
+    text="Mahallede olağan bir gün yaşanıyor.";
+  }
+
+  game.lastEvent=text;
+  eventsToday.push({title,text});
+  game.news.unshift({day:game.day,title,text});
+  game.news=game.news.slice(0,40);
+  log(title+": "+text);
+  return text;
+ },
+
+ recommend() {
+  const low=game.products.filter(p=>p.stock<5);
+  if(low.length) return low[0].name+" stoğun azaldı. Tedarik etmeni öneriyorum.";
+  const expensive=game.products.filter(p=>p.price>p.cost*1.8);
+  if(expensive.length) return expensive[0].name+" fiyatın müşteri talebini düşürüyor olabilir.";
+  return this.analyze();
+ }
+};
+
+/* ==========================================
+   SUPPLIER
+========================================== */
+
+function buyProduct(id,amount) {
+ const p=getProduct(id);
+ if(!p)return;
+
+ const total=p.cost*amount;
+ const used=game.products.reduce((s,x)=>s+x.stock,0);
+
+ if(used+amount>game.storage) {
+  notify("Depo dolu","Depolama kapasiten yetersiz. Önce satış yap veya depoyu büyüt.");
+  return;
+ }
+ if(game.cash<total) {
+  notify("Yetersiz bakiye","Bu alışveriş için yeterli nakdin yok.");
+  return;
+ }
+
+ game.cash-=total;
+ p.stock+=amount;
+ game.totalExpenses+=total;
+ log(amount+" adet "+p.name+" satın alındı. Maliyet: "+money(total));
+ render();
+ saveGame();
+}
+
+function renderSupplier() {
+ document.getElementById("supplierList").innerHTML=game.products.map(p=>`
+ <div class="product">
+  <div class="product-icon">${p.icon}</div>
+  <div class="product-info">
+   <strong>${p.name}</strong>
+   <small>Alış: ${money(p.cost)} · Stok: ${p.stock}</small>
+  </div>
+  <div class="product-actions">
+   <button class="mini" onclick="buyProduct('${p.id}',5)">+5</button>
+   <button class="mini" onclick="buyProduct('${p.id}',20)">+20</button>
+  </div>
+ </div>`).join("");
+
+ document.getElementById("stockList").innerHTML=game.products.map(p=>`
+ <div class="product">
+  <div class="product-icon">${p.icon}</div>
+  <div class="product-info">
+   <strong>${p.name}</strong>
+   <small>Stok: ${p.stock} / ${game.storage}</small>
+  </div>
+  <span class="${p.stock<5?'red':'green'}">${p.stock<5?'AZ STOK':'NORMAL'}</span>
+ </div>`).join("");
+}
+
+/* ==========================================
+   PRICING
+========================================== */
+
+function changePrice(id,direction) {
+ const p=getProduct(id);
+ p.price=Math.max(1,p.price+direction);
+ render();
+ saveGame();
+}
+
+function renderPrices() {
+ document.getElementById("priceList").innerHTML=game.products.map(p=>{
+  const margin=((p.price-p.cost)/p.cost*100);
+  return `
+  <div class="product">
+   <div class="product-icon">${p.icon}</div>
+   <div class="product-info">
+    <strong>${p.name}</strong>
+    <small>Alış ${money(p.cost)} · Kâr marjı %${Math.round(margin)}</small>
+    <small>Satış: ${money(p.price)}</small>
+   </div>
+   <div class="product-actions">
+    <button class="mini" onclick="changePrice('${p.id}',-1)">−</button>
+    <button class="mini" onclick="changePrice('${p.id}',1)">+</button>
+   </div>
+  </div>`;
+ }).join("");
+
+ document.getElementById("salesStats").innerHTML=`
+ <div class="log">Toplam ciro: <strong>${money(game.totalRevenue)}</strong></div>
+ <div class="log">Toplam faaliyet kârı: <strong>${money(game.totalProfit)}</strong></div>
+ <div class="log">Toplam müşteri: <strong>${game.customers}</strong></div>
+ `;
+}
+
+/* ==========================================
+   CUSTOMER SIMULATION
+========================================== */
+
+const CUSTOMER_TYPES=[
+ {name:"Öğrenci",budget:55,mult:1.2},
+ {name:"Emekli",budget:80,mult:.9},
+ {name:"İşçi",budget:130,mult:1},
+ {name:"Aile",budget:250,mult:1.3},
+ {name:"Memur",budget:180,mult:1},
+ {name:"Pazarlıkçı",budget:75,mult:.75}
+];
+
+function simulateCustomers() {
+ const base=game.level*5+random(5,12);
+ const count=Math.max(0,Math.floor(base*(game.reputation/50)*(game.economy||1)));
+ let revenue=0;
+ let cost=0;
+ let served=0;
+ let missed=0;
+
+ for(let i=0;i<count;i++) {
+  const customer=CUSTOMER_TYPES[random(0,CUSTOMER_TYPES.length-1)];
+  let budget=customer.budget*customer.mult*random(70,130)/100;
+  let purchases=random(1,3);
+  let customerSpent=0;
+
+  for(let j=0;j<purchases;j++) {
+   const available=game.products.filter(p=>p.stock>0);
+   if(!available.length)break;
+
+   const p=available[random(0,available.length-1)];
+   const attractiveness=clamp((p.cost*1.5)/p.price,.15,1.2);
+   if(Math.random()>attractiveness)continue;
+
+   const quantity=Math.min(p.stock,random(1,2));
+   const amount=Math.min(quantity,Math.floor(budget/p.price));
+   if(amount<=0)continue;
+
+   const sale=amount*p.price;
+   const expense=amount*p.cost;
+
+   p.stock-=amount;
+   p.sales+=amount;
+   customerSpent+=sale;
+   revenue+=sale;
+   cost+=expense;
+   budget-=sale;
+  }
+
+  if(customerSpent>0)served++;
+  else missed++;
+ }
+
+ game.dailyCustomers=served;
+ game.dailyRevenue=revenue;
+ game.dailyProfit=revenue-cost;
+ game.customers+=served;
+ game.totalRevenue+=revenue;
+ game.totalProfit+=revenue-cost;
+ game.cash+=revenue;
+ game.cash-=cost;
+ game.reputation=clamp(game.reputation+(served>count*.65?1:-1),0,100);
+ game.satisfaction=clamp(game.satisfaction+(served>count*.6?2:-3),0,100);
+
+ return {served,missed,revenue,cost,profit:revenue-cost};
+}
+
+/* ==========================================
+   DAILY FINANCIALS - FIXED
+========================================== */
+
+/*
+  Günlük tahsilat:
+  Sadece kredi faizi.
+
+  Kira, elektrik, su ve maaş:
+  Sadece ay sonunda tahsil edilir.
+*/
+
+function payDailyCosts() {
+ const interest=game.debt*game.interest;
+
+ game.cash-=interest;
+ game.totalExpenses+=interest;
+
+ return {
+  total:interest,
+  interest:interest
+ };
+}
+
+/*
+  Aylık tahsilat:
+  Kira + elektrik + su + personel maaşı.
+
+  Vergi:
+  Kümülatif faaliyet kârı üzerinden hesaplanan
+  toplam vergi yükünden daha önce ödenen vergi
+  rezervi düşülür. Böylece aynı vergi tekrar alınmaz.
+*/
+
+function monthlySettlement() {
+ const rent=game.rent;
+ const electricity=game.electric;
+ const water=game.water;
+ const salary=game.salary*30;
+
+ const operatingExpenses=rent+electricity+water+salary;
+
+ game.cash-=operatingExpenses;
+ game.totalExpenses+=operatingExpenses;
+
+ const totalTaxLiability=Math.max(0,game.totalProfit*0.10);
+ const tax=Math.max(0,totalTaxLiability-game.taxReserve);
+
+ if(tax>0) {
+  game.cash-=tax;
+  game.totalExpenses+=tax;
+  game.taxReserve+=tax;
+ }
+
+ return {
+  rent,
+  electricity,
+  water,
+  salary,
+  operatingExpenses,
+  tax
+ };
+}
+
+/* ==========================================
+   DAY LOOP
+========================================== */
+
+function nextDay() {
+ if(game.bankrupt) {
+  notify("İşletme kapalı","İşletmen iflas etti. Yeni oyun başlatabilirsin.");
+  return;
+ }
+
+ eventsToday=[];
+ game.dailyRevenue=0;
+ game.dailyProfit=0;
+ game.dailyCustomers=0;
+ game.economy=1;
+
+ const event=AI.event();
+ const sales=simulateCustomers();
+ const costs=payDailyCosts();
+
+ let settlement=null;
+
+ // Her 30. günün sonunda aylık hesaplaşma.
+ if(game.day%30===0) {
+  settlement=monthlySettlement();
+ }
+
+ game.streak++;
+
+ const oldDay=game.day;
+ game.day++;
+
+ game.level=Math.max(1,1+Math.floor(game.totalProfit/25000));
+ game.level=Math.min(game.level,20);
+
+ if(game.cash<0) {
+  game.reputation=clamp(game.reputation-5,0,100);
+ }
+
+ if(game.reputation<=0 || (game.cash<-10000 && game.debt>20000)) {
+  game.bankrupt=true;
+  log("İŞLETME İFLAS ETTİ.");
+ }
+
+ let report=
+  "Günlük satış: "+money(sales.revenue)+
+  " | Satılan ürün maliyeti: "+money(sales.cost)+
+  " | Günlük faaliyet kârı: "+money(sales.profit)+
+  " | Günlük kredi faizi: "+money(costs.interest)+
+  " | Müşteri: "+sales.served;
+
+ if(settlement) {
+  report+="\n\nAYLIK HESAPLAŞMA:";
+  report+="\nKira: "+money(settlement.rent);
+  report+="\nElektrik: "+money(settlement.electricity);
+  report+="\nSu: "+money(settlement.water);
+  report+="\nPersonel: "+money(settlement.salary);
+  report+="\nAylık vergi: "+money(settlement.tax);
+  report+="\nToplam aylık ödeme: "+money(settlement.operatingExpenses+settlement.tax);
+
+  eventsToday.push({
+   title:"🧾 AYLIK HESAPLAŞMA",
+   text:"Kira: "+money(settlement.rent)+
+   " · Elektrik: "+money(settlement.electricity)+
+   " · Su: "+money(settlement.water)+
+   " · Personel: "+money(settlement.salary)+
+   " · Vergi: "+money(settlement.tax)
+  });
+ }
+
+ log(report);
+ game.lastDay=oldDay;
+
+ render();
+ saveGame();
+
+ const aiText=AI.recommend();
+ document.getElementById("aiMessage").textContent=aiText;
+
+ notify(
+  "☀️ "+oldDay+". GÜN TAMAMLANDI",
+  report+"\n\n"+event+"\n\nMAHALLE AI: "+aiText+
+  (game.bankrupt?"\n\nİŞLETMEN İFLAS ETTİ.":"")
+ );
+}
+
+/* ==========================================
+   BANKING
+========================================== */
+
+function takeLoan() {
+ const amount=Number(document.getElementById("loanAmount").value);
+
+ if(!Number.isFinite(amount)||amount<1000||amount>100000) {
+  notify("Kredi reddedildi","Kredi tutarı 1.000 - 100.000 TL arasında olmalı.");
+  return;
+ }
+
+ if(game.debt>50000) {
+  notify("Kredi reddedildi","Mevcut borç seviyen nedeniyle banka yeni kredi vermiyor.");
+  return;
+ }
+
+ game.cash+=amount;
+ game.debt+=amount;
+
+ log("Bankadan "+money(amount)+" kredi çekildi.");
+
+ render();
+ saveGame();
+
+ notify("Kredi onaylandı",money(amount)+" hesabına yatırıldı. Günlük faiz işliyor.");
+}
+
+function repayLoan() {
+ const amount=Number(document.getElementById("repayAmount").value);
+
+ if(!Number.isFinite(amount)||amount<=0||game.debt<=0) {
+  notify("İşlem yapılamadı","Ödenecek borç bulunmuyor.");
+  return;
+ }
+
+ const payment=Math.min(amount,game.cash,game.debt);
+
+ if(payment<=0) {
+  notify("Yetersiz bakiye","Borç ödemek için nakdin yok.");
+  return;
+ }
+
+ game.cash-=payment;
+ game.debt-=payment;
+
+ log("Kredi borcuna "+money(payment)+" ödeme yapıldı.");
+
+ render();
+ saveGame();
+}
+
+/* ==========================================
+   UPGRADES
+========================================== */
+
+const UPGRADES=[
+ {id:"storage",name:"Depo genişletme",icon:"📦",cost:5000,desc:"+100 ürün kapasitesi"},
+ {id:"fridge",name:"Soğutucu dolap",icon:"🧊",cost:8000,desc:"Müşteri kapasitesi +%10"},
+ {id:"staff",name:"Personel alımı",icon:"👨‍💼",cost:12000,desc:"Günlük satış kapasitesi +5, günlük 200 TL maaş"},
+ {id:"shop",name:"Mağaza yenileme",icon:"🏪",cost:20000,desc:"Mağaza seviyesi +1, itibar +10"}
+];
+
+function upgrade(id) {
+ const u=UPGRADES.find(x=>x.id===id);
+
+ if(!u||game.cash<u.cost) {
+  notify("Yetersiz bakiye","Bu geliştirme için yeterli nakdin yok.");
+  return;
+ }
+
+ game.cash-=u.cost;
+ game.totalExpenses+=u.cost;
+ game.upgrades++;
+
+ if(id==="storage")game.storage+=100;
+ if(id==="fridge")game.level+=1;
+ if(id==="staff"){game.staff++;game.salary+=200;}
+ if(id==="shop"){
+  game.level++;
+  game.reputation=clamp(game.reputation+10,0,100);
+  game.rent*=1.2;
+ }
+
+ log(u.name+" satın alındı.");
+
+ render();
+ saveGame();
+
+ notify("Geliştirme tamamlandı",u.name+" işletmene eklendi.");
+}
+
+function renderUpgrades() {
+ document.getElementById("upgradeList").innerHTML=UPGRADES.map(u=>`
+ <div class="product">
+  <div class="product-icon">${u.icon}</div>
+  <div class="product-info">
+   <strong>${u.name}</strong>
+   <small>${u.desc}</small>
+   <small>${money(u.cost)}</small>
+  </div>
+  <button class="mini" onclick="upgrade('${u.id}')">AL</button>
+ </div>`).join("");
+}
+
+/* ==========================================
+   UI
+========================================== */
+
+function render() {
+ const set=(id,value)=>{
+  const el=document.getElementById(id);
+  if(el)el.textContent=value;
+ };
+
+ set("cash",money(game.cash));
+ set("cash2",money(game.cash));
+ set("debt",money(game.debt));
+ set("debt2",money(game.debt));
+ set("revenue",money(game.dailyRevenue));
+ set("reputation",Math.floor(game.reputation)+"/100");
+ set("dayText",game.day+". GÜN");
+ set("shopName",game.name);
+ set("shopLevel","Mahalle esnafı · Seviye "+game.level);
+ set("customerCount",game.dailyCustomers+" müşteri");
+ set("repLabel",Math.floor(game.reputation)+"%");
+ set("satisfactionLabel",Math.floor(game.satisfaction)+"%");
+ set("interest","Günlük %"+(game.interest*100).toFixed(2));
+
+ document.getElementById("repBar").style.width=game.reputation+"%";
+ document.getElementById("satBar").style.width=game.satisfaction+"%";
+
+ const season=Math.floor((game.day-1)%360/90);
+ set("season",["İlkbahar","Yaz","Sonbahar","Kış"][season]);
+
+ renderSupplier();
+ renderPrices();
+ renderUpgrades();
+ renderExpenses();
+ renderNews();
+ renderHistory();
+
+ set("aiMessage",AI.recommend());
+
+ document.getElementById("dailyEvents").innerHTML=
+ eventsToday.length?eventsToday.map(e=>`
+ <div class="event"><strong>${e.title}</strong><br>${e.text}</div>
+ `).join(""):`<div class="empty">Günlük olay bulunmuyor. Günü tamamlayabilirsin.</div>`;
+
+ document.getElementById("marketAnalysis").textContent=AI.analyze();
+}
+
+function renderExpenses() {
+ document.getElementById("expenseList").innerHTML=`
+ <div class="log">🏠 Aylık kira: <strong>${money(game.rent)}</strong></div>
+ <div class="log">⚡ Aylık elektrik: <strong>${money(game.electric)}</strong></div>
+ <div class="log">💧 Aylık su: <strong>${money(game.water)}</strong></div>
+ <div class="log">👨‍💼 Aylık personel maaşı: <strong>${money(game.salary*30)}</strong></div>
+ <div class="log">💳 Günlük kredi faizi: <strong>${money(game.debt*game.interest)}</strong></div>
+ <div class="log">📦 Depo kapasitesi: <strong>${game.storage} ürün</strong></div>
+ <div class="log">🧾 Ödenmiş vergi rezervi: <strong>${money(game.taxReserve)}</strong></div>
+ `;
+}
+
+function renderNews() {
+ document.getElementById("newsList").innerHTML=game.news.length?
+ game.news.slice(0,15).map(n=>`
+ <div class="event">
+  <small>${n.day}. GÜN</small><br>
+  <strong>${n.title}</strong><br>${n.text}
+ </div>`).join(""):`<div class="empty">Henüz mahalle haberi yok.</div>`;
+}
+
+function renderHistory() {
+ document.getElementById("historyList").innerHTML=game.history.length?
+ game.history.slice(0,20).map(h=>`
+ <div class="log"><span class="tag">${h.day}. GÜN</span> ${h.text}</div>
+ `).join(""):`<div class="empty">İşletme geçmişi henüz boş.</div>`;
+}
+
+function changeName() {
+ const name=document.getElementById("nameInput").value.trim();
+
+ if(!name)return;
+
+ game.name=name.slice(0,25);
+
+ render();
+ saveGame();
+
+ notify("İsim değiştirildi",game.name+" işletmen için yeni isim oldu.");
+}
+
+/* ==========================================
+   INITIALIZATION
+========================================== */
+
+function init() {
+ render();
+ document.getElementById("nameInput").value=game.name;
+
+ if(game.bankrupt) {
+  notify("İşletme iflas etmiş","Yeni bir oyuna başlayarak yeniden deneyebilirsin.");
+ }
+
+ saveGame();
+}
+
+init();
+</script>
+</body>
+</html>
