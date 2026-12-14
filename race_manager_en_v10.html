@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10141d">
+<title>RACE MANAGER</title>
+<style>
+:root{--bg:#10141d;--panel:#191f2b;--panel2:#222b3a;--line:#303b4d;--text:#f3f5f8;--muted:#9aa7b8;--red:#f04444;--green:#31c48d;--gold:#f5bd4f;--blue:#5b9cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:17px 16px;background:#0b0f16;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.brand{font-size:22px;font-weight:900;letter-spacing:1px}.brand span{color:var(--red)}.sub{font-size:11px;color:var(--muted);margin-top:4px}
+.container{max-width:1100px;margin:auto;padding:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat,.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}.stat small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.stat strong{font-size:18px}
+nav{display:flex;gap:6px;overflow:auto;padding:4px 0 12px;position:sticky;top:61px;background:var(--bg);z-index:8}
+button{border:0;border-radius:8px;padding:10px 12px;font-weight:700;cursor:pointer;background:var(--panel2);color:var(--text)}button.active,button.primary{background:var(--red);color:white}button:disabled{opacity:.35;cursor:not-allowed}button.success{background:#176d50}button.warning{background:#8a641d}button.danger{background:#7e2a2a}button.small{font-size:11px;padding:7px 9px}
+.tab{display:none}.tab.active{display:block}h2{font-size:18px;margin:5px 0 12px}h3{font-size:14px;margin:0 0 9px}p{color:var(--muted);font-size:12px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.muted{color:var(--muted)}.red{color:var(--red)}.green{color:var(--green)}.gold{color:var(--gold)}.blue{color:var(--blue)}
+.tag{font-size:10px;padding:4px 7px;border-radius:20px;background:var(--panel2);color:var(--muted)}.bar{height:7px;background:#303b4d;border-radius:9px;overflow:hidden;margin:7px 0}.bar i{display:block;height:100%;background:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:9px 6px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:10px}.tablewrap{overflow:auto}
+input,select{background:#101722;border:1px solid var(--line);border-radius:8px;color:white;padding:10px;width:100%;margin:5px 0}label{font-size:11px;color:var(--muted)}
+.notice{padding:12px;background:#29251b;border:1px solid #69552c;border-radius:10px;margin:10px 0;font-size:12px;line-height:1.5}.log{font-size:12px;padding:9px 0;border-bottom:1px solid var(--line);color:#c6d0dd}
+.driver{display:flex;justify-content:space-between;gap:8px;align-items:center}.pill{font-size:10px;border-radius:5px;background:#303b4d;padding:4px 6px}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}.smalltext{font-size:10px;color:var(--muted)}.statline{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid var(--line)}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.race-live{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px;background:#111925}.race-row{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);font-size:12px}.race-row.revealed{animation:reveal .35s ease-out}.race-row .time{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700}.race-progress{height:8px;background:#303b4d;border-radius:10px;overflow:hidden}.race-progress i{display:block;height:100%;width:0;background:var(--red);transition:width .45s linear}@keyframes reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}.choice{display:flex;gap:8px;flex-wrap:wrap}.choice button{flex:1;min-width:100px}.good{color:var(--green)}.bad{color:var(--red)}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,1fr)}nav{top:61px}header{padding:14px}.stat strong{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand">RACE <span>MANAGER</span></div><div class="sub">INTERNATIONAL RACE CHAMPIONSHIP · TEAM MANAGEMENT SIMULATOR</div></header>
+<div class="container">
+<div class="stats">
+ <div class="stat"><small>TAKIM BÜTÇESİ</small><strong id="money">₺0</strong></div>
+ <div class="stat"><small>SEZON / YARIŞ</small><strong id="season">1 / 1</strong></div>
+ <div class="stat"><small>TAKIM OVERALL</small><strong id="teamov">0</strong></div>
+ <div class="stat"><small>ŞAMPİYONLUK PUANI</small><strong id="points">0</strong></div>
+</div>
+<nav>
+<button class="active" data-tab="home">Merkez</button><button data-tab="team">Takımım</button><button data-tab="finance">Finans</button><button data-tab="car">Araç</button><button data-tab="market">Transfer</button><button data-tab="race">Yarış</button><button data-tab="league">Şampiyona</button><button data-tab="history">Arşiv</button>
+</nav>
+<section id="home" class="tab active">
+<h2>Takım yönetim merkezi</h2>
+<div id="setup" class="panel">
+<h3>Kendi takımını sıfırdan kur</h3>
+<p>Hazır takımlardan birini devralmıyorsun. Düşük OVERALL değerine, ekonomik parçalara ve sınırlı başlangıç bütçesine sahip yeni bir takım kuracaksın. İki pilot koltuğu boş başlayacak; sürücü pazarından iki pilotla sözleşme imzalayacaksın.</p>
+<label>Takım adı</label><input id="teamName" placeholder="Takımının adını gir">
+<div class="grid3" style="margin-top:10px"><div class="stat"><small>BAŞLANGIÇ BÜTÇESİ</small><strong>4.000.000 TL</strong></div><div class="stat"><small>TAKIM OVERALL</small><strong>~44</strong></div><div class="stat"><small>PİLOT KOLTUĞU</small><strong>0 / 2</strong></div></div>
+<p class="smalltext">Başlangıç aracı ekonomik sınıf parçalarla kurulur. Gelişim, sponsorluk geliri ve sezon performansıyla takımını büyüteceksin.</p>
+<select id="teamSelect" style="display:none"></select><select id="driverOne" style="display:none"></select><select id="driverTwo" style="display:none"></select>
+<button class="primary" style="width:100%;margin-top:10px" onclick="startCareer()">TAKIMI KUR VE KARİYERE BAŞLA</button>
+</div>
+<div id="dashboard" style="display:none">
+<div class="grid"><div class="panel"><h3>Sonraki etap</h3><div id="nextRace"></div><button class="primary" onclick="go('race')">Yarış merkezine git</button></div><div class="panel"><h3>AI takım direktörü</h3><div id="aiAdvice"></div></div></div>
+<div class="panel" style="margin-top:10px"><h3>Yönetim gündemi</h3><div id="alerts"></div></div>
+<div class="panel" style="margin-top:10px"><h3>Son gelişmeler</h3><div id="news"></div></div>
+<div class="panel" style="margin-top:10px"><h3>Sezon hedefi</h3><div id="seasonGoal"></div></div>
+</div></section>
+<section id="team" class="tab"><h2>Takımım</h2><div id="teamPage"></div></section>
+<section id="finance" class="tab"><h2>Finans yönetimi</h2><div id="financePage"></div></section>
+<section id="car" class="tab"><h2>Araç geliştirme ve teknik yönetim</h2><div id="carPage"></div></section>
+<section id="market" class="tab"><h2>Sürücü ve navigatör pazarı</h2><div id="marketPage"></div></section>
+<section id="race" class="tab"><h2>Yarış merkezi</h2><div id="racePage"></div></section>
+<section id="league" class="tab"><h2>Şampiyona sıralaması</h2><div id="leaguePage"></div></section>
+<section id="history" class="tab"><h2>Kariyer arşivi</h2><div id="historyPage"></div></section>
+<footer>RACE MANAGER · LOCAL AI SIMULATION · AUTOSAVE</footer>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),fmt=n=>"₺"+Math.round(n).toLocaleString("en-US"),clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),rand=(a,b)=>Math.random()*(b-a)+a,pick=a=>a[Math.floor(Math.random()*a.length)],moneyRound=n=>Math.round(n/10000)*10000;
+const firstNames=["Alex","Liam","Noah","Ethan","Lucas","Oliver","Mason","Leo","Jack","Oscar","Theo","Finn","Ryan","Daniel","Max","Henry","James","Adam","Nathan","Elliot","Mia","Ella","Grace","Sophie","Chloe","Ava","Zoe","Ruby","Lily","Isla"];
+const lastNames=["Carter","Morgan","Bennett","Hayes","Parker","Reed","Collins","Foster","Brooks","Turner","Mitchell","Ward","Cooper","Bailey","Russell","Price","Murphy","Gray","Baker","Kelly","Powell","Hughes","Watson","Wood","Bishop","Ross","Evans","Bell","Cole","West"];
+const teamNames=["Northstar Motorsport","Apex Racing","Velocity Works","Summit Performance","Blackstone Motorsport","Falcon Racing","Redline Competition","Titan Motorsport","Vortex Racing","Phoenix Performance"];
+const stages=[
+{name:"Coastal Grand Prix",surface:"Asfalt",difficulty:1.00,base:42},
+{name:"Forest Rallycross",surface:"Toprak",difficulty:1.08,base:48},
+{name:"Mountain Circuit",surface:"Asfalt",difficulty:1.03,base:39},
+{name:"Desert Challenge",surface:"Toprak",difficulty:1.12,base:51},
+{name:"Capital Street Circuit",surface:"Asfalt",difficulty:1.02,base:37},
+{name:"Lakeside Endurance",surface:"Karma",difficulty:1.10,base:46},
+{name:"Canyon Challenge",surface:"Toprak",difficulty:1.15,base:54},
+{name:"Highland Trophy",surface:"Karma",difficulty:1.08,base:44}
+];
+const parts=[{id:"engine",name:"Engine",base:78,weight:1.5},{id:"turbo",name:"Turbo",base:75,weight:1.2},{id:"gearbox",name:"Gearbox",base:76,weight:1.1},{id:"suspension",name:"Suspension",base:78,weight:1.4},{id:"brakes",name:"Braking system",base:77,weight:1.1},{id:"tires",name:"Tyres",base:80,weight:1.5},{id:"body",name:"Body / chassis",base:76,weight:1}];
+const qualities=[{name:"Ekonomik",price:.65,durability:.65,performance:.88},{name:"Standart",price:1,durability:1,performance:1},{name:"Performans",price:1.65,durability:1.15,performance:1.12},{name:"Profesyonel",price:2.5,durability:1.35,performance:1.23}];
+const pointsTable=[25,18,15,12,10,8,6,4,2,1],prizeTable=[900000,600000,450000,350000,280000,220000,170000,130000,100000,70000];
+const weatherTypes=[{name:"Dry",factor:1,wet:0},{name:"Wet",factor:.94,wet:1},{name:"Muddy",factor:.91,wet:1},{name:"Variable",factor:.97,wet:.5},{name:"Extreme heat",factor:.96,wet:0}];
+const ruleSets=[{name:"Durability",wear:1.35,performance:1,description:"Component wear increases."},{name:"Performance",wear:1,performance:1.08,description:"Vehicle performance impact increases."},{name:"Cost control",wear:.90,performance:.96,description:"Components wear more slowly."},{name:"Rough terrain",wear:1.20,performance:.98,description:"Mechanical durability becomes more important."},{name:"Safety",wear:1.05,performance:.94,description:"Riskier driving carries a higher penalty."}];
+const tireTypes=[{id:"soft",name:"Soft",grip:1.10,wear:1.35,wet:.88},{id:"medium",name:"Medium",grip:1,wear:1,wet:1},{id:"hard",name:"Hard",grip:.94,wear:.72,wet:.93},{id:"rain",name:"Wet",grip:.91,wear:1.05,wet:1.18}];
+const navNames=["Jordan","Taylor","Casey","Morgan","Riley","Jamie","Cameron","Avery","Drew","Quinn","Harper","Parker"];
+let game=null,activeTab="home";
+function makeDriver(i){let ov=Math.round(rand(48,88));return{id:"D"+i,name:firstNames[i%30]+" "+lastNames[(i*7+Math.floor(i/3))%30],age:Math.round(rand(19,37)),ov,potential:clamp(Math.round(ov+rand(0,18)),ov,99),experience:rand(1,15),consistency:Math.round(rand(55,95)),aggression:Math.round(rand(45,95)),price:moneyRound(ov*ov*110+rand(1e5,5e5)),salary:moneyRound(ov*ov*12+rand(3e4,9e4)),team:null,contract:0,wins:0,podiums:0,starts:0,careerPoints:0,seasons:0,history:[],retired:false};}
+function makeNavigator(i){return{id:"N"+i,name:navNames[i%navNames.length]+" "+lastNames[(i*5+4)%30],ov:Math.round(rand(50,90)),experience:Math.round(rand(1,18)),focus:Math.round(rand(55,98)),salary:moneyRound(rand(35000,110000)),team:null,wins:0,errors:0,history:[]};}
+function makeTeam(i){let ov=Math.round(rand(57,82));return{id:"T"+i,name:teamNames[i],ov,budget:moneyRound(rand(5,11)*1e6),reputation:Math.round(rand(40,85)),car:parts.map(p=>({id:p.id,quality:"Standart",condition:100,used:0,seasonLimit:100})),drivers:[],navigator:null,tire:"medium",points:0,seasonPoints:0,wins:0,podiums:0,starts:0,value:moneyRound(rand(8,18)*1e6),history:[],seasonWins:0,seasonPodiums:0,championships:0,damage:0};}
+function createGame(){let drivers=Array.from({length:100},(_,i)=>makeDriver(i)),teams=Array.from({length:10},(_,i)=>makeTeam(i)),navigators=Array.from({length:30},(_,i)=>makeNavigator(i));teams.forEach((t,i)=>drivers.slice(i*2,i*2+2).forEach(d=>{d.team=t.id;d.contract=2;t.drivers.push(d.id)}));teams.forEach((t,i)=>{let n=navigators[i];n.team=t.id;t.navigator=n.id});return{version:3,started:false,season:1,race:1,calendar:8,playerTeam:null,teams,drivers,navigators,cash:0,points:0,transfersUsed:0,navigatorChanges:0,rules:{name:"Dengeli teknik kurallar",wear:1,performance:1,description:"Standart teknik kurallar."},logs:[],news:[],history:[],rulesHistory:[],lastRace:null,totalRaces:0,seasonGoal:5,seasonStartBudget:0,service:null};}
+function team(){return game.teams.find(t=>t.id===game.playerTeam)}function driver(id){return game.drivers.find(d=>d.id===id)}function navigator(id){return game.navigators.find(n=>n.id===id)}function getTeam(id){return game.teams.find(t=>t.id===id)}function log(s){game.logs.unshift(s);game.logs=game.logs.slice(0,60)}function news(s){game.news.unshift(s);game.news=game.news.slice(0,30)}
+function carRating(t){return Math.round(t.car.reduce((s,p)=>s+parts.find(x=>x.id===p.id).base*(qualities.find(q=>q.name===p.quality)||qualities[1]).performance*p.condition/100,0)/t.car.length)}
+function teamOverall(t){let ds=t.drivers.map(driver).filter(Boolean),avg=ds.length?ds.reduce((s,d)=>s+d.ov,0)/ds.length:35,n=navigator(t.navigator);return Math.round(avg*.48+carRating(t)*.30+t.reputation*.12+(n?n.ov:40)*.10)}
+function save(){try{localStorage.setItem("rallyManagerTR_v5",JSON.stringify(game))}catch(e){}}
+function load(){try{let x=JSON.parse(localStorage.getItem("rallyManagerTR_v5"));if(!x||!x.teams||!x.drivers)return false;game=x;
+ const baseBudget=Number(game.seasonStartBudget||game.teams.find(t=>t.id===game.playerTeam)?.budget||game.cash||0);
+ const cashCeiling=Math.max(7000000,baseBudget*1.5);
+ if(Number(game.cash||0)>cashCeiling){
+  game.cash=cashCeiling;
+  game.economyAdjusted=true;
+  game.news=game.news||[];
+  game.news.unshift("Ekonomi dengelendi: önceki sürümdeki pasif sezon gelirleri nedeniyle oluşan aşırı nakit düzeltildi.");
+ }
+ game.navigators=game.navigators||Array.from({length:30},(_,i)=>makeNavigator(i));game.rulesHistory=game.rulesHistory||[];game.teams.forEach(t=>{t.damage=t.damage||0;t.navigator=t.navigator||null;t.tire=t.tire||"medium";t.car.forEach(p=>{p.used=p.used||0;p.seasonLimit=p.seasonLimit||100})});return true}catch(e){return false}}
+function init(){if(!load())game=createGame();$("teamSelect").innerHTML=game.teams.map(t=>`<option value="${t.id}">${t.name} · OV ${t.ov} · ${fmt(t.budget)}</option>`).join("");updateStartDrivers();if(game.started){$("setup").style.display="none";$("dashboard").style.display="block"}document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));render()}
+function updateStartDrivers(){let a=game.drivers.filter(d=>!d.retired).sort((x,y)=>y.ov-x.ov);let h=a.map(d=>`<option value="${d.id}">${d.name} · OV ${d.ov} · ${d.age} yaş</option>`).join("");$("driverOne").innerHTML=h;$("driverTwo").innerHTML=h;if(a.length>1)$("driverTwo").selectedIndex=1}
+function startCareer(){if(game.started)return;let t=getTeam($("teamSelect").value),a=driver($("driverOne").value),b=driver($("driverTwo").value);if(!t||!a||!b||a.id===b.id)return alert("İki farklı sürücü seçmelisin.");[a,b].forEach(d=>{if(d.team){let old=getTeam(d.team);if(old)old.drivers=old.drivers.filter(x=>x!==d.id)}d.team=t.id;d.contract=2});t.drivers=[a.id,b.id];if($("teamName").value.trim())t.name=$("teamName").value.trim().slice(0,35);game.started=true;game.playerTeam=t.id;game.cash=t.budget;game.seasonStartBudget=game.cash;log("Kariyer başladı. "+a.name+" ve "+b.name+" kadroya katıldı.");news(t.name+" şampiyonluk hedefiyle kuruldu.");$("setup").style.display="none";$("dashboard").style.display="block";render();save()}
+function go(tab){activeTab=tab;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("active",s.id===tab));render()}
+function partCost(id,qname){let b=parts.find(x=>x.id===id),q=qualities.find(x=>x.name===qname);return Math.round(b.base*b.base*350*q.price)}
+function buyPart(id,qname){let t=team(),p=t.car.find(x=>x.id===id),cost=partCost(id,qname);if(game.cash<cost)return alert("Bütçe yetersiz: "+fmt(cost));if(!confirm(qname+" kalite "+parts.find(x=>x.id===id).name+" alınacak: "+fmt(cost)))return;game.cash-=cost;p.quality=qname;p.condition=100;p.used=0;p.seasonLimit=Math.round(100*qualities.find(x=>x.name===qname).durability);log(parts.find(x=>x.id===id).name+" yenilendi.");render();save()}
+function needsRepair(t){return t.car.filter(p=>p.condition<=0||p.used>=p.seasonLimit)}
+function wearParts(t,stress,tire){let tyre=tireTypes.find(x=>x.id===t.tire)||tireTypes[1];t.car.forEach(p=>{let q=qualities.find(x=>x.name===p.quality)||qualities[1],base=parts.find(x=>x.id===p.id),w=rand(6,11)*game.rules.wear*stress/q.durability*base.weight;if(p.id==="tires")w*=tyre.wear;p.condition=clamp(p.condition-w,0,100);p.used+=w});}
+function repairCost(p){return partCost(p.id,p.quality)}function payPrize(t,pos){let prize=prizeTable[pos]||50000;t.budget+=prize;if(t.id===game.playerTeam)game.cash+=prize;return prize}
+function paySalaries(){let t=team(),sum=t.drivers.map(driver).filter(Boolean).reduce((s,d)=>s+d.salary,0);game.cash-=sum;let n=navigator(t.navigator);if(n)game.cash-=n.salary;game.teams.filter(x=>x.id!==t.id).forEach(tm=>{tm.budget-=tm.drivers.map(driver).filter(Boolean).reduce((s,d)=>s+d.salary,0)});return sum+(n?n.salary:0)}
+function transferCost(d){return Math.round(d.price*(1+Math.max(0,d.ov-70)*.01))}
+function transferSwap(){let t=team(),out=driver($("outgoingDriver").value),inc=driver($("incomingDriver").value);if(game.transfersUsed>=1)return alert("Bu sezon transfer hakkını kullandın.");if(!out||!inc||out.id===inc.id||out.team!==t.id)return alert("Geçerli sürücüler seç.");let fee=transferCost(inc),release=Math.round(out.price*.3),net=fee-release;if(game.cash<net)return alert("Net transfer bedeli için bütçe yetersiz: "+fmt(net));if(!confirm(out.name+" ayrılacak, "+inc.name+" katılacak. Net bedel "+fmt(net)+". Onaylıyor musun?"))return;t.drivers=t.drivers.filter(x=>x!==out.id);out.team=null;out.contract=0;if(inc.team){let old=getTeam(inc.team);if(old){old.drivers=old.drivers.filter(x=>x!==inc.id);old.budget+=Math.round(fee*.65)}}inc.team=t.id;inc.contract=2;t.drivers.push(inc.id);game.cash-=net;game.transfersUsed++;log("Transfer: "+inc.name+" takıma katıldı.");news(inc.name+" "+t.name+" takımına transfer oldu.");aiManage();render();save()}
+function changeNavigator(){let t=team(),n=navigator($("navSelect").value);if(game.navigatorChanges>=1)return alert("Bu sezon navigatör değişim hakkı kullanıldı.");if(!n||n.team===t.id)return alert("Farklı bir navigatör seç.");let fee=Math.round(n.ov*n.ov*650);if(game.cash<fee)return alert("Bütçe yetersiz: "+fmt(fee));if(!confirm(n.name+" navigatör olarak imzalanacak. Bedel "+fmt(fee)))return;let old=navigator(t.navigator);if(old)old.team=null;if(n.team){let ot=game.teams.find(x=>x.navigator===n.id);if(ot)ot.navigator=null}n.team=t.id;t.navigator=n.id;game.cash-=fee;game.navigatorChanges++;log(n.name+" navigatör olarak imzalandı.");render();save()}
+function aiAdvice(){let t=team(),a=[];let weak=[...t.car].sort((x,y)=>x.condition-y.condition)[0];if(weak.condition<35)a.push(parts.find(x=>x.id===weak.id).name+" kritik seviyede.");if(needsRepair(t).length)a.push("Yarış öncesi teknik engelleri kaldırmalısın.");if(game.cash<500000)a.push("Nakit rezervi kritik.");let n=navigator(t.navigator);if(n&&n.ov<65)a.push("Navigatör performansı etap zamanını olumsuz etkileyebilir.");if(!a.length)a.push("Araç ve ekip dengeli. Lastik seçimini hava tahminine göre yap.");return a.join("<br><br>")}
+function aiManage(){game.teams.filter(t=>t.id!==game.playerTeam).forEach(t=>{let ds=t.drivers.map(driver).filter(Boolean);if(ds.length<2){let f=game.drivers.filter(d=>!d.team&&!d.retired).sort((a,b)=>b.ov-a.ov)[0];if(f&&t.budget>f.price){f.team=t.id;f.contract=2;t.drivers.push(f.id);t.budget-=f.price}}t.car.forEach(p=>{if((p.condition<25||p.used>=p.seasonLimit)&&t.budget>repairCost(p)){t.budget-=repairCost(p);p.condition=100;p.used=0}});ds=t.drivers.map(driver).filter(Boolean);if(ds.length===2&&Math.random()<.13){let worst=[...ds].sort((a,b)=>a.ov-b.ov)[0],cand=game.drivers.filter(d=>!d.team&&!d.retired&&d.ov>worst.ov+7).sort((a,b)=>b.ov-a.ov)[0];if(cand&&t.budget>cand.price*1.2){t.drivers=t.drivers.filter(x=>x!==worst.id);worst.team=null;cand.team=t.id;cand.contract=2;t.drivers.push(cand.id);t.budget-=cand.price}}})}
+function setRaceStrategy(key,value){let t=team();t[key]=value;save();renderRace()}
+function stagePerformance(t,weather,stage){let ds=t.drivers.map(driver).filter(Boolean),avg=ds.length?ds.reduce((s,d)=>s+d.ov,0)/ds.length:35,cons=ds.length?ds.reduce((s,d)=>s+d.consistency,0)/ds.length:50,nav=navigator(t.navigator),tyre=tireTypes.find(x=>x.id===t.tire)||tireTypes[1];let grip=tyre.grip*(weather.wet?tyre.wet:1);let surface=stage.surface==="Asfalt"?(t.car.find(p=>p.id==="suspension").condition*.01):(t.car.find(p=>p.id==="tires").condition*.01);return(avg*.52+carRating(t)*.28+t.reputation*.08+(nav?nav.ov*.12:4)+((cons-70)*.05)+surface)*grip}
+function openService(){let t=team();game.service={time:45,used:false};render()}
+function serviceAction(kind,id){let t=team(),s=game.service;if(!s)return;if(kind==="repair"){let p=t.car.find(x=>x.id===id),cost=Math.round(repairCost(p)*(.35+Math.max(0,100-p.condition)/150));let mins=Math.max(8,Math.round((100-p.condition)*.35));if(s.time<mins)return alert("Servis süresi yetmiyor.");if(game.cash<cost)return alert("Onarım bütçesi yetersiz.");game.cash-=cost;s.time-=mins;p.condition=100;p.used=0;t.damage=0;log(parts.find(x=>x.id===id).name+" servis alanında onarıldı.");}
+if(kind==="setup"){if(s.time<10)return alert("Servis süresi yetersiz.");s.time-=10;t.reputation=clamp(t.reputation+1,1,99);log("Araç ayarı yapıldı; ekip motivasyonu yükseldi.")}render();save()}
+function runRace(){let t=team();if(game.race>game.calendar)return;if(needsRepair(t).length)return alert("Önce servis alanında parçaları onarmalı veya yenilemelisin.");if(t.drivers.length!==2)return alert("İki sürücü gerekli.");let stage=stages[(game.race-1)%game.calendar],weather=pick(weatherTypes),tyre=tireTypes.find(x=>x.id=t.tire)||tireTypes[1];if(weather.wet&&t.tire!=="rain"&&t.tire!=="medium"){}let results=[];
+game.teams.forEach(tm=>{if(tm.drivers.length!==2)return;let base=stagePerformance(tm,weather,stage),ds=tm.drivers.map(driver).filter(Boolean),nav=navigator(tm.navigator),risk=ds.reduce((s,d)=>s+d.aggression,0)/2,cons=ds.reduce((s,d)=>s+d.consistency,0)/2;let pace=t.pace||"balanced",riskMode=t.riskMode||"normal";let paceFactor=pace==="push"?1.045:pace==="safe"?.965:1;let riskFactor=riskMode==="high"?1.25:riskMode==="low"?.72:1;let score=base*rand(.96,1.04)*weather.factor*game.rules.performance/stage.difficulty*paceFactor+(cons-70)*.06+rand(-4,4)+(nav?(nav.focus-70)*.035:0);let incident=null,errChance=(.025+risk/100*.045+(nav?Math.max(0,70-nav.focus)*.0015:.04))*riskFactor*(pace==="push"?1.2:pace==="safe"?.75:1);if(Math.random()<errChance){incident=pick(["Hatalı fren noktası","Yanlış not / tempo kaybı","Küçük kaza","Mekanik aksaklık"]);score-=rand(3,12);tm.damage+=rand(8,22)}results.push({team:tm,drivers:ds,score,incident,nav})});
+results.sort((a,b)=>b.score-a.score);let pi=results.findIndex(r=>r.team.id===game.playerTeam),pos=pi+1;
+results.forEach((r,i)=>{let pts=pointsTable[i]||0;r.team.points+=pts;r.team.seasonPoints+=pts;r.team.starts++;if(i===0){r.team.wins++;r.team.seasonWins++}if(i<3){r.team.podiums++;r.team.seasonPodiums++}r.drivers.forEach(d=>{d.starts++;d.careerPoints+=pts/2;if(i===0)d.wins++;if(i<3)d.podiums++;d.ov=clamp(Math.round(d.ov+rand(-.3,.7)+(d.potential-d.ov)*.02+(i<3?.3:i>6?-.2:0)),35,99);d.experience+=.25});if(r.nav){if(i<3)r.nav.wins++;r.nav.history.push({season:game.season,race:game.race,position:i+1})}payPrize(r.team,i);wearParts(r.team,stage.difficulty+(r.incident?1.2:0),r.team.tire)});
+let op=results[pi],stageSeconds=stage.base*60*(1+(100-op.score)*.002)+rand(-18,18);let penalty=op.incident?rand(8,35):0;stageSeconds+=penalty;let mm=Math.floor(stageSeconds/60),ss=(stageSeconds%60).toFixed(2).padStart(5,"0");let duration=String(mm).padStart(2,"0")+":"+ss;
+let expense=180000+Math.round(rand(50000,130000));game.cash-=expense;let salary=paySalaries();game.points+=pointsTable[pi]||0;game.totalRaces++;let n=navigator(t.navigator);if(n&&op.incident&&op.incident.includes("not"))n.errors++;
+game.lastRace={name:stage.name,surface:stage.surface,weather:weather.name,position:pos,time:duration,penalty:penalty.toFixed(1),incident:op.incident,tyre:tyre.name,results:results.map((r,i)=>({team:r.team.name,time:(stage.base*60*(1+(100-r.score)*.002)+rand(-8,8)).toFixed(1),points:pointsTable[i]||0,incident:r.incident}))};
+op.drivers.forEach(d=>d.history.push({season:game.season,race:game.race,position:pos,points:pointsTable[pi]||0,time:duration}));log(stage.name+" tamamlandı. Derece: "+pos+". Etap zamanı: "+duration+".");news(stage.name+" etabında "+results[0].team.name+" en hızlı takım oldu.");game.race++;game.service=null;aiManage();if(game.race>game.calendar)finishSeason();render();alert(stage.name+" tamamlandı!\\nEtap zamanı: "+duration+"\\nSıralaman: "+pos+".\\nLastik: "+tyre.name+"\\n"+(op.incident?"Olay: "+op.incident:"Temiz etap")+"\\nYarış gideri ve maaşlar: "+fmt(expense+salary));save()}
+function skipRace(){if(!confirm("Bu etabı pas geçeceksin. Puan alamaz ve itibar kaybedebilirsin. Devam?"))return;let t=team();game.cash-=80000;t.reputation=clamp(t.reputation-2,1,99);log(stages[(game.race-1)%8].name+" pas geçildi.");game.race++;game.service=null;if(game.race>game.calendar)finishSeason();render();save()}
+function finishSeasonCore(){let sorted=[...game.teams].sort((a,b)=>b.seasonPoints-a.seasonPoints),champ=sorted[0],old=game.season,rank=sorted.findIndex(t=>t.id===game.playerTeam)+1;sorted.forEach((t,i)=>{t.history.push({season:old,position:i+1,points:t.seasonPoints,wins:t.seasonWins,podiums:t.seasonPodiums});if(i===0)t.championships++});game.drivers.forEach(d=>{d.seasons++;d.history.push({season:old,ov:d.ov,team:d.team?getTeam(d.team)?.name||"Serbest":"Serbest",wins:d.wins,points:d.careerPoints});if(d.age<29)d.ov=clamp(d.ov+Math.round(rand(0,2)),35,99);else if(d.age>34)d.ov=clamp(d.ov-Math.round(rand(0,2)),35,99);d.age++;if(d.contract>0)d.contract--;if(d.age>=42&&Math.random()<.45){d.retired=true;if(d.team){let tm=getTeam(d.team);tm.drivers=tm.drivers.filter(x=>x!==d.id)}d.team=null;news(d.name+" emekli oldu.")}d.price=moneyRound(d.ov*d.ov*110+rand(1e5,5e5));d.salary=moneyRound(d.ov*d.ov*12+rand(3e4,9e4))});
+game.history.push({season:old,champion:champ.name,playerRank:rank,playerPoints:team().seasonPoints});news("Sezon "+old+" şampiyonu: "+champ.name);
+if(champ.id===game.playerTeam)team().reputation=clamp(team().reputation+8,1,99);else team().reputation=clamp(team().reputation-1,1,99);
+if(rank<=game.seasonGoal){let bonus=600000+(6-rank)*150000;game.cash+=bonus;news("Sezon hedefi bonusu: "+fmt(bonus))}else team().reputation=clamp(team().reputation-3,1,99);
+game.drivers.filter(d=>d.retired).forEach(d=>{let idx=game.drivers.indexOf(d),rookie=makeDriver(idx+2000+old*100);rookie.id="R"+old+"_"+idx;game.drivers[idx]=rookie});
+game.season++;game.race=1;game.transfersUsed=0;game.navigatorChanges=0;
+game.teams.forEach(t=>{t.seasonPoints=0;t.seasonWins=0;t.seasonPodiums=0;t.seasonDriverPoints=0;t.car.forEach(p=>{p.used=0;p.seasonLimit=Math.round(100*qualities.find(q=>q.name===p.quality).durability)})});
+game.drivers.forEach(d=>{d.seasonPoints=0;if(d.team&&d.contract<=0){let tm=getTeam(d.team);if(tm)tm.drivers=tm.drivers.filter(x=>x!==d.id);d.team=null;news(d.name+" serbest kaldı.")}});
+aiManage();if(old%3===0){game.rules=pick(ruleSets);game.rulesHistory.push({afterSeason:old,...game.rules});news("Yeni teknik yönetmelik: "+game.rules.name)}
+let sponsor=Math.round(team().reputation*12000+teamOverall(team())*8000);game.cash+=sponsor;game.lastSeasonIncome=sponsor;game.seasonGoal=clamp(rank+1,2,8);log("Sezon "+old+" tamamlandı. "+rank+". sıra.");render();save()}
+function render(){if(!game)return;if(game.started){let t=team();$("money").textContent=fmt(game.cash);$("season").textContent=game.season+" / "+game.race;$("teamov").textContent=teamOverall(t);$("points").textContent=game.points;let st=stages[(game.race-1)%8];$("nextRace").innerHTML=`<b>${st.name}</b><p>Sezon ${game.season} · Etap ${game.race}/${game.calendar} · ${st.surface}</p><span class="tag">${game.rules.name}</span>`;$("aiAdvice").innerHTML=aiAdvice();let b=needsRepair(t);$("alerts").innerHTML=b.length?`<span class="red">Servis gerekli: ${b.map(p=>parts.find(x=>x.id===p.id).name).join(", ")}</span>`:"<span class='green'>Araç yarışa hazır.</span>";$("news").innerHTML=game.news.slice(0,5).map(x=>`<div class="log">${x}</div>`).join("")||"Henüz gelişme yok.";$("seasonGoal").innerHTML=`Hedef: Sezonu ilk ${game.seasonGoal} takım arasında tamamla.`}renderTeam();renderCar();renderMarket();renderRace();renderLeague();renderHistory()}
+function renderTeam(){if(!game.started)return;let t=team(),ds=t.drivers.map(driver).filter(Boolean),n=navigator(t.navigator);$("teamPage").innerHTML=`<div class="panel"><div class="row"><h3>${t.name}</h3><span class="tag">OV ${teamOverall(t)}</span></div><div class="grid3"><div><small class="muted">Bütçe</small><h3>${fmt(game.cash)}</h3></div><div><small class="muted">İtibar</small><h3>${t.reputation}</h3></div><div><small class="muted">Takım değeri</small><h3>${fmt(t.value)}</h3></div></div><div class="statline"><span>Galibiyet / podyum</span><b>${t.wins} / ${t.podiums}</b></div><div class="statline"><span>Şampiyonluk</span><b>${t.championships}</b></div><div class="statline"><span>Toplam start</span><b>${t.starts}</b></div></div><div class="panel" style="margin-top:10px"><h3>Sürücü kadrosu</h3>${ds.map(d=>`<div class="card" style="margin:8px 0"><div class="driver"><b>${d.name}</b><span class="gold">OV ${d.ov}</span></div><p>Yaş ${d.age} · Potansiyel ${d.potential} · Tecrübe ${d.experience.toFixed(1)}</p><div class="statline"><span>Sözleşme</span><b>${d.contract} sezon</b></div><div class="statline"><span>Maaş / yarış</span><b>${fmt(d.salary)}</b></div><div class="statline"><span>Galibiyet / podyum</span><b>${d.wins} / ${d.podiums}</b></div></div>`).join("")}</div><div class="panel" style="margin-top:10px"><h3>Navigatör</h3>${n?`<b>${n.name}</b> · OV ${n.ov}<div class="statline"><span>Odaklanma</span><b>${n.focus}/100</b></div><div class="statline"><span>Tecrübe</span><b>${n.experience} yıl</b></div><div class="statline"><span>Maaş / yarış</span><b>${fmt(n.salary)}</b></div>`:"Navigatör yok."}<p>Navigatör; tempo notları, hata riski ve etap süresini etkiler.</p></div>`}
+function renderCar(){if(!game.started)return;let t=team();$("carPage").innerHTML=`<div class="panel"><div class="row"><b>Araç OVERALL</b><strong class="gold">${carRating(t)}</strong></div><p>Parçalar yıpranır. Hasarlı veya kullanım sınırı dolmuş parçalar servis alanında onarılmalıdır.</p><label>Yarış lastiği</label><select onchange="setTire(this.value)">${tireTypes.map(x=>`<option value="${x.id}" ${t.tire===x.id?"selected":""}>${x.name} · Tutuş ${x.grip} · Dayanıklılık ${x.wear}</option>`).join("")}</select><p>Yağmur lastiği ıslak zeminde avantaj sağlar. Yumuşak lastik hızlı ancak çabuk aşınır; sert lastik dayanıklıdır.</p></div>${t.car.map(p=>{let base=parts.find(x=>x.id===p.id),used=clamp(p.used/p.seasonLimit*100,0,100);return `<div class="panel" style="margin-top:9px"><div class="row"><b>${base.name}</b><span class="tag">${p.quality}</span></div><div class="row"><small class="muted">Dayanıklılık</small><b class="${p.condition<30?'red':'green'}">${Math.round(p.condition)}%</b></div><div class="bar"><i style="width:${p.condition}%;background:${p.condition<30?'var(--red)':'var(--green)'}"></i></div><div class="statline"><span>Sezonluk kullanım</span><b>${Math.round(p.used)} / ${p.seasonLimit}</b></div><div class="bar"><i style="width:${used}%;background:var(--gold)"></i></div><p>Yeni parça fiyatı: ${fmt(repairCost(p))}</p><div class="grid3">${qualities.map(q=>`<button class="small" onclick="buyPart('${p.id}','${q.name}')">${q.name}<br>${fmt(partCost(p.id,q.name))}</button>`).join("")}</div></div>`}).join("")}`}
+function setTire(v){team().tire=v;log("Lastik tercihi: "+tireTypes.find(x=>x.id===v).name);save()}
+function renderMarket(){if(!game.started)return;let t=team(),own=t.drivers.map(driver).filter(Boolean),incoming=game.drivers.filter(d=>d.team!==t.id&&!d.retired).sort((a,b)=>b.ov-a.ov),navs=game.navigators.filter(n=>n.team!==t.id).sort((a,b)=>b.ov-a.ov);$("marketPage").innerHTML=`<div class="panel"><h3>Sürücü transferi</h3><p>Sezon içinde bir sürücü değişikliği yapabilirsin.</p><label>Gönderilecek sürücü</label><select id="outgoingDriver">${own.map(d=>`<option value="${d.id}">${d.name} · ${d.ov} OV</option>`).join("")}</select><label>Alınacak sürücü</label><select id="incomingDriver">${incoming.map(d=>`<option value="${d.id}">${d.name} · ${d.ov} OV · ${fmt(transferCost(d))}</option>`).join("")}</select><button class="primary" style="width:100%" onclick="transferSwap()" ${game.transfersUsed?"disabled":""}>TRANSFERİ TAMAMLA (${game.transfersUsed}/1)</button><hr><h3>Navigatör pazarı</h3><p>Sezon başına bir navigatör değişikliği. İyi odaklanma ve tecrübe, etap hatalarını azaltır.</p><label>Yeni navigatör</label><select id="navSelect">${navs.map(n=>`<option value="${n.id}">${n.name} · OV ${n.ov} · Odak ${n.focus} · ${fmt(n.ov*n.ov*650)}</option>`).join("")}</select><button class="success" style="width:100%" onclick="changeNavigator()" ${game.navigatorChanges?"disabled":""}>NAVİGATÖRÜ İMZALA (${game.navigatorChanges}/1)</button></div><h3 style="margin-top:14px">Sürücü havuzu</h3>${incoming.slice(0,24).map(d=>`<div class="card" style="margin:7px 0"><div class="driver"><b>${d.name}</b><b class="gold">${d.ov} OV</b></div><p>${d.team?getTeam(d.team)?.name:"Serbest"} · ${d.age} yaş · Potansiyel ${d.potential} · Değer ${fmt(transferCost(d))}</p></div>`).join("")}`}
+function renderRace(){if(!game.started)return;let t=team(),blocked=needsRepair(t),stage=stages[(game.race-1)%8],n=navigator(t.navigator);let service=game.service;$("racePage").innerHTML=`<div class="panel"><span class="tag">SEZON ${game.season} · ETAP ${game.race}/${game.calendar}</span><h3 style="margin-top:10px">${stage.name}</h3><p>${stage.surface} · Etap uzunluğu simülasyonu ${stage.base} dakika baz zaman · Zorluk ${stage.difficulty.toFixed(2)}</p><div class="statline"><span>Takım OVERALL</span><b>${teamOverall(t)}</b></div><div class="statline"><span>Araç OVERALL</span><b>${carRating(t)}</b></div><div class="statline"><span>Navigatör</span><b>${n?n.name+" · OV "+n.ov:"Yok"}</b></div><div class="statline"><span>Lastik</span><b>${tireTypes.find(x=>x.id===t.tire).name}</b></div><label>Etap temposu</label><select onchange="setRaceStrategy('pace',this.value)"><option value="safe" ${(t.pace||"balanced")==="safe"?"selected":""}>Temkinli · düşük risk, yavaş tempo</option><option value="balanced" ${(t.pace||"balanced")==="balanced"?"selected":""}>Dengeli · standart tempo</option><option value="push" ${(t.pace||"balanced")==="push"?"selected":""}>Saldırgan · hızlı tempo, yüksek risk</option></select><label>Sürüş riski</label><select onchange="setRaceStrategy('riskMode',this.value)"><option value="low" ${(t.riskMode||"normal")==="low"?"selected":""}>Düşük risk</option><option value="normal" ${(t.riskMode||"normal")==="normal"?"selected":""}>Normal</option><option value="high" ${(t.riskMode||"normal")==="high"?"selected":""}>Yüksek risk</option></select>${blocked.length?`<div class="notice red">Yarış engeli: ${blocked.map(p=>parts.find(x=>x.id===p.id).name).join(", ")} onarılmalı.</div>`:`<div class="notice green">Araç start almaya hazır. Yarıştan önce servis alanını kullanabilirsin.</div>`}<button class="warning" style="width:100%" onclick="openService()">SERVİS ALANINA GİR</button><button class="primary" style="width:100%;margin-top:8px" onclick="runRace()" ${blocked.length?"disabled":""}>ETABI BAŞLAT</button><button class="small danger" style="width:100%;margin-top:8px" onclick="skipRace()">ETABI PAS GEÇ</button></div>${service?`<div class="panel" style="margin-top:10px"><h3>Servis alanı</h3><div class="notice">Kalan servis süresi: <b>${service.time} dakika</b>. Her onarım zaman ve bütçe tüketir.</div>${t.car.map(p=>`<div class="card" style="margin:7px 0"><div class="row"><b>${parts.find(x=>x.id===p.id).name}</b><b>${Math.round(p.condition)}%</b></div><p>Onarım tahmini: ${fmt(Math.round(repairCost(p)*(.35+Math.max(0,100-p.condition)/150)))}</p><button class="small success" onclick="serviceAction('repair','${p.id}')">Onar</button></div>`).join("")}<button class="small" onclick="serviceAction('setup')">Araç ayarı yap (10 dk)</button><button class="small" onclick="game.service=null;render()">Servisi kapat</button></div>`:""}${game.lastRace?`<div class="panel" style="margin-top:10px"><h3>Son etap: ${game.lastRace.name}</h3><p>${game.lastRace.weather} · ${game.lastRace.tyre} lastik · Derecen ${game.lastRace.position}. · Zaman ${game.lastRace.time}</p>${game.lastRace.incident?`<p class="red">${game.lastRace.incident} · Ceza ${game.lastRace.penalty} sn</p>`:""}${game.lastRace.results.map((r,i)=>`<div class="row log"><span>${i+1}. ${r.team} ${r.incident?"· "+r.incident:""}</span><b>${r.time} sn</b></div>`).join("")}</div>`:""}<div class="panel" style="margin-top:10px"><h3>Yarış içi kararlar</h3><p>Lastik seçimi araç ekranından yapılır. Hava, zemin, lastik aşınması, navigatör odağı ve sürücü agresifliği etap zamanını ve hata olasılığını etkiler. Yarış simülasyonu etap başına tek karar üzerinden çalışır.</p></div>`}
+function renderLeague(){if(!game.started)return;let sorted=[...game.teams].sort((a,b)=>b.seasonPoints-a.seasonPoints);$("leaguePage").innerHTML=`<div class="panel"><h3>Takımlar şampiyonası · Sezon ${game.season}</h3><div class="tablewrap"><table><thead><tr><th>#</th><th>Takım</th><th>OV</th><th>Puan</th><th>Galibiyet</th><th>Podyum</th></tr></thead><tbody>${sorted.map((t,i)=>`<tr><td>${i+1}</td><td>${t.name}${t.id===game.playerTeam?" ★":""}</td><td>${teamOverall(t)}</td><td><b>${t.seasonPoints}</b></td><td>${t.seasonWins}</td><td>${t.seasonPodiums}</td></tr>`).join("")}</tbody></table></div></div><div class="panel" style="margin-top:10px"><h3>Yönetmelik</h3><b>${game.rules.name}</b><p>${game.rules.description}</p><p>Her üç sezonun sonunda yeni teknik yönetmelik yürürlüğe girer.</p>${game.rulesHistory.map(r=>`<div class="log">Sezon ${r.afterSeason} sonrası · ${r.name}</div>`).join("")}</div><div class="panel" style="margin-top:10px"><h3>Şampiyonluk geçmişi</h3>${game.history.slice().reverse().map(h=>`<div class="log">Sezon ${h.season} · Şampiyon ${h.champion} · Senin sıran ${h.playerRank}.</div>`).join("")||"<p>Henüz tamamlanmış sezon yok.</p>"}</div>`}
+function renderHistory(){
+ if(!game.started)return;
+ const t=team();
+ const teams=game.teams.slice().sort((a,b)=>
+  (Number(b.championships||0)-Number(a.championships||0))||
+  (Number(b.wins||0)-Number(a.wins||0))||
+  (Number(b.podiums||0)-Number(a.podiums||0))||
+  (Number(b.points||0)-Number(a.points||0))||
+  (Number(b.starts||0)-Number(a.starts||0))
+ );
+ const drivers=game.drivers.filter(d=>Number(d.starts||0)>=1).slice().sort((a,b)=>
+  (Number(b.wins||0)-Number(a.wins||0))||
+  (Number(b.podiums||0)-Number(a.podiums||0))||
+  (Number(b.careerPoints||b.points||0)-Number(a.careerPoints||a.points||0))||
+  (Number(b.ov||0)-Number(a.ov||0))
+ );
+ $("historyPage").innerHTML=`
+ <div class="panel"><h3>${t.name} · Takım geçmişi</h3>
+ <p>Şampiyonluk ${t.championships||0} · Galibiyet ${t.wins||0} · Podyum ${t.podiums||0} · Start ${t.starts||0}</p>
+ ${t.history.slice().reverse().map(h=>`<div class="log">Sezon ${h.season} · ${h.position}. sıra · ${h.points} puan · ${h.wins} galibiyet · ${h.podiums||0} podyum</div>`).join("")||"<p>Henüz tamamlanmış sezon yok.</p>"}</div>
+ <div class="panel" style="margin-top:10px"><h3>Takımlar kariyer arşivi · En başarılıdan en az başarılıya</h3>
+ <div class="tablewrap"><table><thead><tr><th>#</th><th>Takım</th><th>Şamp.</th><th>Galibiyet</th><th>Podyum</th><th>Start</th><th>Kariyer puanı</th></tr></thead><tbody>
+ ${teams.map((x,i)=>`<tr><td>${i+1}</td><td>${x.name}${x.id===game.playerTeam?" ★":""}</td><td>${x.championships||0}</td><td>${x.wins||0}</td><td>${x.podiums||0}</td><td>${x.starts||0}</td><td>${x.points||0}</td></tr>`).join("")}
+ </tbody></table></div></div>
+ <div class="panel" style="margin-top:10px"><h3>Sürücü kariyer arşivi · En başarılıdan en az başarılıya</h3>
+ <p>Yalnızca en az bir yarış startı bulunan sürücüler gösterilir.</p>
+ <div class="tablewrap"><table><thead><tr><th>#</th><th>Sürücü</th><th>Takım</th><th>Yaş</th><th>OV</th><th>Galibiyet</th><th>Podyum</th><th>Start</th><th>Puan</th></tr></thead><tbody>
+ ${drivers.map((d,i)=>`<tr><td>${i+1}</td><td>${d.name}</td><td>${d.team?getTeam(d.team)?.name||"Serbest":"Serbest"}</td><td>${d.age}</td><td>${d.ov}</td><td>${d.wins||0}</td><td>${d.podiums||0}</td><td>${d.starts||0}</td><td>${d.careerPoints||d.points||0}</td></tr>`).join("")||`<tr><td colspan="9">Henüz yarışa çıkmış sürücü bulunmuyor.</td></tr>`}
+ </tbody></table></div></div>
+ <div class="panel" style="margin-top:10px"><h3>Navigatör arşivi</h3>
+ ${game.navigators.slice().sort((a,b)=>(b.wins||0)-(a.wins||0)||(b.ov||0)-(a.ov||0)).map(n=>`<div class="log">${n.name} · OV ${n.ov} · Etap galibiyeti ${n.wins||0} · Hata ${n.errors||0}</div>`).join("")}</div>
+ <div class="panel" style="margin-top:10px"><h3>Finans ve oyun yönetimi</h3><p>Yeni kariyer başlatmak mevcut kariyerini siler.</p><button class="danger" onclick="resetGame()">Yeni kariyer başlat</button></div>`;
+}
+function resetGame(){if(!confirm("Mevcut kariyer silinecek. Emin misin?"))return;localStorage.removeItem("rallyManagerTR_v5");game=createGame();$("setup").style.display="block";$("dashboard").style.display="none";$("teamSelect").innerHTML=game.teams.map(t=>`<option value="${t.id}">${t.name} · OV ${t.ov} · ${fmt(t.budget)}</option>`).join("");updateStartDrivers();go("home");render();save()}
+
+/* =====================================================
+   V4 PATCH: SPONSORLAR, FINANS, AYRI SÜRÜCÜ SONUÇLARI,
+   DOĞRU PUANLAMA VE 10 SANİYELİK YARIŞ YAYINI
+===================================================== */
+const DRIVER_POINTS=[25,20,18,16,14,12,10,7,4,1];
+const sponsorCatalog=[
+ {id:"anatolia",name:"Anatolia Energy",type:"Ana sponsor",base:210000,bonus:180000,mult:1.18},
+ {id:"turbo",name:"TurboMax",type:"Teknik sponsor",base:155000,bonus:135000,mult:1.08},
+ {id:"petrol",name:"PetrolX",type:"Yakıt sponsoru",base:175000,bonus:150000,mult:1.12},
+ {id:"bank",name:"Marmara Finans",type:"Finans sponsoru",base:130000,bonus:110000,mult:.98},
+ {id:"tyre",name:"GripTire",type:"Lastik sponsoru",base:145000,bonus:160000,mult:1.04},
+ {id:"tech",name:"TeknoSport",type:"Teknoloji sponsoru",base:120000,bonus:125000,mult:1.02},
+ {id:"gear",name:"GearWorks",type:"Ekipman sponsoru",base:110000,bonus:100000,mult:.94},
+ {id:"travel",name:"Anadolu Tur",type:"Lojistik sponsoru",base:95000,bonus:90000,mult:.90},
+ {id:"media",name:"RaceMedia",type:"Medya sponsoru",base:105000,bonus:145000,mult:1.00}
+];
+function ensureFinance(){
+ game.finance=game.finance||{sponsorIncome:0,sponsorBonus:0,prizeIncome:0,raceCosts:0,salaries:0,repairs:0,transfers:0,other:0,history:[]};
+ for(const k of ["sponsorIncome","sponsorBonus","prizeIncome","raceCosts","salaries","repairs","transfers","other"])game.finance[k]=Number(game.finance[k]||0);
+ game.finance.history=game.finance.history||[];
+ game.teams.forEach(t=>{t.seasonPoints=Number(t.seasonPoints||0);t.points=Number(t.points||0);t.seasonWins=Number(t.seasonWins||0);t.seasonPodiums=Number(t.seasonPodiums||0);t.driverPoints=Number(t.driverPoints||0);t.seasonDriverPoints=Number(t.seasonDriverPoints||0)});
+ game.drivers.forEach(d=>{d.seasonPoints=Number(d.seasonPoints||0);d.points=Number(d.points||d.careerPoints||0)});
+}
+function lastPerformanceFactor(){
+ if(!game.lastRace)return 1;
+ const p=Number(game.lastRace.position||8);
+ return clamp(1.42-(p-1)*.085,.72,1.42);
+}
+function sponsorEventKey(){return game.season+"-"+game.race}
+function ensureSponsorOffers(){
+ ensureFinance();
+ if(game.sponsorEventKey===sponsorEventKey()&&Array.isArray(game.sponsorOffers)&&game.sponsorOffers.length)return;
+ const t=team(),ov=teamOverall(t),form=lastPerformanceFactor();
+ game.sponsorEventKey=sponsorEventKey();
+ game.sponsorOffers=sponsorCatalog.map((s,i)=>{
+  const variance=.91+(i%4)*.055;
+  const guaranteed=Math.round((s.base*(.62+ov/170)*form*variance)/1000)*1000;
+  const bonus=Math.round((s.bonus*(.55+ov/180)*form*s.mult)/1000)*1000;
+  return {...s,guaranteed,bonus,selected:false};
+ }).sort((a,b)=>b.guaranteed+b.bonus*.35-(a.guaranteed+a.bonus*.35));
+ game.selectedSponsors=[];
+}
+function selectedSponsorIds(){return Array.isArray(game.selectedSponsors)?game.selectedSponsors:[]}
+function setSponsorSlot(slot,id){
+ ensureSponsorOffers();let ids=selectedSponsorIds().slice();
+ if(ids.some((x,i)=>i!==slot&&x===id)){alert("Aynı sponsoru birden fazla seçemezsin.");renderRace();return}
+ ids[slot]=id;game.selectedSponsors=ids;save();renderRace();
+}
+function sponsorSelectionValue(){
+ ensureSponsorOffers();let ids=selectedSponsorIds();return ids.reduce((sum,id)=>{let s=game.sponsorOffers.find(x=>x.id===id);return sum+(s?s.guaranteed:0)},0)
+}
+function sponsorBonusPotential(){
+ ensureSponsorOffers();return selectedSponsorIds().reduce((sum,id)=>{let s=game.sponsorOffers.find(x=>x.id===id);return sum+(s?s.bonus:0)},0)
+}
+function sponsorPanelHTML(){
+ ensureSponsorOffers();let ids=selectedSponsorIds();
+ let options=game.sponsorOffers.map(s=>`<option value="${s.id}">${s.name} · ${fmt(s.guaranteed)} garanti + ${fmt(s.bonus)} başarı bonusu</option>`).join("");
+ let selects=[0,1,2].map(i=>`<label>${i+1}. sponsor</label><select onchange="setSponsorSlot(${i},this.value)"><option value="">Sponsor seç</option>${game.sponsorOffers.map(s=>`<option value="${s.id}" ${ids[i]===s.id?"selected":""}>${s.name} · ${fmt(s.guaranteed)} garanti / ${fmt(s.bonus)} bonus</option>`).join("")}</select>`).join("");
+ let chosen=ids.map(id=>game.sponsorOffers.find(s=>s.id===id)).filter(Boolean);
+ return `<div class="panel" style="margin-top:10px"><div class="row"><h3>Yarış öncesi sponsorluk anlaşmaları</h3><span class="tag">${chosen.length}/3 seçildi</span></div><p>Her etap öncesinde üç farklı sponsor seç. Garanti ödeme yarışa katılım onayında hesabına geçer. Başarı bonusu, kendi takımının en iyi sürücüsünün sıralamasına göre yarış sonunda ödenir. Teklifler takım OVERALL değeri ve son yarış sonucuna göre yenilenir.</p>${selects}<div class="statline"><span>Yarış öncesi garanti gelir</span><b class="green">${fmt(sponsorSelectionValue())}</b></div><div class="statline"><span>Olası toplam başarı bonusu</span><b class="gold">${fmt(sponsorBonusPotential())}</b></div><p class="smalltext">Teklif formu: takım OVERALL + son yarış derecesi + sponsorun performans katsayısı.</p></div>`;
+}
+function recordFinance(type,amount,label){ensureFinance();if(!Number.isFinite(amount))return;const expenseTypes=["raceCosts","salaries","repairs","transfers","other"];game.finance[type]=(game.finance[type]||0)+(expenseTypes.includes(type)?Math.abs(amount):amount);game.finance.history.unshift({season:game.season,race:game.race,type,amount:expenseTypes.includes(type)?-Math.abs(amount):amount,label});game.finance.history=game.finance.history.slice(0,80)}
+const _serviceActionV3=serviceAction;
+function serviceAction(kind,id){let before=game.cash;_serviceActionV3(kind,id);let delta=before-game.cash;if(delta>0){recordFinance("repairs",delta,kind==="repair"?"Servis onarımı":"Araç ayarı");renderFinance();save()}}
+const _buyPartV3=buyPart;
+function buyPart(id,qname){let before=game.cash;_buyPartV3(id,qname);let delta=before-game.cash;if(delta>0){recordFinance("repairs",delta,"Yeni parça satın alımı: "+(parts.find(x=>x.id===id)?.name||id));renderFinance();save()}}
+const _transferSwapV3=transferSwap;
+function transferSwap(){let before=game.cash;_transferSwapV3();let delta=before-game.cash;if(delta>0){recordFinance("transfers",delta,"Sürücü transfer bedeli");renderFinance();save()}}
+const _changeNavigatorV3=changeNavigator;
+function changeNavigator(){let before=game.cash;_changeNavigatorV3();let delta=before-game.cash;if(delta>0){recordFinance("transfers",delta,"Navigatör transfer bedeli");renderFinance();save()}}
+function renderFinance(){
+ if(!game.started)return;ensureFinance();let f=game.finance,t=team();
+ const income=f.sponsorIncome+f.sponsorBonus+f.prizeIncome,expenses=f.raceCosts+f.salaries+f.repairs+f.transfers+f.other;
+ $("financePage").innerHTML=`<div class="grid3"><div class="stat"><small>MEVCUT NAKİT</small><strong>${fmt(game.cash)}</strong></div><div class="stat"><small>TOPLAM GELİR</small><strong class="green">${fmt(income)}</strong></div><div class="stat"><small>TOPLAM GİDER</small><strong class="red">${fmt(expenses)}</strong></div></div><div class="panel" style="margin-top:10px"><h3>Gelir tablosu</h3><div class="statline"><span>Sponsor garanti ödemeleri</span><b class="green">${fmt(f.sponsorIncome)}</b></div><div class="statline"><span>Sponsor başarı bonusları</span><b class="green">${fmt(f.sponsorBonus)}</b></div><div class="statline"><span>Yarış ödülleri</span><b class="green">${fmt(f.prizeIncome)}</b></div><hr><h3>Gider tablosu</h3><div class="statline"><span>Yarış operasyon giderleri</span><b class="red">${fmt(f.raceCosts)}</b></div><div class="statline"><span>Sürücü ve navigatör maaşları</span><b class="red">${fmt(f.salaries)}</b></div><div class="statline"><span>Servis / onarım</span><b class="red">${fmt(f.repairs)}</b></div><div class="statline"><span>Transferler</span><b class="red">${fmt(f.transfers)}</b></div><div class="statline"><span>Diğer giderler</span><b class="red">${fmt(f.other)}</b></div><hr><div class="statline"><b>Net nakit akışı</b><b class="${income-expenses>=0?'green':'red'}">${fmt(income-expenses)}</b></div><p>Gelir ve giderler kariyer başlangıcından itibaren birikir. Sponsor garanti ödemeleri her etap öncesinde üç anlaşma seçildiğinde yapılır.</p></div><div class="panel" style="margin-top:10px"><h3>Son finans hareketleri</h3>${f.history.slice(0,18).map(x=>`<div class="log"><div class="row"><span>${x.label}</span><b class="${x.amount>=0?'green':'red'}">${x.amount>=0?'+':'−'}${fmt(Math.abs(x.amount))}</b></div><div class="smalltext">Sezon ${x.season} · Etap ${x.race}</div></div>`).join("")||"<p>Henüz finans hareketi yok.</p>"}</div>`;
+}
+function driverPerformance(tm,d,stage,weather){
+ const nav=navigator(tm.navigator),tyre=tireTypes.find(x=>x.id===tm.tire)||tireTypes[1];
+ const car=carRating(tm),pace=tm.id===game.playerTeam?(tm.pace||"balanced"):"balanced";
+ const paceBoost=pace==="push"?3.0:pace==="safe"?-2.2:0;
+ const surfaceFit=stage.surface==="Asfalt"?(tm.car.find(p=>p.id==="suspension")?.condition||70)*.018:(tm.car.find(p=>p.id==="tires")?.condition||70)*.018;
+ const grip=tyre.grip*(weather.wet?tyre.wet:1);
+ let rating=d.ov*.55+car*.27+(nav?nav.ov*.10:5)+tm.reputation*.08+(d.consistency-70)*.075+(d.experience-5)*.10+surfaceFit+paceBoost;
+ rating*=grip*weather.factor*game.rules.performance;
+ const aggression=tm.id===game.playerTeam?(tm.riskMode==="high"?1.25:tm.riskMode==="low"?.72:1):1;
+ const errorChance=clamp((.035+(100-d.consistency)*.0012+(nav?Math.max(0,70-nav.focus)*.0012:.025))*aggression*(pace==="push"?1.18:pace==="safe"?.78:1),.015,.25);
+ let incident=null,penalty=0;
+ if(Math.random()<errorChance){incident=pick(["Frenaj hatası","Yanlış tempo notu","Lastik kilitleme","Hafif temas","Mekanik aksaklık"]);penalty=rand(5,28);}
+ const base=stage.base*60;
+ const performanceTime=base*(1+(82-rating)*.0022)+rand(-13,13)+penalty;
+ return {driver:d,team:tm,nav,performance:rating,time:Math.max(base*.82,performanceTime),incident,penalty};
+}
+function timeText(seconds){let m=Math.floor(seconds/60),s=(seconds%60).toFixed(2).padStart(5,"0");return String(m).padStart(2,"0")+":"+s}
+function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+function addRacePoints(entries,stage,weather){
+ entries.sort((a,b)=>a.time-b.time);
+ entries.forEach((e,i)=>{e.position=i+1;e.points=DRIVER_POINTS[i]||0;let d=e.driver,tm=e.team;d.starts++;d.points=(d.points||0)+e.points;d.careerPoints=(d.careerPoints||0)+e.points;d.seasonPoints=(d.seasonPoints||0)+e.points;tm.driverPoints=(tm.driverPoints||0)+e.points;tm.seasonDriverPoints=(tm.seasonDriverPoints||0)+e.points;if(e.points){if(i===0)d.wins++;if(i<3)d.podiums++}d.ov=clamp(Math.round(d.ov+rand(-.25,.65)+(d.potential-d.ov)*.018+(i<3?.25:i>12?-.12:0)),35,99);d.experience=(d.experience||0)+.2;if(e.nav&&e.incident&&e.incident.includes("not"))e.nav.errors++});
+ const teamRanks=game.teams.map(tm=>{let es=entries.filter(e=>e.team.id===tm.id),dnf=tm.id===game.playerTeam&&game._playerSkipped;if(!es.length||dnf)return {team:tm,time:Infinity,entries:es,dnf:true};return {team:tm,time:es.reduce((s,e)=>s+e.time,0),entries:es,dnf:false}}).sort((a,b)=>a.time-b.time);
+ teamRanks.forEach((r,i)=>{if(r.dnf)return;let tm=r.team,pts=r.entries.reduce((s,e)=>s+e.points,0);tm.points=(tm.points||0)+pts;tm.seasonPoints=(tm.seasonPoints||0)+pts;tm.starts++;if(i===0){tm.wins++;tm.seasonWins++}if(i<3){tm.podiums++;tm.seasonPodiums++}});
+ return {teamRanks};
+}
+function prepareRaceEntries(stage,weather,playerSkipped){
+ let entries=[];
+ game.teams.forEach(tm=>{
+  let ds=tm.drivers.map(driver).filter(Boolean);
+  ds.forEach(d=>{
+   if(playerSkipped&&tm.id===game.playerTeam)return;
+   entries.push(driverPerformance(tm,d,stage,weather));
+  });
+ });
+ return entries;
+}
+async function runRaceCoreBase(){
+ if(game.race>game.calendar)return;let t=team();
+ if(needsRepair(t).length)return alert("Önce servis alanında aracı onarmalısın.");
+ if(t.drivers.length!==2||t.drivers.map(driver).some(d=>!d||d.contract<=0))return alert("Yarış için iki pilotla da geçerli sözleşme imzalanmış olmalı.");
+ ensureSponsorOffers();let chosen=selectedSponsorIds().map(id=>game.sponsorOffers.find(s=>s.id===id)).filter(Boolean);
+ if(chosen.length!==5)return alert("Beş otomatik sponsor anlaşması hazırlanmalı.");
+ const stage=stages[(game.race-1)%stages.length],weather=pick(weatherTypes),sponsorPay=chosen.reduce((s,x)=>s+x.guaranteed,0);
+ game.cash+=sponsorPay;recordFinance("sponsorIncome",sponsorPay,"Etap sponsorluk garanti ödemesi");
+ autoMaintainFromSponsors(t,sponsorPay);
+ const cost=180000+Math.round(rand(50000,130000));game.cash-=cost;recordFinance("raceCosts",-cost,"Yarış operasyon gideri");
+ const salary=paySalaries();recordFinance("salaries",-salary,"Sürücü ve navigatör maaşları");
+ const entries=prepareRaceEntries(stage,weather,false);if(!entries.length)return alert("Start listesinde sürücü bulunamadı.");
+ entries.sort((a,b)=>a.time-b.time);game._playerSkipped=false;
+ const playerEntries=entries.filter(e=>e.team.id===game.playerTeam);const playerBest=playerEntries.length?Math.min(...playerEntries.map(e=>e.time)):Infinity;
+ const live=$("racePage");
+ live.innerHTML=`<div class="panel"><div class="row"><h3>${stage.name} · Canlı etap yayını</h3><b class="gold" id="raceCountdown">10.0 sn</b></div><p>${stage.surface} · ${weather.name} · Start listesi ve kronometre sonuçları canlı açıklanıyor.</p><div class="race-progress"><i id="raceProgress"></i></div><div class="statline"><span>Etap durumu</span><b id="raceStatus">Start verildi</b></div><div id="liveResults" class="race-live"></div></div>`;
+ const total=10,step=total/entries.length;
+ for(let i=0;i<entries.length;i++){
+  await sleep(total*1000/entries.length);
+  let e=entries[i],row=document.createElement("div");row.className="race-row revealed";
+  row.innerHTML=`<b>${i+1}.</b><span>${e.driver.name}<small class="muted"> · ${e.team.name}${e.incident?" · "+e.incident:""}</small></span><span class="time">${timeText(e.time)}</span>`;
+  $("liveResults").appendChild(row);
+  $("raceProgress").style.width=((i+1)/entries.length*100)+"%";
+  $("raceCountdown").textContent=(10-(i+1)*10/entries.length).toFixed(1)+" sn";
+  $("raceStatus").textContent=(i+1)+" / "+entries.length+" sürücü finiş gördü";
+ }
+ // Puanlar: sürücülere bireysel, takımlara iki sürücünün puan toplamı.
+ const {teamRanks}=addRacePoints(entries,stage,weather);
+ entries.forEach(e=>{let tm=e.team; if(e.incident){tm.damage=clamp((tm.damage||0)+e.penalty*.45,0,100)} });
+ game.teams.forEach(tm=>{if(tm.id!==game.playerTeam){wearParts(tm,stage.difficulty,tm.tire)}});
+ wearParts(t,stage.difficulty+(entries.some(e=>e.team.id===t.id&&e.incident)?1.2:0),t.tire);
+ const playerSorted=entries.filter(e=>e.team.id===t.id).sort((a,b)=>a.time-b.time);
+ const best=playerSorted[0],bestPos=best?best.position:null;
+ const sponsorBonus=chosen.reduce((sum,s)=>sum+(best?Math.round(s.bonus*Math.max(.15,1-(bestPos-1)*.105)):0),0);
+ if(sponsorBonus){game.cash+=sponsorBonus;recordFinance("sponsorBonus",sponsorBonus,"Sponsor etap başarı bonusu")}
+ const teamRank=teamRanks.findIndex(r=>r.team.id===t.id)+1;
+ // Ödül geliri takım sırasına göre, takımın puanı iki sürücünün puan toplamıdır.
+ const prize=teamRank>0&&Number.isFinite(teamRanks[teamRank-1].time)?(prizeTable[teamRank-1]||50000):0;
+ if(prize){game.cash+=prize;recordFinance("prizeIncome",prize,"Takım etap ödülü");t.budget+=prize}
+ game.points=(game.points||0)+playerEntries.reduce((s,e)=>s+e.points,0);game.totalRaces++;
+ game.lastRace={name:stage.name,surface:stage.surface,weather:weather.name,position:bestPos||null,time:best?timeText(best.time):"DNF",tyre:(tireTypes.find(x=>x.id===t.tire)||tireTypes[1]).name,incident:playerSorted.find(e=>e.incident)?.incident||null,results:entries.map(e=>({team:e.team.name,driver:e.driver.name,time:timeText(e.time),points:e.points,position:e.position,incident:e.incident})),teamResults:teamRanks.map((r,i)=>({team:r.team.name,position:i+1,points:r.entries.reduce((s,e)=>s+e.points,0),dnf:r.dnf}))};
+ playerSorted.forEach(e=>e.driver.history.push({season:game.season,race:game.race,position:e.position,points:e.points,time:timeText(e.time)}));
+ log(stage.name+" tamamlandı. "+(best?best.driver.name+" "+bestPos+". sırada":"Takım start alamadı")+". Sponsor geliri: "+fmt(sponsorPay+sponsorBonus));news(stage.name+" etabında en hızlı sürücü: "+entries[0].driver.name+".");
+ game.race++;game.service=null;game.sponsorEventKey=null;game.selectedSponsors=[];game.sponsorOffers=[];aiManage();if(game.race>game.calendar)finishSeason();
+ render();save();
+ alert(stage.name+" tamamlandı!\n"+playerSorted.map(e=>e.driver.name+": "+timeText(e.time)+" · "+e.position+". · "+e.points+" puan").join("\n")+"\nTakım sırası: "+(teamRank||"—")+".\nSponsor garantisi: "+fmt(sponsorPay)+"\nBaşarı bonusu: "+fmt(sponsorBonus));
+}
+function skipRace(){
+ if(!confirm("Bu etapta yalnızca SENİN takımın start almayacak. Diğer takımlar yarışacak ve puan kazanacak. Devam?"))return;
+ let t=team(),stage=stages[(game.race-1)%game.calendar],weather=pick(weatherTypes);
+ const cost=80000;game.cash-=cost;recordFinance("other",-cost,"Etap pas geçme / lojistik gideri");t.reputation=clamp(t.reputation-2,1,99);
+ // Diğer takımlar normal yarışır; oyuncunun iki sürücüsü DNF olur.
+ let entries=prepareRaceEntries(stage,weather,true);entries.sort((a,b)=>a.time-b.time);game._playerSkipped=true;
+ const {teamRanks}=addRacePoints(entries,stage,weather);game._playerSkipped=false;
+ game.teams.filter(tm=>tm.id!==t.id).forEach(tm=>wearParts(tm,stage.difficulty,tm.tire));
+ game.lastRace={name:stage.name,surface:stage.surface,weather:weather.name,position:null,time:"DNF",tyre:"—",incident:"Etap pas geçildi",results:entries.map(e=>({team:e.team.name,driver:e.driver.name,time:timeText(e.time),points:e.points,position:e.position,incident:e.incident})),teamResults:teamRanks.map((r,i)=>({team:r.team.name,position:i+1,points:r.entries.reduce((s,e)=>s+e.points,0),dnf:r.dnf}))};
+ t.drivers.map(driver).filter(Boolean).forEach(d=>d.history.push({season:game.season,race:game.race,position:"DNF",points:0,time:"DNF"}));
+ log(stage.name+" pas geçildi. Diğer takımlar yarıştı; oyuncu takımı DNF.");game.race++;game.service=null;game.sponsorEventKey=null;game.selectedSponsors=[];game.sponsorOffers=[];aiManage();if(game.race>game.calendar)finishSeason();render();save();
+}
+function renderRace(){
+ if(!game.started)return;let t=team(),blocked=needsRepair(t),stage=stages[(game.race-1)%game.calendar],n=navigator(t.navigator);ensureSponsorOffers();let service=game.service;
+ const sponsor=sponsorPanelHTML();
+ $("racePage").innerHTML=`<div class="panel"><span class="tag">SEZON ${game.season} · ETAP ${game.race}/${game.calendar}</span><h3 style="margin-top:10px">${stage.name}</h3><p>${stage.surface} · Baz etap süresi ${stage.base} dakika · Zorluk ${stage.difficulty.toFixed(2)}</p><div class="statline"><span>Takım OVERALL</span><b>${teamOverall(t)}</b></div><div class="statline"><span>Araç OVERALL</span><b>${carRating(t)}</b></div><div class="statline"><span>Navigatör</span><b>${n?n.name+" · OV "+n.ov:"Yok"}</b></div><div class="statline"><span>Lastik</span><b>${(tireTypes.find(x=>x.id===t.tire)||tireTypes[1]).name}</b></div><label>Etap temposu</label><select onchange="setRaceStrategy('pace',this.value)"><option value="safe" ${(t.pace||"balanced")==="safe"?"selected":""}>Temkinli</option><option value="balanced" ${(t.pace||"balanced")==="balanced"?"selected":""}>Dengeli</option><option value="push" ${(t.pace||"balanced")==="push"?"selected":""}>Saldırgan</option></select><label>Sürüş riski</label><select onchange="setRaceStrategy('riskMode',this.value)"><option value="low" ${(t.riskMode||"normal")==="low"?"selected":""}>Düşük</option><option value="normal" ${(t.riskMode||"normal")==="normal"?"selected":""}>Normal</option><option value="high" ${(t.riskMode||"normal")==="high"?"selected":""}>Yüksek</option></select>${blocked.length?`<div class="notice red">Yarış engeli: ${blocked.map(p=>parts.find(x=>x.id===p.id).name).join(", ")} onarılmalı.</div>`:`<div class="notice green">Araç start almaya hazır.</div>`}<button class="warning" style="width:100%" onclick="openService()">SERVİS ALANINA GİR</button><button class="primary" style="width:100%;margin-top:8px" onclick="runRace()" ${blocked.length?"disabled":""}>10 SANİYELİK YARIŞI BAŞLAT</button><button class="small danger" style="width:100%;margin-top:8px" onclick="skipRace()">ETABI PAS GEÇ</button></div>${sponsor}${service?`<div class="panel" style="margin-top:10px"><h3>Servis alanı · ${service.time} dakika</h3>${t.car.map(p=>`<div class="card" style="margin:7px 0"><div class="row"><b>${parts.find(x=>x.id===p.id).name}</b><b>${Math.round(p.condition)}%</b></div><p>Onarım: ${fmt(Math.round(repairCost(p)*(.35+Math.max(0,100-p.condition)/150)))}</p><button class="small success" onclick="serviceAction('repair','${p.id}')">Onar</button></div>`).join("")}<button class="small" onclick="serviceAction('setup')">Araç ayarı yap</button><button class="small" onclick="game.service=null;render()">Servisi kapat</button></div>`:""}${game.lastRace?`<div class="panel" style="margin-top:10px"><h3>Son etap: ${game.lastRace.name}</h3><p>${game.lastRace.weather} · Senin en iyi sürücün: ${game.lastRace.position?game.lastRace.position+".":"DNF"} · ${game.lastRace.time}</p><h3>Sürücü sonuçları</h3>${game.lastRace.results.map(r=>`<div class="row log"><span>${r.position}. ${r.driver} <small class="muted">${r.team}</small></span><b>${r.time} · ${r.points} puan</b></div>`).join("")}</div>`:""}<div class="panel" style="margin-top:10px"><h3>Puan sistemi</h3><p>Her sürücü kendi etap zamanına göre ayrı sıralanır. İlk yedi sürücü 10, 6, 5, 4, 3, 2 ve 1 puan alır. Takım puanı, iki sürücüsünün kazandığı puanların toplamıdır.</p></div>`;
+}
+function renderLeague(){if(!game.started)return;let teams=[...game.teams].sort((a,b)=>(b.seasonPoints||0)-(a.seasonPoints||0)),drivers=[...game.drivers].sort((a,b)=>(b.seasonPoints||0)-(a.seasonPoints||0));$("leaguePage").innerHTML=`<div class="panel"><h3>Takımlar şampiyonası · Sezon ${game.season}</h3><div class="tablewrap"><table><thead><tr><th>#</th><th>Takım</th><th>OV</th><th>Puan</th><th>Galibiyet</th></tr></thead><tbody>${teams.map((t,i)=>`<tr><td>${i+1}</td><td>${t.name}${t.id===game.playerTeam?" ★":""}</td><td>${teamOverall(t)}</td><td><b>${t.seasonPoints||0}</b></td><td>${t.seasonWins||0}</td></tr>`).join("")}</tbody></table></div></div><div class="panel" style="margin-top:10px"><h3>Sürücüler şampiyonası · Sezon ${game.season}</h3><div class="tablewrap"><table><thead><tr><th>#</th><th>Sürücü</th><th>Takım</th><th>OV</th><th>Puan</th></tr></thead><tbody>${drivers.slice(0,30).map((d,i)=>`<tr><td>${i+1}</td><td>${d.name}</td><td>${d.team?getTeam(d.team)?.name||"Serbest":"Serbest"}</td><td>${d.ov}</td><td><b>${d.seasonPoints||0}</b></td></tr>`).join("")}</tbody></table></div></div><div class="panel" style="margin-top:10px"><h3>Yönetmelik</h3><b>${game.rules.name}</b><p>${game.rules.description}</p><p>Her üç sezonun sonunda yeni teknik yönetmelik yürürlüğe girer.</p>${(game.rulesHistory||[]).map(r=>`<div class="log">Sezon ${r.afterSeason} sonrası · ${r.name}</div>`).join("")}</div><div class="panel" style="margin-top:10px"><h3>Şampiyonluk geçmişi</h3>${game.history.slice().reverse().map(h=>`<div class="log">Sezon ${h.season} · Şampiyon ${h.champion} · Senin sıran ${h.playerRank}.</div>`).join("")||"<p>Henüz tamamlanmış sezon yok.</p>"}</div>`}
+function render(){if(!game)return;ensureFinance();if(game.started){let t=team();$("money").textContent=fmt(game.cash);$("season").textContent=game.season+" / "+game.race;$("teamov").textContent=teamOverall(t);$("points").textContent=t.seasonPoints||0;let st=stages[(game.race-1)%game.calendar];$("nextRace").innerHTML=`<b>${st.name}</b><p>Sezon ${game.season} · Etap ${game.race}/${game.calendar} · ${st.surface}</p><span class="tag">${game.rules.name}</span>`;$("aiAdvice").innerHTML=aiAdvice();let b=needsRepair(t);$("alerts").innerHTML=b.length?`<span class="red">Servis gerekli: ${b.map(p=>parts.find(x=>x.id===p.id).name).join(", ")}</span>`:"<span class='green'>Araç yarışa hazır.</span>";$("news").innerHTML=game.news.slice(0,5).map(x=>`<div class="log">${x}</div>`).join("")||"Henüz gelişme yok.";$("seasonGoal").innerHTML=`Hedef: Sezonu ilk ${game.seasonGoal} takım arasında tamamla.`}renderTeam();renderFinance();renderCar();renderMarket();renderRace();renderLeague();renderHistory()}
+
+
+/* RACE MANAGER TR v5 — reliability fixes */
+function updateStartDrivers(){}
+function startCareer(){
+ if(game.started)return;
+ const t=getTeam($("teamSelect").value);
+ if(!t)return alert("Geçerli bir takım seçmelisin.");
+ // The player starts with two vacant seats. AI drivers from this team return to the free-agent pool.
+ t.drivers.map(driver).filter(Boolean).forEach(d=>{d.team=null;d.contract=0;d.contractExtendedSeason=0;});
+ t.drivers=[];
+ if($("teamName").value.trim())t.name=$("teamName").value.trim().slice(0,35);
+ game.started=true;game.playerTeam=t.id;game.cash=t.budget;game.seasonStartBudget=game.cash;
+ game.finance=game.finance||{sponsorIncome:0,sponsorBonus:0,prizeIncome:0,raceCosts:0,salaries:0,repairs:0,transfers:0,other:0,history:[]};
+ log("Kariyer başladı. İki pilot koltuğu boş; sürücü pazarından sözleşme imzalamalısın.");
+ news(t.name+" takımı yeni sezon için iki pilot arıyor.");
+ $("setup").style.display="none";$("dashboard").style.display="block";render();save();
+}
+function signDriver(id){
+ const t=team(),d=driver(id);if(!d||d.retired)return alert("Bu sürücü artık müsait değil.");
+ if(t.drivers.length>=2)return alert("İki pilot koltuğu da dolu. Önce bir pilotla yollarını ayırmalısın.");
+ if(d.team)return alert("Bu pilot başka bir takımla sözleşmeli. Yalnızca serbest pilotlarla imza atabilirsin.");
+ const fee=transferCost(d);
+ if(game.cash<fee)return alert("İmza bedeli için bütçe yetersiz: "+fmt(fee));
+ if(!confirm(d.name+" ile 1 sezonluk sözleşme imzalansın mı? İmza bedeli: "+fmt(fee)+". Maaş: yarış başına "+fmt(d.salary)))return;
+ game.cash-=fee;recordFinance("transfers",fee,d.name+" · 1 sezonluk pilot sözleşmesi");
+ d.team=t.id;d.contract=1;d.contractExtendedSeason=0;t.drivers.push(d.id);
+ log(d.name+" ile 1 sezonluk sözleşme imzalandı.");news(d.name+" "+t.name+" takımına katıldı.");render();save();
+}
+function extendDriverContract(id){
+ const t=team(),d=driver(id);if(!d||d.team!==t.id)return;
+ if(game.race>=game.calendar)return alert("Sözleşme uzatma penceresi kapandı. Son yarıştan önceki yarışın sonuna kadar uzatabilirsin.");
+ if(d.contract!==1)return alert("Yalnızca sezon sonunda bitecek 1 sezonluk sözleşmeler uzatılabilir.");
+ if(d.contractExtendedSeason===game.season)return alert("Bu pilotun sözleşmesini bu sezon zaten uzattın.");
+ const fee=Math.round(d.salary*2.5);
+ if(game.cash<fee)return alert("Uzatma bedeli için bütçe yetersiz: "+fmt(fee));
+ if(!confirm(d.name+" ile sözleşme +1 sezon uzatılsın mı? Yeni süre 2 sezon olacak. Bedel: "+fmt(fee)))return;
+ game.cash-=fee;recordFinance("transfers",fee,d.name+" · +1 sezon sözleşme uzatması");
+ d.contract=2;d.contractExtendedSeason=game.season;log(d.name+" ile sözleşme bir sezon uzatıldı.");news(d.name+" takımda bir sezon daha kalacak.");render();save();
+}
+function renderTeam(){
+ if(!game.started)return;const t=team(),ds=t.drivers.map(driver).filter(Boolean),n=navigator(t.navigator);
+ const seats=[0,1].map(i=>{const d=ds[i];return d?`<div class="card" style="margin:8px 0"><div class="driver"><b>${d.name}</b><span class="gold">OV ${d.ov}</span></div><p>Yaş ${d.age} · Potansiyel ${d.potential} · Tecrübe ${Number(d.experience||0).toFixed(1)}</p><div class="statline"><span>Sözleşme kalan</span><b>${d.contract} sezon</b></div><div class="statline"><span>Maaş / yarış</span><b>${fmt(d.salary)}</b></div><div class="statline"><span>Galibiyet / podyum</span><b>${d.wins} / ${d.podiums}</b></div>${d.contract===1?`<button class="small success" style="width:100%;margin-top:8px" onclick="extendDriverContract('${d.id}')" ${game.race>=game.calendar?"disabled":""}>SÖZLEŞMEYİ +1 SEZON UZAT</button><p class="smalltext">Uzatma son yarıştan önceki yarışın sonuna kadar yapılabilir.</p>`:""}</div>`:`<div class="card" style="margin:8px 0"><b>Pilot koltuğu ${i+1}</b><p class="muted">Boş — sürücü pazarından 1 sezonluk sözleşme imzala.</p></div>`}).join("");
+ $("teamPage").innerHTML=`<div class="panel"><div class="row"><h3>${t.name}</h3><span class="tag">OV ${teamOverall(t)}</span></div><div class="grid3"><div><small class="muted">Bütçe</small><h3>${fmt(game.cash)}</h3></div><div><small class="muted">İtibar</small><h3>${t.reputation}</h3></div><div><small class="muted">Takım değeri</small><h3>${fmt(t.value)}</h3></div></div><div class="statline"><span>Galibiyet / podyum</span><b>${t.wins} / ${t.podiums}</b></div><div class="statline"><span>Şampiyonluk</span><b>${t.championships}</b></div><div class="statline"><span>Toplam start</span><b>${t.starts}</b></div></div><div class="panel" style="margin-top:10px"><h3>Pilot koltukları · ${ds.length}/2 dolu</h3>${seats}</div><div class="panel" style="margin-top:10px"><h3>Navigatör</h3>${n?`<b>${n.name}</b> · OV ${n.ov}<div class="statline"><span>Odaklanma</span><b>${n.focus}/100</b></div><div class="statline"><span>Tecrübe</span><b>${n.experience} yıl</b></div><div class="statline"><span>Maaş / yarış</span><b>${fmt(n.salary)}</b></div>`:"Navigatör yok."}<p>Navigatör; tempo notları, hata riski ve etap süresini etkiler.</p></div>`;
+}
+function renderMarket(){
+ if(!game.started)return;const t=team(),own=t.drivers.map(driver).filter(Boolean),free=game.drivers.filter(d=>!d.team&&!d.retired).sort((a,b)=>b.ov-a.ov),navs=game.navigators.filter(n=>n.team!==t.id).sort((a,b)=>b.ov-a.ov);
+ $("marketPage").innerHTML=`<div class="panel"><h3>Pilot sözleşmeleri</h3><p>Her pilotla 1 sezonluk sözleşme imzalanır. İki koltuk dolmadan yarışa çıkamazsın. Sezon bitmeden son yarıştan önceki yarışın sonuna kadar sözleşmeyi +1 sezon uzatabilirsin.</p><div class="statline"><span>Dolu koltuk</span><b>${own.length}/2</b></div>${free.length?free.slice(0,40).map(d=>`<div class="card" style="margin:7px 0"><div class="driver"><b>${d.name}</b><b class="gold">${d.ov} OV</b></div><p>${d.age} yaş · Potansiyel ${d.potential} · İmza bedeli ${fmt(transferCost(d))} · Maaş / yarış ${fmt(d.salary)}</p><button class="small success" style="width:100%" onclick="signDriver('${d.id}')" ${own.length>=2?"disabled":""}>1 SEZONLUK SÖZLEŞME İMZALA</button></div>`).join(""):`<p>Şu anda serbest pilot bulunmuyor.</p>`}<hr><h3>Navigatör pazarı</h3><p>Sezon başına bir navigatör değişikliği. İyi odaklanma ve tecrübe, etap hatalarını azaltır.</p><label>Yeni navigatör</label><select id="navSelect">${navs.map(n=>`<option value="${n.id}">${n.name} · OV ${n.ov} · Odak ${n.focus} · ${fmt(n.ov*n.ov*650)}</option>`).join("")}</select><button class="success" style="width:100%" onclick="changeNavigator()" ${game.navigatorChanges?"disabled":""}>NAVİGATÖRÜ İMZALA (${game.navigatorChanges}/1)</button></div>`;
+}
+function openService(){game.service={time:180,used:false};render();}
+function serviceAction(kind,id){
+ const t=team(),s=game.service;if(!s)return;
+ if(kind==="repair"){
+  const p=t.car.find(x=>x.id===id);if(!p)return alert("Parça bulunamadı.");
+  if(p.condition>=99.9&&p.used<p.seasonLimit)return alert("Bu parça onarım gerektirmiyor.");
+  const cost=Math.round(repairCost(p)*(.35+Math.max(0,100-p.condition)/150));
+  const mins=Math.max(5,Math.round(Math.max(0,100-p.condition)*.25));
+  if(s.time<mins)return alert("Servis süresi yetmiyor. Gerekli: "+mins+" dk.");
+  if(game.cash<cost)return alert("Onarım bütçesi yetersiz. Gerekli: "+fmt(cost)+" · Mevcut: "+fmt(game.cash));
+  game.cash-=cost;s.time-=mins;p.condition=100;p.used=0;p.seasonLimit=Math.max(p.seasonLimit,100*qualities.find(q=>q.name===p.quality).durability);t.damage=0;
+  log(parts.find(x=>x.id===id).name+" onarıldı. Durum %100.");recordFinance("repairs",cost,"Servis onarımı: "+parts.find(x=>x.id===id).name);
+ }else if(kind==="setup"){
+  if(s.time<10)return alert("Servis süresi yetersiz.");s.time-=10;t.reputation=clamp(t.reputation+1,1,99);log("Araç ayarı yapıldı.");
+ }render();save();
+}
+function addRacePoints(entries,stage,weather){
+ entries.sort((a,b)=>a.time-b.time);
+ entries.forEach((e,i)=>{e.position=i+1;e.points=DRIVER_POINTS[i]||0;const d=e.driver,tm=e.team;d.starts++;d.points=(d.points||0)+e.points;d.careerPoints=(d.careerPoints||0)+e.points;d.seasonPoints=(d.seasonPoints||0)+e.points;tm.driverPoints=(tm.driverPoints||0)+e.points;tm.seasonDriverPoints=(tm.seasonDriverPoints||0)+e.points;if(e.points){if(i===0)d.wins++;if(i<3)d.podiums++;}d.ov=clamp(Math.round(d.ov+rand(-.25,.65)+(d.potential-d.ov)*.018+(i<3?.25:i>12?-.12:0)),35,99);d.experience=(d.experience||0)+.2;if(e.nav&&e.incident&&e.incident.includes("not"))e.nav.errors++;});
+ const teamRanks=game.teams.map(tm=>{const es=entries.filter(e=>e.team.id===tm.id),dnf=tm.id===game.playerTeam&&game._playerSkipped;if(!es.length||dnf)return{team:tm,time:Infinity,entries:es,dnf:true};return{team:tm,time:es.reduce((sum,e)=>sum+e.time,0),entries:es,dnf:false};}).sort((a,b)=>a.time-b.time);
+ teamRanks.forEach(r=>{if(r.dnf)return;const tm=r.team,pts=r.entries.reduce((sum,e)=>sum+e.points,0),bestPos=Math.min(...r.entries.map(e=>e.position));tm.points=(tm.points||0)+pts;tm.seasonPoints=(tm.seasonPoints||0)+pts;tm.starts++;if(bestPos===1){tm.wins++;tm.seasonWins++;}if(bestPos<=3){tm.podiums++;tm.seasonPodiums++;}});
+ return{teamRanks};
+}
+// Keep historical team podium totals aligned with actual driver podiums for the player's team.
+
+
+/* RACE MANAGER TR V6 — automatic sponsorship, season awards and persistent AI */
+function ensureSponsorOffers(){
+ ensureFinance();
+ const key=game.season+"-"+game.race;
+ if(game.sponsorEventKey!==key || !Array.isArray(game.sponsorOffers) || !game.sponsorOffers.length){
+  const t=team(),ov=teamOverall(t),form=lastPerformanceFactor();
+  game.sponsorEventKey=key;
+  game.sponsorOffers=sponsorCatalog.map((sp,i)=>{
+   const variance=.91+(i%4)*.055;
+   const guaranteed=Math.round((sp.base*(.62+ov/170)*form*variance)/1000)*1000;
+   const bonus=Math.round((sp.bonus*(.55+ov/180)*form*sp.mult)/1000)*1000;
+   return {...sp,guaranteed,bonus,selected:false};
+  }).sort((a,b)=>(b.guaranteed+b.bonus*.35)-(a.guaranteed+a.bonus*.35));
+ }
+ // Automatically take the five most valuable offers. The player does not need to manage sponsor slots.
+ game.selectedSponsors=game.sponsorOffers.slice(0,5).map(x=>x.id);
+}
+function selectedSponsorIds(){ensureSponsorOffers();return game.selectedSponsors.slice(0,5)}
+function sponsorSelectionValue(){
+ ensureSponsorOffers();
+ return selectedSponsorIds().reduce((sum,id)=>{const sp=game.sponsorOffers.find(x=>x.id===id);return sum+(sp?sp.guaranteed:0)},0);
+}
+function sponsorBonusPotential(){
+ ensureSponsorOffers();
+ return selectedSponsorIds().reduce((sum,id)=>{const sp=game.sponsorOffers.find(x=>x.id===id);return sum+(sp?sp.bonus:0)},0);
+}
+function sponsorPanelHTML(){
+ ensureSponsorOffers();
+ const guaranteed=sponsorSelectionValue(),bonus=sponsorBonusPotential();
+ return `<div class="panel" style="margin-top:10px"><div class="row"><h3>Bu yarışın sponsorluk geliri</h3><span class="tag">5 sponsor · otomatik</span></div><div class="statline"><span>Garanti sponsorluk geliri</span><b class="green">${fmt(guaranteed)}</b></div><div class="statline"><span>Beklenen başarı bonusu</span><b class="gold">${fmt(bonus)}</b></div><p class="smalltext">En yüksek toplam değeri sunan beş sponsor otomatik olarak anlaşmaya dahil edilir. Garanti gelir yarış öncesinde, başarı bonusu etap sonunda ödenir.</p></div>`;
+}
+function ensureFreeAgentPool(){
+ if(!Array.isArray(game.drivers))game.drivers=[];
+ game.aiRookieCounter=Number(game.aiRookieCounter||0);
+ let free=game.drivers.filter(d=>!d.team&&!d.retired).length;
+ while(free<24){
+  const idx=game.drivers.length+2000+game.aiRookieCounter++;
+  const d=makeDriver(idx);
+  d.id="AI_R_"+game.aiRookieCounter;
+  d.ov=clamp(Math.round(rand(54,78)),45,90);
+  d.potential=clamp(Math.round(d.ov+rand(5,17)),d.ov,99);
+  d.price=moneyRound(d.ov*d.ov*85+rand(80000,220000));
+  d.salary=moneyRound(d.ov*d.ov*9+rand(20000,55000));
+  game.drivers.push(d);free++;
+ }
+}
+function aiManage(){
+ if(!game||!game.teams)return;
+ ensureFreeAgentPool();
+ const aiTeams=game.teams.filter(tm=>tm.id!==game.playerTeam);
+ aiTeams.forEach(tm=>{
+  tm.drivers=Array.from(new Set((tm.drivers||[]).filter(id=>{const d=driver(id);return d&&d.team===tm.id&&!d.retired;})));
+  let ds=tm.drivers.map(driver).filter(Boolean);
+  // AI contracts are renewed before expiry so the grid does not collapse after several seasons.
+  ds.forEach(d=>{if((d.contract||0)<=1)d.contract=2;});
+  // Restore a complete two-driver crew. If the free market is empty, generate a rookie.
+  while(ds.length<2){
+   let candidate=game.drivers.filter(d=>!d.team&&!d.retired).sort((a,b)=>(b.ov+b.potential*.12)-(a.ov+a.potential*.12))[0];
+   if(!candidate){
+    const idx=game.drivers.length+3000+game.aiRookieCounter++;
+    candidate=makeDriver(idx);candidate.id="AI_FILL_"+game.aiRookieCounter;game.drivers.push(candidate);
+   }
+   const fee=Math.min(candidate.price,Math.max(0,tm.budget));
+   candidate.team=tm.id;candidate.contract=2;candidate.contractExtendedSeason=game.season;
+   tm.drivers.push(candidate.id);tm.budget=Math.max(0,tm.budget-fee);
+   ds=tm.drivers.map(driver).filter(Boolean);
+   news(tm.name+" kadrosunu tamamladı: "+candidate.name+" ile sözleşme imzaladı.");
+  }
+  // Improve the weakest seat when the team can afford a meaningful upgrade.
+  if(game.race===1 || game.race%3===0){
+   ds=tm.drivers.map(driver).filter(Boolean);
+   const weakest=[...ds].sort((a,b)=>a.ov-b.ov)[0];
+   const candidate=game.drivers.filter(d=>!d.team&&!d.retired&&d.ov>=weakest.ov+8&&d.price<tm.budget*.42).sort((a,b)=>b.ov-a.ov)[0];
+   if(candidate && tm.budget>candidate.price*1.35 && Math.random()<.62){
+    tm.drivers=tm.drivers.filter(id=>id!==weakest.id);weakest.team=null;weakest.contract=0;
+    candidate.team=tm.id;candidate.contract=2;candidate.contractExtendedSeason=game.season;tm.drivers.push(candidate.id);
+    tm.budget-=candidate.price;news(tm.name+" pilot kadrosunu güçlendirdi: "+candidate.name+" transfer edildi.");
+   }
+  }
+  // Strategic repair: AI teams fix critical parts instead of repeatedly entering with broken cars.
+  tm.car.forEach(part=>{
+   if((part.condition<48 || part.used>=part.seasonLimit) && tm.budget>repairCost(part)*.8){
+    const cost=Math.round(repairCost(part)*.42);
+    tm.budget-=cost;part.condition=100;part.used=0;
+    part.seasonLimit=Math.max(part.seasonLimit,100*qualities.find(q=>q.name===part.quality).durability);
+   }
+  });
+  // Upgrade one weak component when the team has a healthy cash reserve.
+  if((game.race===2 || game.race===5 || game.race===8) && tm.budget>2500000){
+   const weakestPart=[...tm.car].sort((a,b)=>a.condition-b.condition)[0];
+   if(weakestPart && weakestPart.quality==="Standart" && tm.budget>partCost(weakestPart.id,"Performans")*2){
+    const cost=partCost(weakestPart.id,"Performans");tm.budget-=cost;weakestPart.quality="Performans";weakestPart.condition=100;weakestPart.used=0;
+   }
+  }
+  // Race income keeps AI teams solvent over long careers.
+  const rank=game.teams.slice().sort((a,b)=>(b.seasonPoints||0)-(a.seasonPoints||0)).findIndex(x=>x.id===tm.id)+1;
+  tm.budget+=300000+Math.max(0,11-rank)*25000;
+  // Contract and roster integrity check.
+  tm.drivers=tm.drivers.map(id=>driver(id)).filter(d=>d&&d.team===tm.id&&!d.retired).slice(0,2).map(d=>d.id);
+ });
+ ensureFreeAgentPool();
+}
+const _finishSeasonV6Base=finishSeasonCore;
+function finishSeason(){
+ const oldSeason=game.season;
+ const cashBefore=game.cash;
+ const ranking=game.teams.slice().sort((a,b)=>(b.seasonPoints||0)-(a.seasonPoints||0));
+ let playerAward=0;
+ ranking.forEach((tm,i)=>{
+  const participation=250000;
+  const championship=i===0?2250000:i===1?1350000:i===2?900000:i===3?600000:i===4?450000:i===5?350000:i===6?250000:i===7?175000:i===8?100000:0;
+  const award=participation+championship;
+  tm.budget=(tm.budget||0)+award;
+  tm.lastSeasonAward=award;
+  if(tm.id===game.playerTeam){
+   playerAward=award;
+   recordFinance("prizeIncome",award,"Sezon "+oldSeason+" · sezon sıralama ödülü · "+(i+1)+". sıra");
+  }
+ });
+ news("Sezon "+oldSeason+" sıralama ödemeleri yapıldı. Katılım payı ve şampiyonluk ödülleri takımlara aktarıldı.");
+ // Core season transition handles contracts, driver aging, standings and AI.
+ // Its legacy objective/sponsor cash bonuses are intentionally neutralized.
+ _finishSeasonV6Base();
+ game.cash=cashBefore+playerAward;
+ render();save();
+}
+let raceBusy=false;
+async function runRace(){
+ if(raceBusy)return;
+ if(!game||!game.started)return;
+ const t=team();
+ if(game.race>game.calendar)return alert("Sezon tamamlanmış. Yeni sezon hazırlanıyor.");
+ if(!t)return alert("Takım kaydı bulunamadı.");
+ if(t.drivers.length!==2 || t.drivers.map(driver).some(d=>!d || Number(d.contract||0)<=0)){
+  return alert("Yarışa çıkmak için iki pilot koltuğunda da geçerli sözleşmeli sürücü bulunmalı. Takımım veya Transfer sekmesinden kadronu tamamla.");
+ }
+ if(needsRepair(t).length)return alert("Önce servis alanında gerekli araç onarımlarını yapmalısın.");
+ ensureSponsorOffers();
+ const chosen=selectedSponsorIds().map(id=>game.sponsorOffers.find(s=>s.id===id)).filter(Boolean);
+ if(chosen.length!==5)return alert("Beş otomatik sponsor anlaşması hazırlanamadı. Sayfayı yenileyip tekrar dene.");
+ raceBusy=true;
+ const btn=document.querySelector('#racePage button[onclick="runRace()"]');
+ if(btn){btn.disabled=true;btn.textContent="YARIŞ HAZIRLANIYOR…";}
+ try{
+  await runRaceCore();
+ }catch(err){
+  console.error("Race Manager race error:",err);
+  alert("Yarış simülasyonunda bir hata oluştu: "+(err&&err.message?err.message:"Bilinmeyen hata")+". Kariyerin kaydedildi; tekrar deneyebilirsin.");
+ }finally{
+  raceBusy=false;
+  if(game){render();save();}
+ }
+}
+function renderFinance(){
+ if(!game.started)return;ensureFinance();const f=game.finance;
+ const income=f.sponsorIncome+f.sponsorBonus+f.prizeIncome,expenses=f.raceCosts+f.salaries+f.repairs+f.transfers+f.other;
+ $("financePage").innerHTML=`<div class="grid3"><div class="stat"><small>MEVCUT NAKİT</small><strong>${fmt(game.cash)}</strong></div><div class="stat"><small>TOPLAM GELİR</small><strong class="green">${fmt(income)}</strong></div><div class="stat"><small>TOPLAM GİDER</small><strong class="red">${fmt(expenses)}</strong></div></div><div class="panel" style="margin-top:10px"><h3>Gelir tablosu</h3><div class="statline"><span>Sponsorluk garanti ödemeleri</span><b class="green">${fmt(f.sponsorIncome)}</b></div><div class="statline"><span>Sponsorluk başarı bonusları</span><b class="green">${fmt(f.sponsorBonus)}</b></div><div class="statline"><span>Yarış ve sezon ödülleri</span><b class="green">${fmt(f.prizeIncome)}</b></div><hr><h3>Gider tablosu</h3><div class="statline"><span>Yarış operasyon giderleri</span><b class="red">${fmt(f.raceCosts)}</b></div><div class="statline"><span>Sürücü ve navigatör maaşları</span><b class="red">${fmt(f.salaries)}</b></div><div class="statline"><span>Servis / onarım</span><b class="red">${fmt(f.repairs)}</b></div><div class="statline"><span>Transferler</span><b class="red">${fmt(f.transfers)}</b></div><div class="statline"><span>Diğer giderler</span><b class="red">${fmt(f.other)}</b></div><hr><div class="statline"><b>Net nakit akışı</b><b class="${income-expenses>=0?'green':'red'}">${fmt(income-expenses)}</b></div><p>Sezon sonlarında takımların sıralamasına göre katılım payı ve şampiyonluk ödülleri ödenir.</p></div><div class="panel" style="margin-top:10px"><h3>Son finans hareketleri</h3>${f.history.slice(0,20).map(x=>`<div class="log"><div class="row"><span>${x.label}</span><b class="${x.amount>=0?'green':'red'}">${x.amount>=0?'+':'−'}${fmt(Math.abs(x.amount))}</b></div><div class="smalltext">Sezon ${x.season} · Etap ${x.race}</div></div>`).join("")||"<p>Henüz finans hareketi yok.</p>"}</div>`;
+}
+
+
+/* ================= RACE MANAGER TR V8 =================
+   New team creation, sponsor-funded automatic maintenance,
+   performance-weighted catch-up vehicle development.
+*/
+function startCareer(){
+ if(game.started)return;
+ const entered=($("teamName").value||"").trim();
+ const id="PLAYER_"+(game.teams.length+1);
+ const t=makeTeam(0);
+ t.id=id;
+ t.name=(entered||"Yeni Race Takımı").slice(0,35);
+ t.ov=35;
+ t.budget=4000000;
+ t.reputation=18;
+ t.value=4000000;
+ t.drivers=[];
+ t.history=[];
+ t.points=0;t.seasonPoints=0;t.wins=0;t.podiums=0;t.starts=0;
+ t.seasonWins=0;t.seasonPodiums=0;t.championships=0;t.damage=0;
+ t.car=parts.map(p=>({id:p.id,quality:"Ekonomik",condition:100,used:0,seasonLimit:65}));
+ t.tire="medium";t.pace="balanced";t.riskMode="normal";
+ const nav=makeNavigator(game.navigators.length+10);
+ nav.id="PLAYER_NAV_"+(game.navigators.length+1);
+ nav.ov=46;nav.experience=1;nav.focus=62;nav.salary=45000;nav.team=id;
+ game.navigators.push(nav);
+ t.navigator=nav.id;
+ game.teams.push(t);
+ game.started=true;
+ game.playerTeam=id;
+ game.cash=4000000;
+ game.seasonStartBudget=game.cash;
+ game.finance={sponsorIncome:0,sponsorBonus:0,prizeIncome:0,raceCosts:0,salaries:0,repairs:0,transfers:0,other:0,history:[]};
+ game.sponsorEventKey=null;game.sponsorOffers=[];game.selectedSponsors=[];
+ game.aiRookieCounter=Number(game.aiRookieCounter||0);
+ log(t.name+" sıfırdan kuruldu. Başlangıç OVERALL: "+teamOverall(t)+". İki pilot koltuğu boş.");
+ news(t.name+" lige yeni ve düşük bütçeli bir takım olarak katıldı.");
+ $("setup").style.display="none";$("dashboard").style.display="block";
+ ensureSponsorOffers();
+ render();save();
+}
+function needsRepair(t){
+ // Repairs are handled automatically from the race's sponsor revenue.
+ return [];
+}
+function autoMaintainFromSponsors(t,sponsorIncome){
+ if(!t||!Array.isArray(t.car))return 0;
+ const total=t.car.reduce((sum,p)=>{
+  const q=qualities.find(x=>x.name===p.quality)||qualities[1];
+  const damage=Math.max(0,100-Number(p.condition||0));
+  const used=Math.max(0,Number(p.used||0));
+  return sum+Math.round((1500+damage*260+used*120)*q.price);
+ },0);
+ if(total<=0)return 0;
+ const sponsorFund=Math.min(total,Math.max(0,Number(sponsorIncome||0)));
+ game.cash-=total;
+ recordFinance("repairs",total,"Otomatik yarış bakımı · sponsorluk gelirinden "+fmt(sponsorFund));
+ t.car.forEach(p=>{
+  const q=qualities.find(x=>x.name===p.quality)||qualities[1];
+  p.condition=100;p.used=0;
+  p.seasonLimit=Math.round(100*q.durability);
+ });
+ t.damage=0;
+ game.lastMaintenance={season:game.season,race:game.race,cost:total,sponsorFund};
+ log("Otomatik bakım tamamlandı. "+fmt(total)+" bakım gideri sponsorluk gelirinden karşılandı.");
+ return total;
+}
+function applyCarDevelopment(rankMap,overallMap){
+ const orderedQuality=["Ekonomik","Standart","Performans","Profesyonel"];
+ const report=[];
+ game.teams.forEach(tm=>{
+  const rank=rankMap[tm.id]||game.teams.length;
+  const ov=overallMap[tm.id]||teamOverall(tm);
+  const isPlayer=tm.id===game.playerTeam;
+  let allowance=rank<=3||ov>=78?1:(rank<=6||ov>=68?2:3);
+  const qualityCap=rank<=3||ov>=78?2:3; // elite teams cannot rush to top-spec parts
+  let funds=isPlayer?game.cash:Number(tm.budget||0);
+  let upgrades=0,spent=0;
+  // The weakest-performing teams receive the largest development allowance,
+  // but every upgrade still requires available cash.
+  const candidates=tm.car.slice().sort((a,b)=>{
+   const qa=orderedQuality.indexOf(a.quality),qb=orderedQuality.indexOf(b.quality);
+   return qa-qb || a.condition-b.condition;
+  });
+  for(const part of candidates){
+   if(upgrades>=allowance)break;
+   const current=orderedQuality.indexOf(part.quality);
+   const next=current+1;
+   if(current<0||next>=orderedQuality.length||next>qualityCap)continue;
+   const cost=Math.round(partCost(part.id,orderedQuality[next])*.075+45000);
+   if(funds<cost)continue;
+   funds-=cost;spent+=cost;upgrades++;
+   part.quality=orderedQuality[next];
+   part.condition=100;part.used=0;
+   part.seasonLimit=Math.round(100*qualities.find(q=>q.name===part.quality).durability);
+   report.push(tm.name+": "+parts.find(x=>x.id===part.id).name+" → "+part.quality);
+  }
+  if(isPlayer){
+   game.cash=funds;
+   recordFinance("other",spent,"Sezonluk araç geliştirme yatırımı");
+   tm.budget=game.cash;
+  }else tm.budget=funds;
+  tm.lastDevelopment={season:game.season,rank,overall:ov,upgrades,spent};
+ });
+ if(report.length)news("Sezonluk araç geliştirme: "+report.slice(0,6).join(" · ")+(report.length>6?" · …":""));
+}
+const _finishSeasonV8Core=finishSeasonCore;
+function finishSeason(){
+ const oldSeason=game.season;
+ const ranking=game.teams.slice().sort((a,b)=>(b.seasonPoints||0)-(a.seasonPoints||0));
+ const rankMap={},overallMap={};
+ ranking.forEach((tm,i)=>{rankMap[tm.id]=i+1;overallMap[tm.id]=teamOverall(tm)});
+ const cashBefore=game.cash;
+ let playerAward=0;
+ ranking.forEach((tm,i)=>{
+  const participation=250000;
+  const championship=i===0?2250000:i===1?1350000:i===2?900000:i===3?600000:i===4?450000:i===5?350000:i===6?250000:i===7?175000:i===8?100000:0;
+  const award=participation+championship;
+  tm.budget=(tm.budget||0)+award;
+  tm.lastSeasonAward=award;
+  if(tm.id===game.playerTeam){
+   playerAward=award;
+   recordFinance("prizeIncome",award,"Sezon "+oldSeason+" · "+(i+1)+". sıra ödülü");
+  }
+ });
+ news("Sezon "+oldSeason+" sıralama ödemeleri yapıldı. Katılım ve şampiyonluk ödülleri dağıtıldı.");
+ _finishSeasonV8Core();
+ // Ignore legacy end-of-season passive sponsor cash; retain only earned award.
+ game.cash=cashBefore+playerAward;
+ applyCarDevelopment(rankMap,overallMap);
+ if(team())team().budget=game.cash;
+ render();save();
+}
+async function runRaceCore(){
+ // The race engine reveals the individual finish order asynchronously.
+ return await runRaceCoreBase();
+}
+let raceBusyV8=false;
+async function runRace(){
+ if(raceBusyV8)return;
+ if(!game||!game.started)return;
+ const t=team();
+ if(!t)return alert("Takım kaydı bulunamadı.");
+ if(game.race>game.calendar)return alert("Sezon tamamlandı. Yeni sezon hazırlanıyor.");
+ if(t.drivers.length!==2||t.drivers.map(driver).some(d=>!d||Number(d.contract||0)<=0))
+  return alert("Yarışa çıkmak için iki pilot koltuğunda da geçerli sözleşmeli sürücü bulunmalı.");
+ ensureSponsorOffers();
+ const chosen=selectedSponsorIds().map(id=>game.sponsorOffers.find(x=>x.id===id)).filter(Boolean);
+ if(chosen.length!==5)return alert("Beş otomatik sponsor anlaşması hazırlanamadı. Sayfayı yenileyip tekrar dene.");
+ raceBusyV8=true;
+ const btn=document.querySelector('#racePage button[onclick="runRace()"]');
+ if(btn){btn.disabled=true;btn.textContent="SPONSORLUK VE OTOMATİK BAKIM HAZIRLANIYOR…";}
+ try{
+  await runRaceCore();
+ }catch(err){
+  console.error("Race Manager V8 race error:",err);
+  alert("Yarış sırasında hata oluştu: "+(err&&err.message?err.message:"Bilinmeyen hata"));
+ }finally{
+  raceBusyV8=false;
+  if(game){render();save();}
+ }
+}
+function renderRace(){
+ if(!game.started)return;
+ let t=team();
+ ensureSponsorOffers();
+ const stage=stages[(game.race-1)%stages.length];
+ const n=navigator(t.navigator);
+ const sponsor=sponsorPanelHTML();
+ const last=game.lastRace;
+ $("racePage").innerHTML=`
+ <div class="panel">
+  <span class="tag">SEZON ${game.season} · ETAP ${game.race}/${game.calendar}</span>
+  <h3 style="margin-top:10px">${stage.name}</h3>
+  <p>${stage.surface} · Baz etap süresi ${stage.base} dakika · Zorluk ${stage.difficulty.toFixed(2)}</p>
+  <div class="statline"><span>Takım OVERALL</span><b>${teamOverall(t)}</b></div>
+  <div class="statline"><span>Araç OVERALL</span><b>${carRating(t)}</b></div>
+  <div class="statline"><span>Navigatör</span><b>${n?n.name+" · OV "+n.ov:"Yok"}</b></div>
+  <div class="statline"><span>Lastik</span><b>${(tireTypes.find(x=>x.id===t.tire)||tireTypes[1]).name}</b></div>
+  <label>Etap temposu</label>
+  <select onchange="setRaceStrategy('pace',this.value)">
+   <option value="safe" ${(t.pace||"balanced")==="safe"?"selected":""}>Temkinli</option>
+   <option value="balanced" ${(t.pace||"balanced")==="balanced"?"selected":""}>Dengeli</option>
+   <option value="push" ${(t.pace||"balanced")==="push"?"selected":""}>Saldırgan</option>
+  </select>
+  <label>Sürüş riski</label>
+  <select onchange="setRaceStrategy('riskMode',this.value)">
+   <option value="low" ${(t.riskMode||"normal")==="low"?"selected":""}>Düşük</option>
+   <option value="normal" ${(t.riskMode||"normal")==="normal"?"selected":""}>Normal</option>
+   <option value="high" ${(t.riskMode||"normal")==="high"?"selected":""}>Yüksek</option>
+  </select>
+  <div class="notice green">Araç bakımı yarış öncesinde otomatik yapılır. Bakım bedeli öncelikle bu yarışın sponsorluk gelirinden karşılanır.</div>
+  <button class="primary" style="width:100%;margin-top:8px" onclick="runRace()">ETABI BAŞLAT</button>
+  <button class="small danger" style="width:100%;margin-top:8px" onclick="skipRace()">ETABI PAS GEÇ</button>
+ </div>
+ ${sponsor}
+ ${last?`<div class="panel" style="margin-top:10px"><h3>Son etap: ${last.name}</h3><p>${last.weather} · Derecen ${last.position||"DNF"}. · Zaman ${last.time}</p>${(last.results||[]).map((r,i)=>`<div class="row log"><span>${i+1}. ${r.driver} · ${r.team}</span><b>${r.time}</b></div>`).join("")}</div>`:""}
+ ${game.lastMaintenance?`<div class="panel" style="margin-top:10px"><h3>Son otomatik bakım</h3><div class="statline"><span>Toplam bakım gideri</span><b>${fmt(game.lastMaintenance.cost)}</b></div><div class="statline"><span>Sponsorluk gelirinden karşılanan</span><b class="green">${fmt(game.lastMaintenance.sponsorFund)}</b></div></div>`:""}`;
+}
+
+
+/* ================= RACE MANAGER TR V9 =================
+   Motorsport facilities, controlled in-season development,
+   navigator contracts and updated championship scoring.
+*/
+const facilityCatalogV9=[
+ {id:"factory",name:"Üretim ve Mühendislik Fabrikası",desc:"Mekanik verimlilik, üretim kalitesi ve parça entegrasyonu.",costs:[1800000,2900000,4400000,6500000,9200000],bonus:.20},
+ {id:"wind",name:"Rüzgâr Tüneli ve Aero Merkezi",desc:"Aerodinamik paket, yere basma kuvveti ve sürükleme optimizasyonu.",costs:[2300000,3600000,5400000,7900000,11000000],bonus:.34},
+ {id:"composite",name:"Kompozit ve Şasi Laboratuvarı",desc:"Şasi rijitliği, ağırlık dağılımı ve dayanıklılık çalışmaları.",costs:[1600000,2600000,4100000,6100000,8800000],bonus:.22},
+ {id:"simulator",name:"Sürücü ve Yarış Simülatörü",desc:"Sürücü hazırlığı, veri analizi ve etap kararlarının iyileştirilmesi.",costs:[1400000,2300000,3700000,5600000,8200000],bonus:.16}
+];
+function ensureFacilitiesV9(){
+ if(!game.facilities || typeof game.facilities!=="object")game.facilities={};
+ facilityCatalogV9.forEach(f=>{
+  const old=game.facilities[f.id];
+  game.facilities[f.id]={level:clamp(Math.floor(Number(old?.level||0)),0,5)};
+ });
+ if(!game.developmentState)game.developmentState={season:game.season,used:0,lastRace:0};
+ if(game.developmentState.season!==game.season)game.developmentState={season:game.season,used:0,lastRace:0};
+ game.teams.forEach(tm=>(tm.car||[]).forEach(part=>{part.development=clamp(Number(part.development||0),0,4)}));
+ if(game.navigatorChanges==null)game.navigatorChanges=0;
+}
+function facilityLevel(id){ensureFacilitiesV9();return game.facilities[id]?.level||0}
+function facilityTotalLevel(){return facilityCatalogV9.reduce((sum,f)=>sum+facilityLevel(f.id),0)}
+function facilityBonusV9(){
+ return facilityCatalogV9.reduce((sum,f)=>sum+facilityLevel(f.id)*f.bonus,0);
+}
+function carRating(t){
+ const base=t.car.reduce((sum,p)=>{
+  const def=parts.find(x=>x.id===p.id),q=qualities.find(x=>x.name===p.quality)||qualities[1];
+  const development=Number(p.development||0);
+  return sum+def.base*q.performance*(1+development*.006)*p.condition/100;
+ },0)/Math.max(1,t.car.length);
+ const facilityContribution=t.id===game.playerTeam?facilityBonusV9():0;
+ return Math.round((base+facilityContribution)*10)/10;
+}
+function teamOverall(t){
+ const ds=t.drivers.map(driver).filter(Boolean);
+ const avg=ds.length?ds.reduce((sum,d)=>sum+d.ov,0)/ds.length:35;
+ const n=navigator(t.navigator);
+ const simulator=t.id===game.playerTeam?facilityLevel("simulator")*.22:0;
+ return Math.round(avg*.48+carRating(t)*.30+t.reputation*.12+(n?n.ov:40)*.10+simulator);
+}
+function upgradeFacilityV9(id){
+ ensureFacilitiesV9();
+ const f=facilityCatalogV9.find(x=>x.id===id),entry=game.facilities[id];
+ if(!f||entry.level>=5)return alert("Bu tesis en yüksek seviyede.");
+ const cost=f.costs[entry.level];
+ if(game.cash<cost)return alert("Bütçe yetersiz. Gerekli yatırım: "+fmt(cost));
+ if(!confirm(f.name+" tesisini seviye "+(entry.level+1)+" yapmak için "+fmt(cost)+" yatırım yapılsın mı?"))return;
+ game.cash-=cost;entry.level++;
+ recordFinance("other",cost,"Tesis yatırımı: "+f.name+" · Seviye "+entry.level);
+ log(f.name+" seviye "+entry.level+" oldu.");
+ news(f.name+" yatırımı tamamlandı. Araç geliştirme kapasitesi arttı.");
+ render();save();
+}
+function developmentLimitV9(){
+ return Math.min(4,1+Math.floor((facilityLevel("factory")+facilityLevel("wind")+facilityLevel("composite"))/3));
+}
+function developmentSeasonLimitV9(){
+ return 2+Math.min(6,Math.floor((facilityTotalLevel())/2));
+}
+function developCarPartV9(partId){
+ ensureFacilitiesV9();
+ const t=team(),p=t.car.find(x=>x.id===partId);
+ if(!p)return;
+ if(facilityLevel("factory")+facilityLevel("wind")+facilityLevel("composite")<2)return alert("Araç geliştirmek için fabrika, rüzgâr tüneli veya kompozit laboratuvarında toplam en az iki tesis seviyesi kurmalısın.");
+ if(game.developmentState.used>=developmentSeasonLimitV9())return alert("Bu sezon için geliştirme kapasitesi doldu. Yeni sezonu bekle veya tesislerini geliştir.");
+ if(game.developmentState.lastRace===game.race)return alert("Aynı yarış haftasında ikinci bir araç geliştirmesi yapılamaz.");
+ const cap=developmentLimitV9(),current=Number(p.development||0);
+ if(current>=cap)return alert("Bu parçanın mevcut tesis seviyenle ulaşabileceği geliştirme sınırına geldin.");
+ const cost=Math.round(1050000*Math.pow(current+1,1.32)*(1+current*.18));
+ if(game.cash<cost)return alert("Bütçe yetersiz. Gerekli geliştirme yatırımı: "+fmt(cost));
+ if(!confirm(parts.find(x=>x.id===partId).name+" için "+(current+1)+". seviye mühendislik paketi "+fmt(cost)+" tutacak. Onaylıyor musun?"))return;
+ game.cash-=cost;p.development=current+1;
+ game.developmentState.used++;game.developmentState.lastRace=game.race;
+ recordFinance("other",cost,"Araç mühendislik geliştirmesi: "+parts.find(x=>x.id===partId).name+" · Seviye "+p.development);
+ log(parts.find(x=>x.id===partId).name+" mühendislik geliştirmesi seviye "+p.development+" oldu.");
+ render();save();
+}
+function renderCar(){
+ if(!game.started)return;
+ ensureFacilitiesV9();
+ const t=team(),cap=developmentLimitV9(),seasonLimit=developmentSeasonLimitV9();
+ const facilityHTML=facilityCatalogV9.map(f=>{
+  const level=facilityLevel(f.id),next=f.costs[level];
+  return `<div class="card" style="margin:8px 0"><div class="row"><b>${f.name}</b><span class="tag">Seviye ${level}/5</span></div><p class="smalltext">${f.desc}</p><div class="bar"><i style="width:${level*20}%"></i></div><div class="statline"><span>OVERALL katkısı</span><b class="green">+${(f.bonus*level).toFixed(2)}</b></div>${level<5?`<button class="small success" onclick="upgradeFacilityV9('${f.id}')" ${game.cash<next?"disabled":""}>Tesisi geliştir · ${fmt(next)}</button>`:"<span class='tag'>Maksimum seviye</span>"}</div>`;
+ }).join("");
+ const partHTML=t.car.map(p=>{
+  const base=parts.find(x=>x.id===p.id),used=clamp(p.used/p.seasonLimit*100,0,100),dev=Number(p.development||0);
+  const cost=Math.round(1050000*Math.pow(dev+1,1.32)*(1+dev*.18));
+  const blocked=facilityTotalLevel()<2||dev>=cap||game.developmentState.used>=seasonLimit||game.developmentState.lastRace===game.race;
+  return `<div class="panel" style="margin-top:9px"><div class="row"><b>${base.name}</b><span class="tag">Mühendislik ${dev}/${cap}</span></div><div class="row"><small class="muted">Dayanıklılık</small><b class="${p.condition<30?'red':'green'}">${Math.round(p.condition)}%</b></div><div class="bar"><i style="width:${p.condition}%;background:${p.condition<30?'var(--red)':'var(--green)'}"></i></div><div class="statline"><span>Sezonluk kullanım</span><b>${Math.round(p.used)} / ${p.seasonLimit}</b></div><div class="bar"><i style="width:${used}%;background:var(--gold)"></i></div><div class="statline"><span>Parça geliştirme etkisi</span><b>+${(dev*.6).toFixed(1)} teknik puan</b></div><button class="small primary" style="width:100%;margin-top:8px" onclick="developCarPartV9('${p.id}')" ${blocked||game.cash<cost?"disabled":""}>Mühendislik paketi geliştir · ${fmt(cost)}</button></div>`;
+ }).join("");
+ $("carPage").innerHTML=`
+ <div class="panel"><div class="row"><b>Araç OVERALL</b><strong class="gold">${carRating(t)}</strong></div><p>Parçaların kalite sınıfı sezon başında belirlenir. Sezon içinde teknik yatırımlar ve mühendislik paketleriyle sınırlı performans artışı sağlayabilirsin.</p><label>Yarış lastiği</label><select onchange="setTire(this.value)">${tireTypes.map(x=>`<option value="${x.id}" ${t.tire===x.id?"selected":""}>${x.name} · Tutuş ${x.grip} · Dayanıklılık ${x.wear}</option>`).join("")}</select><p>Yağmur lastiği ıslak zeminde avantaj sağlar. Yumuşak lastik hızlı ancak çabuk aşınır; sert lastik dayanıklıdır.</p><div class="grid3"><div class="stat"><small>TESİS SEVİYESİ</small><strong>${facilityTotalLevel()}</strong></div><div class="stat"><small>SEZON GELİŞİMİ</small><strong>${game.developmentState.used}/${seasonLimit}</strong></div><div class="stat"><small>PARÇA GELİŞİM TAVANI</small><strong>${cap}</strong></div></div></div>
+ <div class="panel" style="margin-top:10px"><h3>Motorsporları tesisleri</h3><p>Fabrika, rüzgâr tüneli, kompozit laboratuvarı ve simülatör yatırımları takımın uzun vadeli teknik kapasitesini artırır. Tesis yatırımları anında şampiyonluk getirmez; avantajlar kademeli ve sınırlıdır.</p>${facilityHTML}</div>
+ <div class="panel" style="margin-top:10px"><h3>Sezon içi araç mühendisliği</h3><p>Geliştirme için en az iki toplam tesis seviyesi gerekir. Her parça sınırlı sayıda geliştirilebilir ve her yarış haftasında yalnızca bir geliştirme yapılabilir.</p>${partHTML}</div>`;
+}
+function changeNavigator(){
+ ensureFacilitiesV9();
+ const t=team(),select=$("navSelect"),n=select?navigator(select.value):null;
+ if(game.navigatorChanges>=1)return alert("Bu sezon navigatör sözleşmesi/değişikliği hakkını kullandın.");
+ if(!n)return alert("Lütfen pazardan bir navigatör seç.");
+ if(n.id===t.navigator)return alert("Bu navigatör zaten takımında.");
+ const fee=Math.round(n.ov*n.ov*650);
+ if(game.cash<fee)return alert("Bütçe yetersiz. Sözleşme bedeli: "+fmt(fee));
+ const old=navigator(t.navigator);
+ if(old){old.team=null;old.contract=0;}
+ if(n.team){
+  const previous=game.teams.find(x=>x.id===n.team);
+  if(previous){previous.navigator=null;}
+ }
+ n.team=t.id;n.contract=2;n.contractSeason=game.season;
+ t.navigator=n.id;t.navigatorContract=2;
+ game.cash-=fee;game.navigatorChanges++;
+ recordFinance("transfers",fee,"Navigatör sözleşmesi: "+n.name+" · 2 sezon");
+ log(n.name+" ile 2 sezonluk navigatör sözleşmesi imzalandı.");
+ news(n.name+" "+t.name+" takımına katıldı.");
+ render();save();
+}
+function renderMarket(){
+ if(!game.started)return;
+ const t=team(),own=t.drivers.map(driver).filter(Boolean);
+ const incoming=game.drivers.filter(d=>d.team!==t.id&&!d.retired).sort((a,b)=>b.ov-a.ov);
+ const navs=game.navigators.filter(n=>n.id!==t.navigator).sort((a,b)=>b.ov-a.ov);
+ const current=navigator(t.navigator);
+ $("marketPage").innerHTML=`
+ <div class="panel"><h3>Sürücü transferi</h3><p>Sezon içinde bir sürücü değişikliği yapabilirsin.</p><label>Gönderilecek sürücü</label><select id="outgoingDriver">${own.map(d=>`<option value="${d.id}">${d.name} · ${d.ov} OV</option>`).join("")}</select><label>Alınacak sürücü</label><select id="incomingDriver">${incoming.map(d=>`<option value="${d.id}">${d.name} · ${d.ov} OV · ${fmt(transferCost(d))}</option>`).join("")}</select><button class="primary" style="width:100%" onclick="transferSwap()" ${game.transfersUsed?"disabled":""}>TRANSFERİ TAMAMLA (${game.transfersUsed||0}/1)</button></div>
+ <div class="panel" style="margin-top:10px"><h3>Navigatör sözleşmesi</h3>
+ ${current?`<div class="statline"><span>Mevcut navigatör</span><b>${current.name} · OV ${current.ov}</b></div><div class="statline"><span>Sözleşme süresi</span><b>${current.contract??t.navigatorContract??"—"} sezon</b></div>`:"<p>Takımında navigatör bulunmuyor.</p>"}
+ <p>Navigatörle 2 sezonluk sözleşme imzalayabilirsin. Mevcut navigatörün varsa yeni sözleşme eski sözleşmenin yerini alır.</p>
+ <label>Yeni navigatör</label><select id="navSelect">${navs.map(n=>`<option value="${n.id}">${n.name} · OV ${n.ov} · Odak ${n.focus} · Bedel ${fmt(n.ov*n.ov*650)}${n.team?" · "+(getTeam(n.team)?.name||"Başka takım"):" · Serbest"}</option>`).join("")}</select>
+ <button class="success" style="width:100%;margin-top:8px" onclick="changeNavigator()" ${game.navigatorChanges>=1||!navs.length?"disabled":""}>2 SEZONLUK SÖZLEŞME İMZALA (${game.navigatorChanges||0}/1)</button>
+ <p class="smalltext">Sözleşme bedeli imza anında ödenir. Navigatör maaşı yarış başına finans tablosuna yansıtılır.</p></div>
+ <h3 style="margin-top:14px">Sürücü havuzu</h3>${incoming.slice(0,24).map(d=>`<div class="card" style="margin:7px 0"><div class="driver"><b>${d.name}</b><b class="gold">${d.ov} OV</b></div><p>${d.team?getTeam(d.team)?.name:"Serbest"} · ${d.age} yaş · Potansiyel ${d.potential} · Değer ${fmt(transferCost(d))}</p></div>`).join("")}`;
+}
+function renderTeam(){
+ if(!game.started)return;
+ const t=team(),ds=t.drivers.map(driver).filter(Boolean),n=navigator(t.navigator);
+ $("teamPage").innerHTML=`<div class="panel"><div class="row"><h3>${t.name}</h3><span class="tag">OV ${teamOverall(t)}</span></div><div class="grid3"><div><small class="muted">Bütçe</small><h3>${fmt(game.cash)}</h3></div><div><small class="muted">İtibar</small><h3>${t.reputation}</h3></div><div><small class="muted">Takım değeri</small><h3>${fmt(t.value)}</h3></div></div><div class="statline"><span>Galibiyet / podyum</span><b>${t.wins} / ${t.podiums}</b></div><div class="statline"><span>Şampiyonluk</span><b>${t.championships}</b></div><div class="statline"><span>Toplam start</span><b>${t.starts}</b></div></div><div class="panel" style="margin-top:10px"><h3>Sürücü kadrosu</h3>${ds.map(d=>`<div class="card" style="margin:8px 0"><div class="driver"><b>${d.name}</b><span class="gold">OV ${d.ov}</span></div><p>Yaş ${d.age} · Potansiyel ${d.potential} · Tecrübe ${d.experience.toFixed(1)}</p><div class="statline"><span>Sözleşme</span><b>${d.contract} sezon</b></div><div class="statline"><span>Maaş / yarış</span><b>${fmt(d.salary)}</b></div><div class="statline"><span>Galibiyet / podyum</span><b>${d.wins} / ${d.podiums}</b></div></div>`).join("")}</div><div class="panel" style="margin-top:10px"><h3>Navigatör</h3>${n?`<b>${n.name}</b> · OV ${n.ov}<div class="statline"><span>Sözleşme</span><b>${n.contract??t.navigatorContract??"—"} sezon</b></div><div class="statline"><span>Odaklanma</span><b>${n.focus}/100</b></div><div class="statline"><span>Tecrübe</span><b>${n.experience} yıl</b></div><div class="statline"><span>Maaş / yarış</span><b>${fmt(n.salary)}</b></div>`:"Navigatör yok."}<p>Navigatör; tempo notları, hata riski ve etap süresini etkiler. Sözleşme için Transferler sekmesini kullan.</p></div>`;
+}
+function finishSeasonCore(){
+ // Keep the original season transition, but make navigator agreements expire cleanly.
+ const old=game.season;
+ const sorted=[...game.teams].sort((a,b)=>b.seasonPoints-a.seasonPoints);
+ const champ=sorted[0],rank=sorted.findIndex(t=>t.id===game.playerTeam)+1;
+ sorted.forEach((tm,i)=>{
+  tm.history.push({season:old,position:i+1,points:tm.seasonPoints,wins:tm.seasonWins,podiums:tm.seasonPodiums});
+  if(i===0)tm.championships++;
+ });
+ game.drivers.forEach(d=>{
+  d.seasons=(d.seasons||0)+1;
+  d.history.push({season:old,ov:d.ov,team:d.team?getTeam(d.team)?.name||"Serbest":"Serbest",wins:d.wins,points:d.careerPoints});
+  if(d.age<29)d.ov=clamp(d.ov+Math.round(rand(0,2)),35,99);else if(d.age>34)d.ov=clamp(d.ov-Math.round(rand(0,2)),35,99);
+  d.age++;
+  if(d.contract>0)d.contract--;
+  if(d.age>=42&&Math.random()<.45){d.retired=true;if(d.team){let tm=getTeam(d.team);tm.drivers=tm.drivers.filter(x=>x!==d.id)}d.team=null;news(d.name+" emekli oldu.");}
+  d.price=moneyRound(d.ov*d.ov*110+rand(1e5,5e5));d.salary=moneyRound(d.ov*d.ov*12+rand(3e4,9e4));
+ });
+ game.history.push({season:old,champion:champ.name,playerRank:rank,playerPoints:team().seasonPoints});
+ news("Sezon "+old+" şampiyonu: "+champ.name);
+ if(champ.id===game.playerTeam)team().reputation=clamp(team().reputation+8,1,99);else team().reputation=clamp(team().reputation-1,1,99);
+ if(rank<=game.seasonGoal){let bonus=600000+(6-rank)*150000;game.cash+=bonus;news("Sezon hedefi bonusu: "+fmt(bonus));}else team().reputation=clamp(team().reputation-3,1,99);
+ game.drivers.filter(d=>d.retired).forEach(d=>{let idx=game.drivers.indexOf(d),rookie=makeDriver(idx+2000+old*100);rookie.id="R"+old+"_"+idx;game.drivers[idx]=rookie;});
+ // Navigator contract expires at season end. The team must sign a new one.
+ const playerNav=navigator(team().navigator);
+ if(playerNav){
+  playerNav.contract=Math.max(0,Number(playerNav.contract||1)-1);
+  if(playerNav.contract<=0){playerNav.team=null;team().navigator=null;team().navigatorContract=0;news(playerNav.name+" navigatör sözleşmesi sona erdi. Yeni sözleşme imzalanmalı.");}
+  else team().navigatorContract=playerNav.contract;
+ }
+ game.season++;game.race=1;game.transfersUsed=0;game.navigatorChanges=0;
+ game.developmentState={season:game.season,used:0,lastRace:0};
+ game.teams.forEach(tm=>{tm.seasonPoints=0;tm.seasonWins=0;tm.seasonPodiums=0;tm.seasonDriverPoints=0;tm.car.forEach(p=>{p.used=0;p.seasonLimit=Math.round(100*qualities.find(x=>x.name===p.quality).durability);});});
+ game.drivers.forEach(d=>{d.seasonPoints=0;if(d.team&&d.contract<=0){let tm=getTeam(d.team);if(tm)tm.drivers=tm.drivers.filter(x=>x!==d.id);d.team=null;news(d.name+" serbest kaldı.");}});
+ aiManage();
+ if(old%3===0){game.rules=pick(ruleSets);game.rulesHistory.push({afterSeason:old,...game.rules});news("Yeni teknik yönetmelik: "+game.rules.name);}
+ const sponsor=Math.round(team().reputation*12000+teamOverall(team())*8000);game.cash+=sponsor;game.lastSeasonIncome=sponsor;
+ game.seasonGoal=clamp(rank+1,2,8);log("Sezon "+old+" tamamlandı. "+rank+". sıra.");
+ render();save();
+}
+function renderRace(){
+ if(!game.started)return;
+ const t=team(),blocked=needsRepair(t),stage=stages[(game.race-1)%stages.length],n=navigator(t.navigator);
+ $("racePage").innerHTML=`<div class="panel"><span class="tag">SEZON ${game.season} · YARIŞ ${game.race}/${game.calendar}</span><h3 style="margin-top:10px">${stage.name}</h3><p>${stage.surface} · Yarış uzunluğu simülasyonu ${stage.base} dakika baz zaman · Zorluk ${stage.difficulty.toFixed(2)}</p><div class="statline"><span>Takım OVERALL</span><b>${teamOverall(t)}</b></div><div class="statline"><span>Araç OVERALL</span><b>${carRating(t)}</b></div><div class="statline"><span>Navigatör</span><b>${n?n.name+" · OV "+n.ov:"Yok"}</b></div><div class="statline"><span>Lastik</span><b>${tireTypes.find(x=>x.id===t.tire)?.name||"Orta"}</b></div><label>Yarış temposu</label><select onchange="setRaceStrategy('pace',this.value)"><option value="safe" ${(t.pace||"balanced")==="safe"?"selected":""}>Temkinli · düşük risk, yavaş tempo</option><option value="balanced" ${(t.pace||"balanced")==="balanced"?"selected":""}>Dengeli · standart tempo</option><option value="push" ${(t.pace||"balanced")==="push"?"selected":""}>Saldırgan · hızlı tempo, yüksek risk</option></select><label>Sürüş riski</label><select onchange="setRaceStrategy('riskMode',this.value)"><option value="low" ${(t.riskMode||"normal")==="low"?"selected":""}>Düşük risk</option><option value="normal" ${(t.riskMode||"normal")==="normal"?"selected":""}>Normal risk</option><option value="high" ${(t.riskMode||"normal")==="high"?"selected":""}>Yüksek risk</option></select>${blocked.length?`<div class="notice red">Yarış engeli: ${blocked.map(p=>parts.find(x=>x.id===p.id).name).join(", ")} onarılmalı.</div>`:`<div class="notice green">Araç yarışa hazır.</div>`}<button class="warning" style="width:100%" onclick="openService()">SERVİS ALANINA GİR</button><button class="primary" style="width:100%;margin-top:8px" onclick="runRace()" ${blocked.length?"disabled":""}>YARIŞI BAŞLAT</button><button class="small danger" style="width:100%;margin-top:8px" onclick="skipRace()">YARIŞI PAS GEÇ</button></div>${game.lastRace?`<div class="panel" style="margin-top:10px"><h3>Son yarış: ${game.lastRace.name}</h3><p>${game.lastRace.weather} · ${game.lastRace.tyre} lastik · Derecen ${game.lastRace.position||"DNF"} · ${game.lastRace.time}</p>${(game.lastRace.results||[]).map((r,i)=>`<div class="row log"><span>${i+1}. ${r.driver} · ${r.team}</span><b>${r.time}</b></div>`).join("")}</div>`:""}`;
+}
+
+setInterval(()=>{if(game)save()},5000);
+/* ================= RACE MANAGER V10 =================
+   Empty-seat driver signing + complete English interface.
+*/
+function signDriverV10(driverId){
+ const t=team(),d=driver(driverId);
+ if(!t||!d)return alert("Driver record not found.");
+ if(t.drivers.length>=2)return alert("Both driver seats are already occupied.");
+ if(d.retired)return alert("This driver has retired.");
+ if(d.team===t.id)return alert("This driver is already signed to your team.");
+ const fee=transferCost(d);
+ if(game.cash<fee)return alert("Insufficient funds. Required signing fee: "+fmt(fee));
+ const seat=t.drivers.length+1;
+ const formerTeam=d.team?getTeam(d.team):null;
+ const formerName=formerTeam?formerTeam.name:"Free agent";
+ if(!confirm("Sign "+d.name+" to Driver Seat "+seat+" for "+fmt(fee)+" on a 2-season contract?"))return;
+ if(formerTeam){
+  formerTeam.drivers=formerTeam.drivers.filter(id=>id!==d.id);
+  formerTeam.budget=(formerTeam.budget||0)+Math.round(fee*.65);
+ }
+ d.team=t.id;
+ d.contract=2;
+ d.contractSeason=game.season;
+ t.drivers.push(d.id);
+ game.cash-=fee;
+ if(typeof recordFinance==="function")recordFinance("transfers",fee,"Driver signing: "+d.name+" · 2 seasons");
+ if(typeof log==="function")log(d.name+" signed from "+formerName+".");
+ if(typeof news==="function")news(d.name+" joined "+t.name+".");
+ if(typeof aiManage==="function")aiManage();
+ render();save();
+}
+function renderMarket(){
+ if(!game.started)return;
+ const t=team();
+ const own=t.drivers.map(driver).filter(Boolean);
+ const vacancies=Math.max(0,2-own.length);
+ const candidates=game.drivers.filter(d=>d.team!==t.id&&!d.retired).sort((a,b)=>b.ov-a.ov);
+ const navs=game.navigators.filter(n=>n.id!==t.navigator).sort((a,b)=>b.ov-a.ov);
+ const current=navigator(t.navigator);
+ const driverCards=candidates.map(d=>{
+  const owner=d.team?getTeam(d.team)?.name||"Another team":"Free agent";
+  const fee=transferCost(d);
+  return `<div class="card" style="margin:8px 0"><div class="driver"><b>${d.name}</b><b class="gold">OV ${d.ov}</b></div><p>${owner} · Age ${d.age} · Potential ${d.potential} · Signing fee ${fmt(fee)}</p><div class="statline"><span>Contract</span><b>2 seasons</b></div><div class="statline"><span>Race salary</span><b>${fmt(d.salary)}</b></div><button class="small success" style="width:100%;margin-top:7px" onclick="signDriverV10('${d.id}')" ${vacancies<=0||game.cash<fee?"disabled":""}>SIGN DRIVER ${vacancies>0?"TO SEAT "+(own.length+1):""}</button></div>`;
+ }).join("");
+ $("marketPage").innerHTML=`
+ <div class="panel">
+  <h3>Driver lineup</h3>
+  <div class="grid3">
+   <div class="stat"><small>FILLED SEATS</small><strong>${own.length}/2</strong></div>
+   <div class="stat"><small>OPEN SEATS</small><strong>${vacancies}</strong></div>
+   <div class="stat"><small>AVAILABLE BUDGET</small><strong>${fmt(game.cash)}</strong></div>
+  </div>
+  ${own.map((d,i)=>`<div class="statline"><span>Driver Seat ${i+1}</span><b>${d.name} · OV ${d.ov} · ${d.contract} seasons</b></div>`).join("")}
+  ${vacancies?`<div class="notice">Your team has ${vacancies} empty driver seat${vacancies>1?"s":""}. Choose a driver below and sign a 2-season contract. You can sign drivers directly; you do not need to release an existing driver first.</div>`:`<div class="notice green">Both driver seats are filled. You can use the transfer option when the season transfer window is available.</div>`}
+ </div>
+ <div class="panel" style="margin-top:10px">
+  <h3>Driver market</h3>
+  <p>Sign a free agent or negotiate a transfer from another team. Signing fees are paid immediately; driver salaries are charged during the season.</p>
+  ${driverCards||"<p>No drivers are currently available.</p>"}
+  ${own.length===2?`<hr><h3>Driver transfer</h3><p>Replace one of your signed drivers with another driver from the market.</p><label>Driver to release</label><select id="outgoingDriver">${own.map(d=>`<option value="${d.id}">${d.name} · OV ${d.ov}</option>`).join("")}</select><label>Incoming driver</label><select id="incomingDriver">${candidates.map(d=>`<option value="${d.id}">${d.name} · OV ${d.ov} · ${fmt(transferCost(d))}</option>`).join("")}</select><button class="primary" style="width:100%" onclick="transferSwap()" ${game.transfersUsed?"disabled":""}>COMPLETE TRANSFER (${game.transfersUsed||0}/1)</button>`:""}
+ </div>
+ <div class="panel" style="margin-top:10px">
+  <h3>Navigator contract</h3>
+  ${current?`<div class="statline"><span>Current navigator</span><b>${current.name} · OV ${current.ov}</b></div><div class="statline"><span>Contract</span><b>${current.contract??t.navigatorContract??"—"} seasons</b></div>`:"<p>No navigator is currently signed.</p>"}
+  <p>Sign a navigator for two seasons. The signing fee is paid immediately.</p>
+  <label>Available navigator</label>
+  <select id="navSelect">${navs.map(n=>`<option value="${n.id}">${n.name} · OV ${n.ov} · Focus ${n.focus} · Fee ${fmt(n.ov*n.ov*650)}</option>`).join("")}</select>
+  <button class="success" style="width:100%;margin-top:8px" onclick="changeNavigator()" ${game.navigatorChanges>=1||!navs.length?"disabled":""}>SIGN NAVIGATOR (${game.navigatorChanges||0}/1)</button>
+ </div>`;
+}
+function changeNavigator(){
+ ensureFacilitiesV9();
+ const t=team(),select=$("navSelect"),n=select?navigator(select.value):null;
+ if(game.navigatorChanges>=1)return alert("You have already used your navigator change this season.");
+ if(!n)return alert("Select a navigator from the market.");
+ if(n.id===t.navigator)return alert("This navigator is already signed to your team.");
+ const fee=Math.round(n.ov*n.ov*650);
+ if(game.cash<fee)return alert("Insufficient funds. Signing fee: "+fmt(fee));
+ if(!confirm("Sign "+n.name+" to a 2-season navigator contract for "+fmt(fee)+"?"))return;
+ const old=navigator(t.navigator);
+ if(old){old.team=null;old.contract=0;}
+ if(n.team){
+  const previous=game.teams.find(x=>x.navigator===n.id);
+  if(previous){previous.navigator=null;previous.navigatorContract=0;}
+ }
+ n.team=t.id;n.contract=2;n.contractSeason=game.season;
+ t.navigator=n.id;t.navigatorContract=2;
+ game.cash-=fee;game.navigatorChanges++;
+ recordFinance("transfers",fee,"Navigator signing: "+n.name+" · 2 seasons");
+ log(n.name+" signed as team navigator.");
+ news(n.name+" joined "+t.name+" as navigator.");
+ render();save();
+}
+function renderTeam(){
+ if(!game.started)return;
+ const t=team(),ds=t.drivers.map(driver).filter(Boolean),n=navigator(t.navigator);
+ $("teamPage").innerHTML=`
+ <div class="panel"><div class="row"><h3>${t.name}</h3><span class="tag">OV ${teamOverall(t)}</span></div>
+ <div class="grid3"><div><small class="muted">Budget</small><h3>${fmt(game.cash)}</h3></div><div><small class="muted">Reputation</small><h3>${t.reputation}</h3></div><div><small class="muted">Team value</small><h3>${fmt(t.value)}</h3></div></div>
+ <div class="statline"><span>Wins / podiums</span><b>${t.wins} / ${t.podiums}</b></div><div class="statline"><span>Championships</span><b>${t.championships}</b></div><div class="statline"><span>Race starts</span><b>${t.starts}</b></div></div>
+ <div class="panel" style="margin-top:10px"><h3>Driver lineup</h3>
+ ${[0,1].map(i=>{const d=ds[i];return d?`<div class="card" style="margin:8px 0"><div class="driver"><b>Seat ${i+1}: ${d.name}</b><span class="gold">OV ${d.ov}</span></div><p>Age ${d.age} · Potential ${d.potential} · Experience ${Number(d.experience).toFixed(1)}</p><div class="statline"><span>Contract</span><b>${d.contract} seasons</b></div><div class="statline"><span>Salary / race</span><b>${fmt(d.salary)}</b></div><div class="statline"><span>Wins / podiums</span><b>${d.wins} / ${d.podiums}</b></div></div>`:`<div class="notice">Driver Seat ${i+1} is vacant. <button class="small success" onclick="go('market')">Open driver market</button></div>`}).join("")}
+ </div>
+ <div class="panel" style="margin-top:10px"><h3>Navigator</h3>${n?`<b>${n.name}</b> · OV ${n.ov}<div class="statline"><span>Contract</span><b>${n.contract??t.navigatorContract??"—"} seasons</b></div><div class="statline"><span>Focus</span><b>${n.focus}/100</b></div><div class="statline"><span>Experience</span><b>${n.experience} years</b></div><div class="statline"><span>Salary / race</span><b>${fmt(n.salary)}</b></div>`:"No navigator signed."}<p>Your navigator improves pace notes, reduces mistakes and affects race times. Manage contracts in the driver market.</p></div>`;
+}
+function renderRace(){
+ if(!game.started)return;
+ const t=team(),stage=stages[(game.race-1)%stages.length],n=navigator(t.navigator);
+ const empty=t.drivers.map(driver).filter(Boolean).length!==2;
+ const blocked=needsRepair(t);
+ $("racePage").innerHTML=`<div class="panel"><span class="tag">SEASON ${game.season} · RACE ${game.race}/${game.calendar}</span><h3 style="margin-top:10px">${stage.name}</h3><p>${stage.surface} · Base time ${stage.base} minutes · Difficulty ${stage.difficulty.toFixed(2)}</p>
+ <div class="statline"><span>Team OVERALL</span><b>${teamOverall(t)}</b></div><div class="statline"><span>Car OVERALL</span><b>${carRating(t)}</b></div><div class="statline"><span>Navigator</span><b>${n?n.name+" · OV "+n.ov:"Not signed"}</b></div>
+ <label>Race pace</label><select onchange="setRaceStrategy('pace',this.value)"><option value="safe" ${(t.pace||"balanced")==="safe"?"selected":""}>Conservative</option><option value="balanced" ${(t.pace||"balanced")==="balanced"?"selected":""}>Balanced</option><option value="push" ${(t.pace||"balanced")==="push"?"selected":""}>Aggressive</option></select>
+ <label>Driving risk</label><select onchange="setRaceStrategy('riskMode',this.value)"><option value="low" ${(t.riskMode||"normal")==="low"?"selected":""}>Low</option><option value="normal" ${(t.riskMode||"normal")==="normal"?"selected":""}>Normal</option><option value="high" ${(t.riskMode||"normal")==="high"?"selected":""}>High</option></select>
+ ${empty?`<div class="notice red">You need two signed drivers before you can enter a race. <button class="small success" onclick="go('market')">Sign drivers</button></div>`:blocked.length?`<div class="notice red">Race blocked: ${blocked.map(p=>parts.find(x=>x.id===p.id).name).join(", ")} require service.</div>`:`<div class="notice green">Your car is ready to race.</div>`}
+ <button class="warning" style="width:100%" onclick="openService()">OPEN SERVICE AREA</button>
+ <button class="primary" style="width:100%;margin-top:8px" onclick="runRace()" ${empty||blocked.length?"disabled":""}>START RACE</button>
+ <button class="small danger" style="width:100%;margin-top:8px" onclick="skipRace()">SKIP RACE</button></div>
+ ${game.lastRace?`<div class="panel" style="margin-top:10px"><h3>Last race: ${game.lastRace.name}</h3><p>${game.lastRace.weather} · ${game.lastRace.tyre} tyres · Finish: ${game.lastRace.position||"DNF"} · ${game.lastRace.time}</p>${(game.lastRace.results||[]).map((r,i)=>`<div class="row log"><span>${i+1}. ${r.driver} · ${r.team}</span><b>${r.time}</b></div>`).join("")}</div>`:""}`;
+}
+function renderLeague(){
+ if(!game.started)return;
+ const sorted=game.teams.slice().sort((a,b)=>b.seasonPoints-a.seasonPoints);
+ $("leaguePage").innerHTML=`<div class="panel"><h3>Team Championship · Season ${game.season}</h3><div class="tablewrap"><table><thead><tr><th>#</th><th>Team</th><th>OV</th><th>Points</th><th>Wins</th><th>Podiums</th></tr></thead><tbody>${sorted.map((t,i)=>`<tr><td>${i+1}</td><td>${t.name}${t.id===game.playerTeam?" ★":""}</td><td>${teamOverall(t)}</td><td><b>${t.seasonPoints}</b></td><td>${t.seasonWins}</td><td>${t.seasonPodiums}</td></tr>`).join("")}</tbody></table></div></div><div class="panel" style="margin-top:10px"><h3>Technical regulations</h3><b>${game.rules.name}</b><p>${game.rules.description}</p><p>New technical regulations take effect every three seasons.</p>${game.rulesHistory.map(r=>`<div class="log">After Season ${r.afterSeason} · ${r.name}</div>`).join("")}</div><div class="panel" style="margin-top:10px"><h3>Championship history</h3>${game.history.slice().reverse().map(h=>`<div class="log">Season ${h.season} · Champion ${h.champion} · Your position: ${h.playerRank}.</div>`).join("")||"<p>No completed seasons yet.</p>"}</div>`;
+}
+function renderHistory(){
+ if(!game.started)return;
+ const t=team();
+ const teams=game.teams.slice().sort((a,b)=>(b.championships||0)-(a.championships||0)||(b.wins||0)-(a.wins||0)||(b.podiums||0)-(a.podiums||0)||(b.points||0)-(a.points||0));
+ const drivers=game.drivers.filter(d=>(d.starts||0)>=1).sort((a,b)=>(b.wins||0)-(a.wins||0)||(b.podiums||0)-(a.podiums||0)||(b.careerPoints||0)-(a.careerPoints||0));
+ $("historyPage").innerHTML=`<div class="panel"><h3>${t.name} · Team record</h3><p>Championships ${t.championships||0} · Wins ${t.wins||0} · Podiums ${t.podiums||0} · Starts ${t.starts||0}</p>${(t.history||[]).slice().reverse().map(h=>`<div class="log">Season ${h.season} · P${h.position} · ${h.points} points · ${h.wins} wins · ${h.podiums||0} podiums</div>`).join("")||"<p>No completed seasons yet.</p>"}</div>
+ <div class="panel" style="margin-top:10px"><h3>Team career archive · Best to worst</h3><div class="tablewrap"><table><thead><tr><th>#</th><th>Team</th><th>Titles</th><th>Wins</th><th>Podiums</th><th>Starts</th><th>Career points</th></tr></thead><tbody>${teams.map((x,i)=>`<tr><td>${i+1}</td><td>${x.name}${x.id===game.playerTeam?" ★":""}</td><td>${x.championships||0}</td><td>${x.wins||0}</td><td>${x.podiums||0}</td><td>${x.starts||0}</td><td>${x.points||0}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="panel" style="margin-top:10px"><h3>Driver career archive · Best to worst</h3><p>Only drivers with at least one race start are shown.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Driver</th><th>Team</th><th>Age</th><th>OV</th><th>Wins</th><th>Podiums</th><th>Starts</th><th>Points</th></tr></thead><tbody>${drivers.map((d,i)=>`<tr><td>${i+1}</td><td>${d.name}</td><td>${d.team?getTeam(d.team)?.name||"Free agent":"Free agent"}</td><td>${d.age}</td><td>${d.ov}</td><td>${d.wins||0}</td><td>${d.podiums||0}</td><td>${d.starts||0}</td><td>${d.careerPoints||0}</td></tr>`).join("")||"<tr><td colspan='9'>No race-started drivers yet.</td></tr>"}</tbody></table></div></div>
+ <div class="panel" style="margin-top:10px"><h3>Navigator archive</h3>${game.navigators.slice().sort((a,b)=>(b.wins||0)-(a.wins||0)||(b.ov||0)-(a.ov||0)).map(n=>`<div class="log">${n.name} · OV ${n.ov} · Wins ${n.wins||0} · Errors ${n.errors||0}</div>`).join("")}</div>
+ <div class="panel" style="margin-top:10px"><h3>Career management</h3><p>Starting a new career will erase the current local career.</p><button class="danger" onclick="resetGame()">Start new career</button></div>`;
+}
+function translatePageV10(){
+ const dict=[
+  ["Yarışa başlamak için iki pilot","You need two signed drivers"],
+  ["Yarışa çıkmak için iki pilot koltuğunda da geçerli sözleşmeli sürücü bulunmalı.","Both driver seats must have a valid signed contract before entering a race."],
+  ["Bütçe yetersiz","Insufficient funds"],["Kariyer başladı","Career started"],["Yeni kariyer başlat","Start new career"],
+  ["Kendi takımını sıfırdan kur","Build your team from scratch"],["Takımını kur ve kariyere başla","CREATE TEAM & START CAREER"],
+  ["Takımını kur","Create your team"],["Takım adı","Team name"],["Takım bütçesi","Team budget"],
+  ["Sezon / yarış","Season / Race"],["Takım overall","Team OVERALL"],["Şampiyonluk puanı","Championship points"],
+  ["Merkez","Dashboard"],["Takımım","My Team"],["Finans","Finance"],["Araç","Car"],["Transfer","Market"],["Yarış","Race"],["Şampiyona","Championship"],["Arşiv","Archive"],
+  ["Takım yönetim merkezi","Team Management Hub"],["Sonraki etap","Next race"],["Yarış merkezine git","Go to race control"],["Yönetim gündemi","Management Updates"],["Son gelişmeler","Latest News"],["Sezon hedefi","Season Objective"],
+  ["Finans yönetimi","Financial Management"],["Araç geliştirme ve teknik yönetim","Car Development & Technical Management"],["Sürücü ve navigatör pazarı","Driver & Navigator Market"],["Yarış merkezi","Race Control"],["Şampiyona sıralaması","Championship Standings"],["Kariyer arşivi","Career Archive"],
+  ["Galibiyet","Wins"],["Podyum","Podiums"],["Şampiyonluk","Championships"],["Start","Starts"],["Sezon","Season"],["sıra","position"],["puan","points"],
+  ["Motor","Engine"],["Şanzıman","Gearbox"],["Süspansiyon","Suspension"],["Fren sistemi","Braking system"],["Lastikler","Tyres"],["Gövde / şasi","Body / chassis"],
+  ["Asfalt","Tarmac"],["Toprak","Gravel"],["Karma","Mixed"],["Kuru","Dry"],["Yağmur","Rain"],["Çamur","Mud"],["Değişken","Variable"],
+  ["Temkinli","Conservative"],["Dengeli","Balanced"],["Saldırgan","Aggressive"],["Düşük risk","Low risk"],["Yüksek risk","High risk"],
+  ["Navigatör","Navigator"],["Sürücü","Driver"],["sürücü","driver"],["pilot","driver"],["Pilot","Driver"],["Maaş","Salary"],["Sözleşme","Contract"],["Bedel","Fee"],["Değer","Value"],["Yaş","Age"],["Potansiyel","Potential"],["Tecrübe","Experience"],["Odaklanma","Focus"],
+  ["Araç hazır","Car ready"],["Servis alanına gir","Open service area"],["Yarışı başlat","Start race"],["Etap","Race"],["Yönetmelik","Regulations"],
+  ["Henüz tamamlanmış sezon yok.","No completed seasons yet."],["Henüz gelişme yok.","No updates yet."],["Yeni teknik yönetmelik","New technical regulations"],
+  ["MEVCUT NAKİT","CURRENT CASH"],["TOPLAM GELİR","TOTAL INCOME"],["TOPLAM GİDER","TOTAL EXPENSES"],
+  ["Gelir tablosu","Income Statement"],["Gider tablosu","Expense Breakdown"],["Sponsorluk garanti ödemeleri","Guaranteed Sponsor Payments"],
+  ["Sponsorluk başarı bonusları","Sponsor Performance Bonuses"],["Yarış ve sezon ödülleri","Race & Season Prizes"],
+  ["Yarış operasyon giderleri","Race Operating Costs"],["Sürücü ve navigatör maaşları","Driver & Navigator Salaries"],
+  ["Servis / onarım","Service & Repairs"],["Diğer giderler","Other Expenses"],["Net nakit akışı","Net Cash Flow"],
+  ["Sezon sonlarında takımların sıralamasına göre katılım payı ve şampiyonluk ödülleri ödenir.","Participation and championship awards are paid according to the final team standings."],
+  ["Son finans hareketleri","Recent Financial Transactions"],["Henüz finans hareketi yok.","No financial transactions yet."],
+  ["Seviye","Level"],["OVERALL katkısı","OVERALL contribution"],["Tesisi geliştir","Upgrade facility"],["Maksimum seviye","Maximum level"],
+  ["Motorsporları tesisleri","Motorsport Facilities"],["Araç mühendislik geliştirmesi","Car Engineering Development"],
+  ["Sezon içi araç mühendisliği","In-Season Car Engineering"],["Sezonluk kullanım","Season usage"],
+  ["Parça geliştirme etkisi","Component development effect"],["Mühendislik paketi geliştir","Upgrade engineering package"],
+  ["Dayanıklılık","Condition"],["Yağmur lastiği","Wet tyres"],["Lastik seçimi","Tyre selection"],
+  ["Bu yarışın sponsorluk geliri","Sponsorship revenue for this race"],["Garanti sponsorluk geliri","Guaranteed sponsorship revenue"],
+  ["Beklenen başarı bonusu","Expected performance bonus"],["5 sponsor · otomatik","5 sponsors · automatic"],
+  ["En yüksek toplam değeri sunan beş sponsor otomatik olarak anlaşmaya dahil edilir. Garanti gelir yarış öncesinde, başarı bonusu etap sonunda ödenir.","The five highest-value sponsors are selected automatically. Guaranteed revenue is paid before the race; performance bonuses are paid after the finish."],
+  ["Sezon hedefi bonusu","Season objective bonus"],["Yeni teknik yönetmelik:","New technical regulations:"],
+  ["Sürücü ve navigatör pazarı","Driver & Navigator Market"],["Sürücü pazarı","Driver Market"],["Navigatör pazarı","Navigator Market"],
+  ["Kariyer yönetimi","Career Management"],["Yeni kariyer başlat","Start New Career"],["Takım geçmişi","Team History"],
+  ["Takımlar kariyer arşivi","Team Career Archive"],["Sürücü kariyer arşivi","Driver Career Archive"],
+  ["Navigatör arşivi","Navigator Archive"],["Yalnızca en az bir yarış startı bulunan sürücüler gösterilir.","Only drivers with at least one race start are shown."],
+  ["Kendi takımını sıfırdan kur","Build Your Team From Scratch"],["Başlangıç bütçesi","Starting Budget"],
+  ["Takım OVERALL","Team OVERALL"],["Pilot koltuğu","Driver Seat"],["Ekonomik sınıf parçalarla","entry-level components"],
+  ["Gelişim, sponsorluk geliri ve sezon performansıyla takımını büyüteceksin.","Grow your team through development, sponsorship revenue and season performance."],
+  ["Yarış öncesi teknik engelleri kaldırmalısın.","Resolve technical issues before the race."],
+  ["Navigatör performansı etap zamanını olumsuz etkileyebilir.","Navigator performance may negatively affect race times."],
+  ["Araç ve ekip dengeli. Lastik seçimini hava tahminine göre yap.","The car and crew are well balanced. Choose tyres based on the weather forecast."],
+  ["Araç yarışa hazır.","The car is ready to race."],["Yarış engeli:","Race blocked:"],["onarılmalı.","require repairs."],
+  ["Yarıştan önce servis alanını kullanabilirsin.","You can use the service area before the race."],
+  ["Bu sezon navigatör sözleşmesi/değişikliği hakkını kullandın.","You have already used your navigator contract/change for this season."],
+  ["Yeni teknik yönetmelik yürürlüğe girer.","New technical regulations take effect."],
+  ["Kuru zemin","Dry surface"],["Toprak","Gravel"],["Asfalt","Tarmac"],["Karma","Mixed"],
+  ["Ekonomik","Entry-level"],["Standart","Standard"],["Performans","Performance"],["Profesyonel","Professional"],
+  ["Yumuşak","Soft"],["Orta","Medium"],["Sert","Hard"],["Yağmur","Wet"],
+  ["Serbest","Free agent"],["Başka takım","Another team"],["Serbest sürücü","Free agent"],
+  ["Yeni sezon hazırlanıyor","Preparing the new season"],["Sezon tamamlandı","Season completed"],
+  ["Yarış simülasyonunda bir hata oluştu","A race simulation error occurred"],
+  ["Etap zamanı","Race time"],["etap","race"],["yarış","race"],["yarışı","race"],
+  ["Sözleşme imzala","Sign contract"],["Sözleşme süresi","Contract duration"],["sözleşme","contract"],
+  ["takım","team"],["Takım","Team"],["takımlar","teams"],["Takımlar","Teams"],
+  ["başarılı","successful"],["başarısız","unsuccessful"],["geliştirme","development"],["Geliştirme","Development"],
+  ["yatırım","investment"],["Yatırım","Investment"],["tesis","facility"],["Tesis","Facility"],
+  ["fabrika","factory"],["Fabrika","Factory"],["rüzgâr tüneli","wind tunnel"],["kompozit","composite"],
+  ["sürücü havuzu","driver pool"],["Sürücü havuzu","Driver pool"],["transfer hakkı","transfer allowance"],
+  ["Nakit rezervi kritik.","Cash reserves are critical."],["kritik seviyede.","at a critical level."],
+  ["Sezon tamamlandı.","Season completed."],["Sezon hedefi","Season objective"],
+  ["Bu sezon transfer hakkını kullandın.","You have used this season's transfer allowance."],
+  ["Geçerli sürücüler seç.","Select valid drivers."],["Net transfer bedeli için bütçe yetersiz:","Insufficient budget for the net transfer fee:"],
+  ["Lütfen bir navigatör seç.","Please select a navigator."],["Farklı bir navigatör seç.","Select a different navigator."],
+  ["navigatör olarak imzalanacak.","will be signed as navigator."],["Onaylıyor musun?","Confirm?"],
+  ["Sezon hedefi bonusu:","Season objective bonus:"],["şampiyonu:","champion:"],
+  ["emekli oldu.","has retired."],["serbest kaldı.","became a free agent."],["sözleşmesi sona erdi.","contract has expired."],
+  ["Henüz finans hareketi yok.","No financial transactions yet."],["Yönetim gündemi","Management updates"],
+  ["Son gelişmeler","Latest updates"],["Sezon hedefi","Season objective"],["Takım geçmişi","Team history"],
+  ["Kariyer yönetimi","Career management"],["Sıralama","Standings"],["Yarış sıralaması","Race classification"],
+  ["Puan durumu","Points standings"],["Puan","Points"],["Kazanan","Winner"],["Galip","Winner"],
+  ["Tamamlandı","Completed"],["Devam ediyor","In progress"],["Beklemede","Pending"]
+ ];
+ const nodes=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;
+ while((node=nodes.nextNode())){
+  let value=node.nodeValue;
+  for(const [a,b] of dict)value=value.split(a).join(b);
+  node.nodeValue=value;
+ }
+ document.querySelectorAll("input[placeholder],button[title],select option").forEach(el=>{
+  const attrs=["placeholder","title"];
+  attrs.forEach(k=>{if(el.hasAttribute(k)){let v=el.getAttribute(k);for(const [a,b] of dict)v=v.split(a).join(b);el.setAttribute(k,v)}});
+  if(el.tagName==="OPTION"){let v=el.textContent;for(const [a,b] of dict)v=v.split(a).join(b);el.textContent=v;}
+ });
+}
+const _alertV10=window.alert.bind(window),_confirmV10=window.confirm.bind(window);
+function dialogEnglishV10(message){
+ let x=String(message);
+ const pairs=[["Bütçe yetersiz","Insufficient funds"],["Lütfen","Please"],["seç.","Select."],["Yarışa çıkmak için iki pilot koltuğunda da geçerli sözleşmeli sürücü bulunmalı.","Both driver seats must have valid signed contracts before entering a race."],["Yarışa başlamak için iki pilot","You need two signed drivers"],["Onaylıyor musun?","Confirm?"],["Bu sezon transfer hakkını kullandın.","You have used this season's transfer allowance."],["Navigatör","Navigator"],["sürücü","driver"],["Sürücü","Driver"],["sözleşme","contract"],["Sezon","Season"],["yarış","race"],["Yarış","Race"],["Bedel","Fee"]];
+ for(const [a,b] of pairs)x=x.split(a).join(b);
+ return x;
+}
+window.alert=message=>_alertV10(dialogEnglishV10(message));
+window.confirm=message=>_confirmV10(dialogEnglishV10(message));
+const _renderV10=render;
+function render(){_renderV10();translatePageV10();}
+
+init();translatePageV10();if(game&&game.started){ensureFacilitiesV9();render();save();}
+</script>
+</body>
+</html>
