@@ -1,0 +1,1774 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+
+<title>AI Writing Studio – Free AI Writer | Okan Bedir</title>
+<meta name="description" content="Free AI Writing Studio powered by an open-source browser-based AI model. Generate, rewrite, improve, summarize and edit text privately. No API key or account required.">
+<meta name="keywords" content="free AI writer, AI writing assistant, AI text generator, rewrite text, grammar checker, AI summarizer, browser AI, offline AI writing">
+<meta name="author" content="Okan Bedir">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://okanbedir.github.io/ai-writing-studio.html">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Okan Bedir | Digital Tools">
+<meta property="og:title" content="AI Writing Studio – Free AI Writing Assistant">
+<meta property="og:description" content="Write, rewrite, improve and summarize with AI running directly in your browser. No API key required.">
+<meta property="og:url" content="https://okanbedir.github.io/ai-writing-studio.html">
+<meta property="og:image" content="https://okanbedir.github.io/og-image.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Writing Studio – Free AI Writer">
+<meta name="twitter:description" content="Your private, browser-based AI writing assistant. No API keys, no account and no text uploads.">
+<meta name="twitter:image" content="https://okanbedir.github.io/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "AI Writing Studio",
+      "url": "https://okanbedir.github.io/ai-writing-studio.html",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires a modern browser with JavaScript and WebAssembly support",
+      "description": "A free, browser-based AI writing assistant for generating, rewriting, improving and summarizing text using an open-source AI model.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@type": "Person",
+        "name": "Okan Bedir",
+        "url": "https://okanbedir.github.io/"
+      },
+      "featureList": [
+        "AI text generation",
+        "Text rewriting",
+        "Grammar improvement",
+        "Text summarization",
+        "Content expansion",
+        "Writing tone adjustment",
+        "Browser-based AI inference",
+        "No API key required",
+        "Local text processing"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://okanbedir.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI Writing Studio",
+          "item": "https://okanbedir.github.io/ai-writing-studio.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#0b1020;
+  --panel:#121b30;
+  --panel2:#18243b;
+  --text:#f4f7ff;
+  --muted:#aab5ca;
+  --line:#ffffff1c;
+  --a:#9baaff;
+  --b:#68e1c1;
+  --danger:#ff8181;
+  --w:1100px;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at 75% 0%,#6478ff20,transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,sans-serif;
+  line-height:1.6;
+}
+
+button,input,select,textarea{font:inherit}
+a{color:inherit;text-decoration:none}
+button{touch-action:manipulation}
+
+.wrap{
+  width:min(var(--w),calc(100% - 36px));
+  margin:auto;
+}
+
+header{
+  min-height:75px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  gap:15px;
+}
+
+.logo{
+  font-size:1.05rem;
+  font-weight:800;
+  letter-spacing:.04em;
+}
+
+.logo span{color:var(--a)}
+.nav-link{color:var(--muted);font-size:.9rem}
+.nav-link:hover{color:white}
+
+.hero{
+  padding:55px 0 35px;
+  text-align:center;
+}
+
+.eyebrow{
+  color:var(--b);
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+
+h1{
+  font-size:clamp(2.2rem,6vw,4rem);
+  line-height:1.1;
+  letter-spacing:-.055em;
+  margin:14px 0;
+}
+
+.gradient{
+  background:linear-gradient(100deg,var(--a),var(--b));
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  max-width:690px;
+  margin:0 auto;
+  color:var(--muted);
+}
+
+.tool{
+  margin:20px auto 60px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:24px;
+  box-shadow:0 25px 70px #0003;
+}
+
+.mode-tabs{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin-bottom:22px;
+}
+
+.mode{
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#ffffff05;
+  color:var(--muted);
+  cursor:pointer;
+  text-align:left;
+  transition:.2s;
+}
+
+.mode strong{
+  display:block;
+  color:var(--text);
+  margin-bottom:3px;
+  font-size:.9rem;
+}
+
+.mode small{
+  display:block;
+  font-size:.72rem;
+  line-height:1.4;
+}
+
+.mode.active{
+  border-color:var(--a);
+  background:#9baaff16;
+  color:var(--text);
+}
+
+.editor-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.editor-box{
+  min-width:0;
+}
+
+.editor-label{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:9px;
+}
+
+.editor-label strong{
+  font-size:.85rem;
+}
+
+.editor-label span{
+  color:var(--muted);
+  font-size:.75rem;
+}
+
+textarea{
+  display:block;
+  width:100%;
+  min-height:300px;
+  resize:vertical;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#ffffff06;
+  color:var(--text);
+  padding:16px;
+  outline:none;
+  line-height:1.7;
+  font-size:.9rem;
+}
+
+textarea:focus{
+  border-color:var(--a);
+  box-shadow:0 0 0 3px #9baaff12;
+}
+
+textarea::placeholder{color:#78859d}
+
+textarea:disabled{
+  opacity:.65;
+  cursor:wait;
+}
+
+.output-area{
+  background:#ffffff05;
+}
+
+.output-area:empty:before{
+  content:"Your AI-generated text will appear here...";
+  color:#78859d;
+}
+
+.input-meta{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:8px;
+  color:var(--muted);
+  font-size:.76rem;
+}
+
+.settings{
+  margin-top:20px;
+  padding:19px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#ffffff05;
+}
+
+.settings h3{
+  margin:0 0 14px;
+  font-size:1rem;
+}
+
+.setting-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.field{min-width:0}
+
+.field label{
+  display:block;
+  color:var(--muted);
+  font-size:.82rem;
+  margin-bottom:7px;
+}
+
+.field select,
+.field input{
+  width:100%;
+  min-height:43px;
+  padding:9px 11px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--panel2);
+  color:var(--text);
+  outline:none;
+}
+
+.field select:focus,
+.field input:focus{border-color:var(--a)}
+
+.field option{
+  background:var(--panel2);
+  color:var(--text);
+}
+
+.hint{
+  color:var(--muted);
+  font-size:.77rem;
+  margin:8px 0 0;
+}
+
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  border:0;
+  border-radius:10px;
+  padding:13px 19px;
+  cursor:pointer;
+  font-weight:750;
+  transition:.2s;
+}
+
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.btn-primary{
+  color:#101528;
+  background:linear-gradient(120deg,var(--a),#c0c8ff);
+}
+
+.btn-green{
+  color:#071a17;
+  background:linear-gradient(120deg,var(--b),#a2f2d8);
+}
+
+.btn-outline{
+  color:var(--text);
+  border:1px solid var(--line);
+  background:transparent;
+}
+
+.btn-full{width:100%}
+
+.action-area{
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:10px;
+}
+
+.secondary-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:10px;
+}
+
+.status{
+  display:none;
+  margin-top:18px;
+  padding:14px;
+  border-radius:11px;
+  background:#9baaff12;
+  color:var(--text);
+  font-size:.85rem;
+  overflow-wrap:anywhere;
+}
+
+.status.show{display:block}
+.status.error{
+  color:#ffb1b1;
+  background:#ff818112;
+}
+
+.status.success{
+  color:var(--b);
+  background:#68e1c112;
+}
+
+.status-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.status-top strong{font-size:.85rem}
+
+.progress{
+  width:100%;
+  height:6px;
+  background:#ffffff15;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:11px;
+}
+
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--a),var(--b));
+  transition:width .3s;
+}
+
+.model-info{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  margin-top:16px;
+  color:var(--muted);
+  font-size:.76rem;
+}
+
+.model-info span{
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--b);
+  display:inline-block;
+}
+
+.dot.off{background:#8290a8}
+
+.output-tools{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:10px;
+  flex-wrap:wrap;
+}
+
+.output-tools small{
+  color:var(--muted);
+  font-size:.75rem;
+}
+
+.small-btn{
+  padding:8px 12px;
+  font-size:.78rem;
+  border:1px solid var(--line);
+  color:var(--text);
+  border-radius:8px;
+  background:#ffffff07;
+  cursor:pointer;
+}
+
+.small-btn:hover{border-color:var(--a)}
+
+.result-stats{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:.76rem;
+  margin-top:10px;
+}
+
+.info{
+  margin-top:24px;
+  padding:18px;
+  background:#68e1c10b;
+  border:1px solid #68e1c128;
+  border-radius:13px;
+}
+
+.info h3{
+  margin:0 0 7px;
+  font-size:.98rem;
+}
+
+.info p{
+  color:var(--muted);
+  font-size:.85rem;
+  margin:0;
+}
+
+section.content{
+  padding:55px 0;
+  border-top:1px solid var(--line);
+}
+
+.content-head{
+  max-width:700px;
+  margin-bottom:25px;
+}
+
+.content-head h2{
+  font-size:clamp(1.8rem,4vw,2.6rem);
+  line-height:1.15;
+  letter-spacing:-.04em;
+  margin:10px 0;
+}
+
+.content-head p{
+  color:var(--muted);
+  margin:0;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.card{
+  padding:22px;
+  border:1px solid var(--line);
+  background:#ffffff07;
+  border-radius:14px;
+}
+
+.card .icon{font-size:1.5rem}
+.card h3{font-size:1rem;margin:10px 0 6px}
+.card p{font-size:.88rem;color:var(--muted);margin:0}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+}
+
+.step{
+  padding:18px;
+  border-top:2px solid var(--a);
+  background:#ffffff07;
+  border-radius:0 0 12px 12px;
+}
+
+.step b{
+  color:var(--b);
+  font-size:.78rem;
+}
+
+.step h3{font-size:.98rem;margin:8px 0 4px}
+.step p{color:var(--muted);font-size:.84rem;margin:0}
+
+.faq{
+  display:grid;
+  gap:10px;
+  max-width:800px;
+}
+
+details{
+  padding:17px 19px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#ffffff07;
+}
+
+summary{
+  font-weight:700;
+  cursor:pointer;
+}
+
+details p{
+  color:var(--muted);
+  font-size:.88rem;
+  margin-bottom:0;
+}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:25px 0;
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+@media(max-width:800px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .mode-tabs{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:580px){
+  .wrap{width:calc(100% - 26px)}
+  header{min-height:65px}
+  .hero{padding:42px 0 25px}
+  .tool{padding:15px;border-radius:16px}
+  .mode{padding:11px}
+  .mode strong{font-size:.83rem}
+  .mode small{font-size:.68rem}
+  .editor-grid,.setting-row,.cards,.steps{grid-template-columns:1fr}
+  textarea{min-height:230px}
+  .action-area{grid-template-columns:1fr 1fr}
+  .action-area .btn-primary{grid-column:1/-1}
+  .secondary-actions{grid-template-columns:1fr 1fr}
+  section.content{padding:43px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header class="wrap">
+<a class="logo" href="index.html">OKAN<span>.</span>BEDIR</a>
+<a class="nav-link" href="index.html">← Back to Home</a>
+</header>
+
+<main>
+
+<div class="wrap hero">
+<div class="eyebrow">FREE BROWSER-BASED AI WRITING TOOL</div>
+<h1>
+Words that work.<br>
+<span class="gradient">Ideas that flow.</span>
+</h1>
+<p>
+Generate, rewrite, improve and summarize text with an AI model running directly in your browser. No API key, no account and no text uploads required.
+</p>
+</div>
+
+<div class="wrap">
+<div class="tool">
+
+<div class="mode-tabs">
+<button class="mode active" data-mode="generate" type="button">
+<strong>✦ Generate</strong>
+<small>Create new content from an idea</small>
+</button>
+<button class="mode" data-mode="improve" type="button">
+<strong>◈ Improve</strong>
+<small>Improve clarity and writing quality</small>
+</button>
+<button class="mode" data-mode="rewrite" type="button">
+<strong>↻ Rewrite</strong>
+<small>Express ideas differently</small>
+</button>
+<button class="mode" data-mode="summarize" type="button">
+<strong>▤ Summarize</strong>
+<small>Extract the essential points</small>
+</button>
+<button class="mode" data-mode="expand" type="button">
+<strong>＋ Expand</strong>
+<small>Develop and elaborate on text</small>
+</button>
+<button class="mode" data-mode="grammar" type="button">
+<strong>✓ Grammar</strong>
+<small>Correct grammar and spelling</small>
+</button>
+<button class="mode" data-mode="continue" type="button">
+<strong>✎ Continue</strong>
+<small>Continue writing from your text</small>
+</button>
+<button class="mode" data-mode="translate" type="button">
+<strong>◎ Translate</strong>
+<small>Translate into another language</small>
+</button>
+</div>
+
+<div class="editor-grid">
+
+<div class="editor-box">
+<div class="editor-label">
+<strong id="inputLabel">YOUR IDEA</strong>
+<span id="inputRequired">Required</span>
+</div>
+<textarea
+id="inputText"
+maxlength="12000"
+placeholder="Describe what you want to write about...
+
+Example: Write an engaging introduction about the future of artificial intelligence."
+spellcheck="true"></textarea>
+<div class="input-meta">
+<span id="inputWordCount">0 words</span>
+<span id="inputCharCount">0 / 12,000</span>
+</div>
+</div>
+
+<div class="editor-box">
+<div class="editor-label">
+<strong>AI OUTPUT</strong>
+<span id="outputState">Waiting for input</span>
+</div>
+<textarea
+id="outputText"
+class="output-area"
+readonly
+placeholder="Your AI-generated text will appear here..."
+></textarea>
+<div class="output-tools">
+<small id="outputWordCount">0 words</small>
+<div style="display:flex;gap:7px">
+<button class="small-btn" id="copyBtn" type="button">▣ Copy</button>
+<button class="small-btn" id="downloadBtn" type="button">↓ TXT</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="settings">
+<h3>Writing Preferences</h3>
+
+<div class="setting-row">
+
+<div class="field">
+<label for="tone">Writing tone</label>
+<select id="tone">
+<option value="natural and balanced">Natural</option>
+<option value="professional and authoritative">Professional</option>
+<option value="friendly and conversational">Friendly</option>
+<option value="formal and academic">Academic</option>
+<option value="creative and expressive">Creative</option>
+<option value="persuasive and compelling">Persuasive</option>
+<option value="simple and easy to understand">Simple</option>
+<option value="engaging and attention-grabbing">Engaging</option>
+</select>
+</div>
+
+<div class="field">
+<label for="length">Output length</label>
+<select id="length">
+<option value="short">Short</option>
+<option value="medium" selected>Medium</option>
+<option value="long">Long</option>
+</select>
+</div>
+
+<div class="field">
+<label for="language">Output language</label>
+<select id="language">
+<option value="English" selected>English</option>
+<option value="Turkish">Turkish</option>
+<option value="German">German</option>
+<option value="French">French</option>
+<option value="Spanish">Spanish</option>
+<option value="Italian">Italian</option>
+<option value="Portuguese">Portuguese</option>
+<option value="Dutch">Dutch</option>
+</select>
+</div>
+
+</div>
+
+<p class="hint" id="settingsHint">
+Choose your preferred tone, length and output language.
+</p>
+</div>
+
+<div class="action-area">
+<button class="btn btn-primary btn-full" id="generateBtn" disabled>
+✦ Generate with AI
+</button>
+<button class="btn btn-outline btn-full" id="clearBtn">
+↻ Clear
+</button>
+<button class="btn btn-outline btn-full" id="sampleBtn">
+✎ Example
+</button>
+</div>
+
+<div class="status" id="statusBox" role="status" aria-live="polite">
+<div class="status-top">
+<strong id="statusTitle">Preparing AI...</strong>
+<span id="statusPercent">0%</span>
+</div>
+<div id="statusText">Please wait.</div>
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+</div>
+
+<div class="model-info">
+<span><i class="dot" id="modelDot"></i><span id="modelState">AI model not loaded</span></span>
+<span>◈ Browser-based processing</span>
+<span>🔒 Private text processing</span>
+</div>
+
+<div class="info">
+<h3>🔒 Your privacy matters</h3>
+<p>
+Your text is processed locally in your browser. It is not sent to our website or an AI inference server. The AI software and model files are downloaded from public model hosting services when needed. Your browser may cache the model for future sessions. Internet access is required for the initial download.
+</p>
+</div>
+
+</div>
+</div>
+
+<section class="content">
+<div class="wrap">
+<div class="content-head">
+<div class="eyebrow">FEATURES</div>
+<h2>Everything you need to write better.</h2>
+<p>A practical AI writing workspace powered by a downloadable open-source model.</p>
+</div>
+
+<div class="cards">
+<article class="card">
+<div class="icon">✦</div>
+<h3>AI Text Generation</h3>
+<p>Turn ideas, topics and instructions into written content using a local AI model.</p>
+</article>
+
+<article class="card">
+<div class="icon">↻</div>
+<h3>Smart Rewriting</h3>
+<p>Rephrase existing content while maintaining its original meaning and intent.</p>
+</article>
+
+<article class="card">
+<div class="icon">✓</div>
+<h3>Grammar Improvement</h3>
+<p>Improve grammar, spelling, clarity and sentence structure.</p>
+</article>
+
+<article class="card">
+<div class="icon">▤</div>
+<h3>Text Summarization</h3>
+<p>Condense longer passages into shorter, more focused summaries.</p>
+</article>
+
+<article class="card">
+<div class="icon">◎</div>
+<h3>Multilingual Writing</h3>
+<p>Generate and transform text in several supported languages.</p>
+</article>
+
+<article class="card">
+<div class="icon">🔒</div>
+<h3>Private Processing</h3>
+<p>Your writing stays in your browser. No account or API key is required.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="content">
+<div class="wrap">
+<div class="content-head">
+<div class="eyebrow">HOW IT WORKS</div>
+<h2>Your AI writing assistant in three steps.</h2>
+</div>
+
+<div class="steps">
+<div class="step">
+<b>01 / OPEN</b>
+<h3>Launch the Studio</h3>
+<p>Open the tool in a modern browser on your computer or smartphone.</p>
+</div>
+<div class="step">
+<b>02 / LOAD</b>
+<h3>Download the AI Model</h3>
+<p>Load the model once. Your browser can cache its files for later sessions.</p>
+</div>
+<div class="step">
+<b>03 / WRITE</b>
+<h3>Enter Your Instructions</h3>
+<p>Choose a writing mode, tone, length and target language.</p>
+</div>
+<div class="step">
+<b>04 / EXPORT</b>
+<h3>Copy or Download</h3>
+<p>Copy your result or save it as a plain text file.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="content">
+<div class="wrap">
+<div class="content-head">
+<div class="eyebrow">FAQ</div>
+<h2>Frequently asked questions.</h2>
+</div>
+
+<div class="faq">
+
+<details>
+<summary>Is AI Writing Studio completely free?</summary>
+<p>Yes. The application does not require a subscription, paid API or account. The open-source model is downloaded from a public model repository. Hosting, model availability and the model's license are subject to their respective providers' terms.</p>
+</details>
+
+<details>
+<summary>Does this tool use a real AI model?</summary>
+<p>Yes. It uses a pretrained language model through Transformers.js. Text generation is performed locally in your browser rather than through a remote AI inference API.</p>
+</details>
+
+<details>
+<summary>Is my text uploaded to a server?</summary>
+<p>No. Your submitted text is passed directly to the model running in your browser. Model files and software libraries are downloaded separately, but your writing is not uploaded to our website or an AI server.</p>
+</details>
+
+<details>
+<summary>Why does the first AI operation take longer?</summary>
+<p>The browser must download the model weights and supporting software. Depending on your connection, this can take several minutes. Subsequent sessions may be faster because downloaded files can be cached.</p>
+</details>
+
+<details>
+<summary>Does the tool work without WebGPU?</summary>
+<p>The application attempts to use WebGPU where available and falls back to WebAssembly when WebGPU initialization or execution fails. Performance depends on your device, browser and available memory.</p>
+</details>
+
+<details>
+<summary>Can I use it on a mobile phone?</summary>
+<p>Yes, the interface is responsive and supports modern mobile browsers. However, AI models can require considerable memory and processing power. Some phones may process text slowly or encounter memory limitations.</p>
+</details>
+
+<details>
+<summary>Can AI-generated text contain mistakes?</summary>
+<p>Yes. This is a compact language model and its results may contain factual inaccuracies, grammatical mistakes or incomplete responses. Always review important content before publishing or relying on it.</p>
+</details>
+
+<details>
+<summary>Does it work completely offline?</summary>
+<p>After all required software and model files have been downloaded and cached, inference can work without an internet connection. However, reliable offline availability depends on browser caching and the files remaining available locally. This page does not currently include a dedicated service worker.</p>
+</details>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap footer-inner">
+<span>© <span id="year"></span> Okan Bedir. All rights reserved.</span>
+<span>Free Online Tools · Digital Solutions</span>
+</div>
+</footer>
+
+<script type="module">
+
+import { pipeline, env } from
+'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+
+const $ = id => document.getElementById(id);
+
+// --------------------------------------------------
+// CONFIGURATION
+// --------------------------------------------------
+
+const MODEL_ID = 'Xenova/LaMini-Flan-T5-248M';
+
+const MAX_INPUT = 12000;
+
+env.allowRemoteModels = true;
+env.allowLocalModels = false;
+env.useBrowserCache = true;
+
+let aiPipeline = null;
+let currentMode = 'generate';
+let isProcessing = false;
+let activeDevice = null;
+
+// --------------------------------------------------
+// ELEMENTS
+// --------------------------------------------------
+
+const inputText = $('inputText');
+const outputText = $('outputText');
+
+const generateBtn = $('generateBtn');
+const clearBtn = $('clearBtn');
+const sampleBtn = $('sampleBtn');
+
+const statusBox = $('statusBox');
+const statusTitle = $('statusTitle');
+const statusText = $('statusText');
+const statusPercent = $('statusPercent');
+const progressBar = $('progressBar');
+
+const modeButtons = document.querySelectorAll('.mode');
+
+// --------------------------------------------------
+// MODE CONFIGURATION
+// --------------------------------------------------
+
+const modes = {
+
+  generate:{
+    label:'YOUR IDEA',
+    placeholder:'Describe what you want to write about...\n\nExample: Write an engaging introduction about the future of artificial intelligence.',
+    button:'✦ Generate with AI',
+    instruction:'Write original content based on the following instruction.'
+  },
+
+  improve:{
+    label:'TEXT TO IMPROVE',
+    placeholder:'Paste your text here to improve its clarity, readability and overall quality.',
+    button:'◈ Improve Text',
+    instruction:'Improve the following text. Correct grammar, spelling, clarity and sentence structure. Preserve the original meaning.'
+  },
+
+  rewrite:{
+    label:'TEXT TO REWRITE',
+    placeholder:'Paste the text you want to rewrite...',
+    button:'↻ Rewrite Text',
+    instruction:'Rewrite the following text using different wording. Preserve its original meaning and important information.'
+  },
+
+  summarize:{
+    label:'TEXT TO SUMMARIZE',
+    placeholder:'Paste an article, paragraph or longer text to summarize...',
+    button:'▤ Summarize Text',
+    instruction:'Create a concise summary of the following text. Include its most important information.'
+  },
+
+  expand:{
+    label:'TEXT TO EXPAND',
+    placeholder:'Enter a short paragraph or idea that you want to develop...',
+    button:'＋ Expand Text',
+    instruction:'Expand the following text with relevant explanations and details while maintaining its original topic.'
+  },
+
+  grammar:{
+    label:'TEXT TO CORRECT',
+    placeholder:'Paste your text here to correct grammatical and spelling mistakes...',
+    button:'✓ Correct Grammar',
+    instruction:'Correct all grammar, punctuation and spelling mistakes in the following text. Preserve the original wording wherever possible.'
+  },
+
+  continue:{
+    label:'TEXT TO CONTINUE',
+    placeholder:'Write the beginning of your text. The AI will continue from where you stopped...',
+    button:'✎ Continue Writing',
+    instruction:'Continue the following text naturally. Maintain its existing topic, writing style and direction.'
+  },
+
+  translate:{
+    label:'TEXT TO TRANSLATE',
+    placeholder:'Enter the text you want to translate...',
+    button:'◎ Translate Text',
+    instruction:'Translate the following text accurately into the requested target language.'
+  }
+
+};
+
+// --------------------------------------------------
+// UI MODE
+// --------------------------------------------------
+
+function setMode(mode){
+
+  if(isProcessing) return;
+
+  currentMode = mode;
+
+  const config = modes[mode];
+
+  modeButtons.forEach(button=>{
+    button.classList.toggle(
+      'active',
+      button.dataset.mode === mode
+    );
+  });
+
+  $('inputLabel').textContent = config.label;
+
+  inputText.placeholder = config.placeholder;
+
+  generateBtn.textContent = config.button;
+
+  $('settingsHint').textContent =
+    mode === 'translate'
+    ? 'Select the target language for your translation.'
+    : 'Choose your preferred tone, length and output language.';
+
+  outputText.value = '';
+  $('outputState').textContent = 'Waiting for input';
+
+  updateCounts();
+  hideStatus();
+}
+
+modeButtons.forEach(button=>{
+  button.addEventListener('click',()=>{
+    setMode(button.dataset.mode);
+  });
+});
+
+// --------------------------------------------------
+// COUNTERS
+// --------------------------------------------------
+
+function countWords(text){
+
+  const trimmed = text.trim();
+
+  return trimmed
+    ? trimmed.split(/\s+/).length
+    : 0;
+
+}
+
+function updateCounts(){
+
+  const input = inputText.value;
+  const output = outputText.value;
+
+  $('inputWordCount').textContent =
+    countWords(input) + ' words';
+
+  $('inputCharCount').textContent =
+    input.length.toLocaleString() +
+    ' / ' + MAX_INPUT.toLocaleString();
+
+  $('outputWordCount').textContent =
+    countWords(output) + ' words';
+
+  generateBtn.disabled =
+    isProcessing || !input.trim();
+
+}
+
+inputText.addEventListener('input',updateCounts);
+outputText.addEventListener('input',updateCounts);
+
+// --------------------------------------------------
+// STATUS
+// --------------------------------------------------
+
+function showStatus(
+  title,
+  message,
+  progress = 0,
+  type = ''
+){
+
+  statusBox.classList.add('show');
+
+  statusBox.classList.remove(
+    'error',
+    'success'
+  );
+
+  if(type){
+    statusBox.classList.add(type);
+  }
+
+  statusTitle.textContent = title;
+  statusText.textContent = message;
+
+  const percentage = Math.max(
+    0,
+    Math.min(100,progress)
+  );
+
+  statusPercent.textContent =
+    Math.round(percentage) + '%';
+
+  progressBar.style.width =
+    percentage + '%';
+
+}
+
+function hideStatus(){
+
+  statusBox.classList.remove(
+    'show',
+    'error',
+    'success'
+  );
+
+  statusPercent.textContent = '0%';
+  progressBar.style.width = '0%';
+
+}
+
+// --------------------------------------------------
+// MODEL STATUS
+// --------------------------------------------------
+
+function setModelState(loaded,device=null){
+
+  const dot = $('modelDot');
+
+  dot.classList.toggle('off',!loaded);
+
+  if(loaded){
+
+    $('modelState').textContent =
+      'AI model ready · ' +
+      (device || 'Browser');
+
+  }else{
+
+    $('modelState').textContent =
+      'AI model not loaded';
+
+  }
+
+}
+
+// --------------------------------------------------
+// MODEL LOADING
+// --------------------------------------------------
+
+async function createModel(device){
+
+  return await pipeline(
+    'text2text-generation',
+    MODEL_ID,
+    {
+      dtype:'q8',
+      device:device,
+
+      progress_callback:data=>{
+
+        if(data.status === 'progress'){
+
+          const progress =
+            Number.isFinite(data.progress)
+            ? data.progress
+            : 0;
+
+          showStatus(
+            'Downloading AI model',
+            (data.file || 'Model file') +
+            ' · ' + progress.toFixed(0) + '%',
+            progress
+          );
+
+        }else if(data.status === 'initiate'){
+
+          showStatus(
+            'Preparing AI model',
+            'Downloading required model files...',
+            3
+          );
+
+        }else if(data.status === 'done'){
+
+          showStatus(
+            'Model file downloaded',
+            'Preparing the AI engine...',
+            95
+          );
+
+        }
+
+      }
+
+    }
+
+  );
+
+}
+
+async function getAIModel(){
+
+  if(aiPipeline) return aiPipeline;
+
+  showStatus(
+    'Initializing AI',
+    'Checking browser capabilities...',
+    2
+  );
+
+  let webgpuAvailable = false;
+
+  try{
+
+    webgpuAvailable =
+      typeof navigator !== 'undefined' &&
+      'gpu' in navigator;
+
+  }catch(e){
+
+    webgpuAvailable = false;
+
+  }
+
+  // Try WebGPU first if the browser exposes it.
+  if(webgpuAvailable){
+
+    try{
+
+      showStatus(
+        'Starting WebGPU',
+        'Attempting GPU accelerated inference...',
+        5
+      );
+
+      aiPipeline = await createModel('webgpu');
+
+      activeDevice = 'WebGPU';
+
+      setModelState(true,activeDevice);
+
+      return aiPipeline;
+
+    }catch(error){
+
+      console.warn(
+        'WebGPU initialization failed. Falling back to WASM.',
+        error
+      );
+
+      aiPipeline = null;
+
+      showStatus(
+        'Switching to compatibility mode',
+        'WebGPU is unavailable for this model. Trying WebAssembly...',
+        8
+      );
+
+    }
+
+  }
+
+  // WASM fallback.
+  try{
+
+    aiPipeline = await createModel('wasm');
+
+    activeDevice = 'WASM';
+
+    setModelState(true,activeDevice);
+
+    return aiPipeline;
+
+  }catch(error){
+
+    aiPipeline = null;
+
+    setModelState(false);
+
+    throw new Error(
+      'Unable to load the AI model. Please check your internet connection, browser compatibility and available memory. Details: ' +
+      (error.message || 'Unknown error')
+    );
+
+  }
+
+}
+
+// --------------------------------------------------
+// PROMPT BUILDER
+// --------------------------------------------------
+
+function getWordTarget(){
+
+  const length = $('length').value;
+
+  if(length === 'short'){
+    return 'Keep the output short and concise, approximately 40 to 70 words when appropriate.';
+  }
+
+  if(length === 'long'){
+    return 'Provide a detailed and comprehensive response, approximately 150 to 220 words when appropriate.';
+  }
+
+  return 'Provide a balanced response, approximately 80 to 130 words when appropriate.';
+
+}
+
+function buildPrompt(){
+
+  const config = modes[currentMode];
+
+  const tone = $('tone').value;
+
+  const language = $('language').value;
+
+  const originalText = inputText.value.trim();
+
+  const instruction = config.instruction;
+
+  const lengthInstruction =
+    currentMode === 'summarize'
+    ? 'Keep the summary concise and preserve the key facts.'
+    : currentMode === 'grammar'
+    ? 'Do not unnecessarily expand or change the text.'
+    : getWordTarget();
+
+  const toneInstruction =
+    currentMode === 'grammar'
+    ? 'Prioritize grammatical accuracy.'
+    : 'Use a ' + tone + ' writing style.';
+
+  return `
+Task: ${instruction}
+
+Output language: ${language}.
+
+Writing style: ${toneInstruction}
+
+Length: ${lengthInstruction}
+
+Important:
+- Return only the final result.
+- Do not explain your process.
+- Do not include unnecessary introductions.
+- Preserve important names and facts.
+- Avoid inventing specific facts.
+- Make the response coherent and readable.
+
+Text or instruction:
+${originalText}
+
+Final result:
+`.trim();
+
+}
+
+// --------------------------------------------------
+// TEXT GENERATION
+// --------------------------------------------------
+
+async function generateText(){
+
+  if(isProcessing) return;
+
+  const originalText = inputText.value.trim();
+
+  if(!originalText){
+
+    showStatus(
+      'Input required',
+      'Please enter some text or an instruction first.',
+      0,
+      'error'
+    );
+
+    inputText.focus();
+
+    return;
+
+  }
+
+  isProcessing = true;
+
+  generateBtn.disabled = true;
+  clearBtn.disabled = true;
+  sampleBtn.disabled = true;
+
+  inputText.disabled = true;
+  outputText.value = '';
+
+  $('outputState').textContent = 'Generating...';
+
+  updateCounts();
+
+  try{
+
+    const model = await getAIModel();
+
+    const prompt = buildPrompt();
+
+    showStatus(
+      'AI is writing',
+      'Analyzing your instructions and generating text...',
+      96
+    );
+
+    // Give the browser a chance to update the interface.
+    await new Promise(resolve=>setTimeout(resolve,50));
+
+    const output = await model(
+      prompt,
+      {
+        max_new_tokens:
+          $('length').value === 'long' ? 180 :
+          $('length').value === 'short' ? 75 : 120,
+
+        do_sample:true,
+
+        temperature:0.7,
+
+        top_p:0.9,
+
+        repetition_penalty:1.15
+
+      }
+    );
+
+    if(
+      !output ||
+      !output[0] ||
+      !output[0].generated_text
+    ){
+
+      throw new Error(
+        'The AI model returned an empty response.'
+      );
+
+    }
+
+    let result = output[0].generated_text.trim();
+
+    // Remove prompt echo if the model returns it.
+    if(result.startsWith(prompt)){
+      result = result.slice(prompt.length).trim();
+    }
+
+    if(!result){
+
+      throw new Error(
+        'The generated response was empty. Please try again.'
+      );
+
+    }
+
+    outputText.value = result;
+
+    $('outputState').textContent = 'Completed';
+
+    showStatus(
+      'Generation completed',
+      'Your text has been generated successfully.',
+      100,
+      'success'
+    );
+
+    updateCounts();
+
+    setModelState(true,activeDevice);
+
+  }catch(error){
+
+    console.error('AI Writing Studio error:',error);
+
+    showStatus(
+      'Generation failed',
+      error.message ||
+      'An unexpected error occurred. Please try again.',
+      0,
+      'error'
+    );
+
+    $('outputState').textContent = 'Generation failed';
+
+    // Keep a successfully loaded model available
+    // unless initialization itself failed.
+    if(!aiPipeline){
+      setModelState(false);
+    }
+
+  }finally{
+
+    isProcessing = false;
+
+    inputText.disabled = false;
+
+    clearBtn.disabled = false;
+    sampleBtn.disabled = false;
+
+    updateCounts();
+
+  }
+
+}
+
+generateBtn.addEventListener('click',generateText);
+
+// --------------------------------------------------
+// COPY
+// --------------------------------------------------
+
+$('copyBtn').addEventListener('click',async()=>{
+
+  const text = outputText.value.trim();
+
+  if(!text) return;
+
+  try{
+
+    await navigator.clipboard.writeText(text);
+
+    $('copyBtn').textContent = '✓ Copied';
+
+    setTimeout(()=>{
+      $('copyBtn').textContent = '▣ Copy';
+    },1600);
+
+  }catch(error){
+
+    outputText.focus();
+    outputText.select();
+
+    try{
+      document.execCommand('copy');
+      $('copyBtn').textContent = '✓ Copied';
+    }catch(e){
+      $('copyBtn').textContent = 'Copy manually';
+    }
+
+  }
+
+});
+
+// --------------------------------------------------
+// DOWNLOAD
+// --------------------------------------------------
+
+$('downloadBtn').addEventListener('click',()=>{
+
+  const text = outputText.value.trim();
+
+  if(!text) return;
+
+  const blob = new Blob(
+    [text],
+    {type:'text/plain;charset=utf-8'}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = 'ai-writing-studio-output.txt';
+
+  document.body.appendChild(link);
+
+  link.click();
+
+  link.remove();
+
+  URL.revokeObjectURL(url);
+
+});
+
+// --------------------------------------------------
+// EXAMPLE
+// --------------------------------------------------
+
+const examples = {
+
+  generate:
+    'Write an engaging introduction about how artificial intelligence is changing the future of digital creativity.',
+
+  improve:
+    'Artificial intelligence is very important for the future. Many people use it every day. It helps people work faster and make better things.',
+
+  rewrite:
+    'Technology is changing our world at an incredible speed, creating new opportunities for businesses and individuals.',
+
+  summarize:
+    'Artificial intelligence has become an important part of modern technology. It is used in healthcare, education, finance, transportation and creative industries. AI systems can analyze large amounts of information, automate repetitive tasks and support decision-making. However, responsible development, data privacy and human oversight remain essential for its long-term success.',
+
+  expand:
+    'Digital transformation helps businesses become more efficient and competitive.',
+
+  grammar:
+    'Artificial intelligence have become one of the most important technology in modern world. It help people to working more efficiently.',
+
+  continue:
+    'The future of digital technology is not simply about building faster machines. It is about creating meaningful experiences that make everyday life better.',
+
+  translate:
+    'Technology has the power to connect people, transform industries and create new opportunities across the world.'
+
+};
+
+sampleBtn.addEventListener('click',()=>{
+
+  if(isProcessing) return;
+
+  inputText.value = examples[currentMode];
+
+  updateCounts();
+
+  inputText.focus();
+
+});
+
+// --------------------------------------------------
+// CLEAR
+// --------------------------------------------------
+
+clearBtn.addEventListener('click',()=>{
+
+  if(isProcessing) return;
+
+  inputText.value = '';
+  outputText.value = '';
+
+  $('outputState').textContent = 'Waiting for input';
+
+  hideStatus();
+
+  updateCounts();
+
+  inputText.focus();
+
+});
+
+// --------------------------------------------------
+// KEYBOARD SHORTCUT
+// --------------------------------------------------
+
+inputText.addEventListener('keydown',event=>{
+
+  if(
+    (event.ctrlKey || event.metaKey) &&
+    event.key === 'Enter'
+  ){
+
+    event.preventDefault();
+
+    if(!generateBtn.disabled){
+      generateText();
+    }
+
+  }
+
+});
+
+// --------------------------------------------------
+// INIT
+// --------------------------------------------------
+
+$('year').textContent =
+  new Date().getFullYear();
+
+setModelState(false);
+
+updateCounts();
+
+setMode('generate');
+
+</script>
+
+</body>
+</html>
