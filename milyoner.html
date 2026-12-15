@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071329">
+<meta name="description" content="Ücretsiz, mobil uyumlu bilgi yarışması.">
+<title>Kim Milyoner Olmak İster?</title>
+<style>
+:root{--bg:#061126;--panel:#0d2042;--panel2:#102b58;--gold:#f6c85f;--gold2:#ffe7a0;--cyan:#58d7ff;--white:#f7f9ff;--muted:#9fb1d2;--green:#20c987;--red:#ff596d}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -10%,#183d79 0,#091a38 42%,#040b18 100%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{min-height:100vh;padding:14px 12px 30px}.app{max-width:1120px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 2px 16px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:19px;box-shadow:0 0 20px #f6c85f33}
+.brand h1{font-size:clamp(14px,3vw,20px);margin:0;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
+.header-actions{display:flex;gap:8px}.icon-btn,.btn{border:1px solid #45618e;background:#122b52;color:white;border-radius:12px;padding:10px 13px;font-weight:700;cursor:pointer}.icon-btn{font-size:16px}.btn:hover,.icon-btn:hover{border-color:var(--gold);filter:brightness(1.12)}button:disabled{opacity:.35;cursor:not-allowed}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+.main{min-width:0}.stage{border:1px solid #34517f;background:linear-gradient(155deg,#102b57dd,#07162eeF);border-radius:22px;padding:clamp(15px,3vw,28px);box-shadow:0 18px 60px #0007;position:relative;overflow:hidden}
+.stage:before{content:"";position:absolute;width:330px;height:330px;border:1px solid #f6c85f12;border-radius:50%;top:-220px;left:calc(50% - 165px);box-shadow:0 0 0 24px #f6c85f08,0 0 0 48px #f6c85f05;pointer-events:none}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative}.pill{font-size:11px;color:var(--gold2);border:1px solid #b58b3b88;background:#f6c85f12;border-radius:99px;padding:6px 10px;letter-spacing:.5px}.progress{color:var(--muted);font-size:12px}
+.lifelines{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0 24px}
+.joker{width:62px;height:62px;border-radius:50%;border:2px solid #e7bd5b;background:radial-gradient(circle at 35% 25%,#254b7d,#0b1a37 70%);color:var(--gold2);font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;box-shadow:0 0 15px #f6c85f16;transition:.2s}
+.joker span{font-size:19px}.joker small{font-size:9px;letter-spacing:.4px}.joker.used{opacity:.28;filter:grayscale(1);cursor:not-allowed}.joker:not(.used):hover{transform:translateY(-3px);box-shadow:0 0 22px #f6c85f55}
+.question-wrap{position:relative;margin:0 auto 18px;max-width:780px}.question{min-height:116px;display:grid;place-items:center;text-align:center;padding:24px 20px;border:1px solid #5476a9;border-radius:18px;background:linear-gradient(180deg,#173b70,#0c2450);font-size:clamp(18px,3.2vw,25px);line-height:1.42;font-weight:750;box-shadow:inset 0 1px #ffffff12,0 10px 25px #0003}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:780px;margin:auto}.answer{position:relative;min-height:62px;text-align:left;border:1px solid #3d6194;border-radius:14px;background:linear-gradient(100deg,#10284e,#0b1c3b);color:#fff;padding:14px 16px;font-size:15px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:12px;transition:.18s}
+.answer .letter{color:var(--gold);font-weight:900;min-width:22px}.answer:hover:not(:disabled){border-color:var(--gold);background:#193965;transform:translateY(-1px)}.answer.selected{border-color:var(--gold);background:#59451b}.answer.correct{border-color:var(--green);background:#075b48}.answer.wrong{border-color:var(--red);background:#6b1f35}.answer.hidden{visibility:hidden}
+.controls{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}.primary{background:linear-gradient(180deg,#ffe49a,#d99d2c);color:#1c1a12;border:0;padding:13px 30px;border-radius:12px;font-size:15px;font-weight:900;box-shadow:0 5px 18px #e9ae3c33}.secondary{padding:12px 18px}
+.sidebar{border:1px solid #294775;background:linear-gradient(180deg,#0e2142,#09172f);border-radius:20px;padding:16px;position:sticky;top:10px}.side-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;font-size:14px;color:var(--gold2)}.side-title small{color:var(--muted);font-size:10px;font-weight:500}
+.money{display:flex;flex-direction:column-reverse;gap:4px}.money-row{display:flex;justify-content:space-between;align-items:center;padding:6px 9px;border-radius:7px;color:#b9c8e2;font-size:12px}.money-row strong{font-variant-numeric:tabular-nums;font-size:12px}.money-row.current{background:linear-gradient(90deg,#88621d,#d69f37);color:#17140d;font-weight:900;box-shadow:0 0 14px #f6c85f35}.money-row.safe{color:var(--gold2)}.money-row.safe:after{content:"BARİYER";font-size:8px;letter-spacing:1px}
+.status{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #263e65;color:var(--muted);font-size:11px}.status strong{color:white}
+.welcome,.result{max-width:680px;margin:32px auto;text-align:center;padding:12px}.hero-mark{font-size:54px;color:var(--gold);text-shadow:0 0 30px #f6c85f66}.welcome h2,.result h2{font-size:clamp(25px,5vw,40px);margin:8px 0;color:var(--gold2)}.welcome p,.result p{color:#b8c8e4;line-height:1.65}.rules{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0 24px}.rules span{border:1px solid #36557f;background:#0d2142;padding:7px 10px;border-radius:99px;color:#d6e2f6;font-size:11px}
+.notice{min-height:24px;text-align:center;color:var(--gold2);font-size:13px;margin-top:12px}.hidden-screen{display:none!important}.smallprint{text-align:center;color:#6f83a7;font-size:10px;margin:16px 0 0}
+.modal-backdrop{position:fixed;inset:0;background:#020713d9;display:grid;place-items:center;padding:18px;z-index:20}.modal{width:min(100%,430px);border:1px solid #5476a9;background:linear-gradient(160deg,#153665,#07162f);border-radius:20px;padding:22px;box-shadow:0 25px 80px #000a;text-align:center}.modal h3{color:var(--gold2);margin:0 0 10px}.modal p{color:#c0cee4;line-height:1.55}.modal .btn{margin-top:10px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static;order:2}.money{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.money-row{padding:6px 7px;font-size:10px}.money-row strong{font-size:10px}.money-row.safe:after{display:none}.stage{padding:15px}.question{min-height:120px}.joker{width:56px;height:56px}.lifelines{margin:15px 0 18px}}
+@media(max-width:460px){body{padding:8px 8px 22px}.brand h1{font-size:13px}.logo{width:36px;height:36px}.icon-btn{padding:8px 10px}.answers{grid-template-columns:1fr;gap:8px}.answer{min-height:53px;padding:12px;font-size:14px}.question{font-size:18px;padding:20px 14px;min-height:112px}.lifelines{gap:7px}.joker{width:53px;height:53px}.money{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">M</div><div><h1>KİM MİLYONER OLMAK İSTER?</h1><small>BİLGİ YARIŞMASI</small></div></div>
+ <div class="header-actions"><button class="icon-btn" id="soundBtn" title="Sesi aç/kapat" aria-label="Sesi aç/kapat">🔊</button><button class="icon-btn" id="statsBtn" title="İstatistikler" aria-label="İstatistikler">🏆</button></div>
+</header>
+<div class="layout">
+<main class="main">
+ <section class="stage" id="gameStage">
+  <div id="welcome" class="welcome">
+   <div class="hero-mark">✦</div><h2>Milyoner Koltuğu Seni Bekliyor!</h2>
+   <p>15 soruyu doğru cevapla, büyük ödüle ulaş. Bilgini sına, jokerlerini doğru zamanda kullan ve zirveye çık.</p>
+   <div class="rules"><span>15 Soru</span><span>4 Joker</span><span>2 Güvenli Baraj</span><span>1.000.000 TL</span></div>
+   <button class="btn primary" id="startBtn">YARIŞMAYA BAŞLA</button>
+  </div>
+  <div id="play" class="hidden-screen">
+   <div class="topline"><span class="pill" id="category">GENEL KÜLTÜR</span><span class="progress" id="progress">SORU 1 / 15</span></div>
+   <div class="lifelines">
+    <button class="joker" id="fifty" title="İki yanlış seçeneği kaldırır"><span>½</span><small>50:50</small></button>
+    <button class="joker" id="audience" title="Seyirciye sor"><span>♟</span><small>SEYİRCİ</small></button>
+    <button class="joker" id="phone" title="Telefon jokeri"><span>☎</span><small>TELEFON</small></button>
+    <button class="joker" id="swap" title="Soruyu değiştir"><span>↻</span><small>DEĞİŞTİR</small></button>
+   </div>
+   <div class="question-wrap"><div class="question" id="question">Soru burada görünecek.</div></div>
+   <div class="answers" id="answers"></div>
+   <div class="controls"><button class="btn secondary" id="walkBtn">ÇEKİL VE KAZANCI AL</button><button class="btn primary" id="confirmBtn" disabled>CEVABI ONAYLA</button></div>
+   <div class="notice" id="notice" aria-live="polite"></div>
+  </div>
+  <div id="result" class="result hidden-screen"></div>
+ </section>
+ <p class="smallprint">Bu oyun bağımsız bir genel kültür uygulamasıdır; herhangi bir televizyon programının resmî ürünü değildir.</p>
+</main>
+<aside class="sidebar">
+ <h3 class="side-title">ÖDÜL MERDİVENİ <small>15 BASAMAK</small></h3>
+ <div class="money" id="money"></div>
+ <div class="status"><span>En yüksek ödül</span><strong id="best">0 TL</strong></div>
+ <div class="status"><span>Toplam yarışma</span><strong id="played">0</strong></div>
+</aside>
+</div>
+</div>
+<div id="modalRoot"></div>
+<script>
+"use strict";
+// Soru havuzu: Yeni sorular QUESTIONS dizisine aynı formatta eklenebilir.
+// Her soru: {q:"Soru", a:["A","B","C","D"], c:0, cat:"Kategori", level:1}
+const QUESTIONS = [
+{q:"Türkiye Cumhuriyeti hangi yıl ilan edilmiştir?",a:["1920","1923","1921","1938"],c:1,cat:"Tarih",level:1},
+{q:"Güneş Sistemi'nin en büyük gezegeni hangisidir?",a:["Mars","Satürn","Jüpiter","Venüs"],c:2,cat:"Bilim",level:1},
+{q:"İstanbul Boğazı hangi iki denizi birbirine bağlar?",a:["Karadeniz-Marmara","Ege-Akdeniz","Marmara-Ege","Karadeniz-Akdeniz"],c:0,cat:"Coğrafya",level:1},
+{q:"Bir haftada kaç gün vardır?",a:["5","6","7","8"],c:2,cat:"Genel Kültür",level:1},
+{q:"Suyun kimyasal formülü nedir?",a:["CO2","H2O","O2","NaCl"],c:1,cat:"Bilim",level:1},
+{q:"İstiklal Marşı'nın yazarı kimdir?",a:["Namık Kemal","Mehmet Akif Ersoy","Tevfik Fikret","Yahya Kemal"],c:1,cat:"Edebiyat",level:1},
+{q:"Dünya'nın doğal uydusu hangisidir?",a:["Mars","Güneş","Ay","Venüs"],c:2,cat:"Bilim",level:1},
+{q:"Türkiye'nin başkenti neresidir?",a:["İstanbul","İzmir","Bursa","Ankara"],c:3,cat:"Coğrafya",level:1},
+{q:"Futbolda bir takım sahaya kaç oyuncuyla çıkar?",a:["9","10","11","12"],c:2,cat:"Spor",level:1},
+{q:"'Kırmızı Gezegen' olarak bilinen gezegen hangisidir?",a:["Mars","Merkür","Neptün","Uranüs"],c:0,cat:"Bilim",level:1},
+{q:"İnsan vücudunda kanı pompalayan organ hangisidir?",a:["Akciğer","Kalp","Karaciğer","Böbrek"],c:1,cat:"Bilim",level:1},
+{q:"29 Ekim hangi bayram olarak kutlanır?",a:["Ulusal Egemenlik","Zafer Bayramı","Cumhuriyet Bayramı","Atatürk'ü Anma"],c:2,cat:"Tarih",level:1},
+{q:"'Mona Lisa' tablosunu kim yapmıştır?",a:["Michelangelo","Leonardo da Vinci","Raphael","Van Gogh"],c:1,cat:"Sanat",level:2},
+{q:"Dünyanın en büyük okyanusu hangisidir?",a:["Atlas Okyanusu","Hint Okyanusu","Arktik Okyanusu","Pasifik Okyanusu"],c:3,cat:"Coğrafya",level:2},
+{q:"Fotosentez yapan canlılar atmosferden öncelikle hangi gazı alır?",a:["Oksijen","Azot","Karbondioksit","Hidrojen"],c:2,cat:"Bilim",level:2},
+{q:"'Sefiller' romanının yazarı kimdir?",a:["Victor Hugo","Charles Dickens","Tolstoy","Dostoyevski"],c:0,cat:"Edebiyat",level:2},
+{q:"Türkiye'nin yüz ölçümü bakımından en büyük gölü hangisidir?",a:["Tuz Gölü","Van Gölü","Beyşehir Gölü","Eğirdir Gölü"],c:1,cat:"Coğrafya",level:2},
+{q:"Olimpiyat halkaları kaç tanedir?",a:["4","5","6","7"],c:1,cat:"Spor",level:2},
+{q:"Ses boşlukta yayılabilir mi?",a:["Evet, her zaman","Yalnızca çok yüksek sesler","Hayır","Yalnızca düşük frekanslar"],c:2,cat:"Bilim",level:2},
+{q:"İlk modern Olimpiyat Oyunları 1896'da hangi şehirde düzenlenmiştir?",a:["Paris","Londra","Atina","Roma"],c:2,cat:"Tarih",level:2},
+{q:"'Küçük Prens' kitabının yazarı kimdir?",a:["Jules Verne","Antoine de Saint-Exupéry","Albert Camus","Marcel Proust"],c:1,cat:"Edebiyat",level:2},
+{q:"Japonya'nın para birimi hangisidir?",a:["Won","Yuan","Yen","Baht"],c:2,cat:"Genel Kültür",level:2},
+{q:"Periyodik tabloda 'Fe' hangi elementin simgesidir?",a:["Flor","Demir","Fosfor","Fermiyum"],c:1,cat:"Bilim",level:2},
+{q:"Türkiye'nin en yüksek dağı hangisidir?",a:["Erciyes","Süphan","Kaçkar","Ağrı Dağı"],c:3,cat:"Coğrafya",level:2},
+{q:"Rönesans hareketi ilk olarak hangi ülkede başlamıştır?",a:["Fransa","İtalya","İngiltere","Almanya"],c:1,cat:"Tarih",level:3},
+{q:"DNA'nın çift sarmal yapısını açıklayan bilim insanları arasında kimler bulunur?",a:["Newton ve Leibniz","Watson ve Crick","Curie ve Becquerel","Bohr ve Heisenberg"],c:1,cat:"Bilim",level:3},
+{q:"'Suç ve Ceza' romanının başkahramanı kimdir?",a:["İvan Karamazov","Raskolnikov","Oblomov","Anna Karenina"],c:1,cat:"Edebiyat",level:3},
+{q:"Magna Carta hangi ülkede 1215 yılında kabul edilmiştir?",a:["İngiltere","Fransa","İspanya","Portekiz"],c:0,cat:"Tarih",level:3},
+{q:"Dünya'nın atmosferinde hacimce en çok bulunan gaz hangisidir?",a:["Oksijen","Karbondioksit","Azot","Argon"],c:2,cat:"Bilim",level:3},
+{q:"Nobel Ödülleri hangi bilim insanının vasiyetiyle oluşturulmuştur?",a:["Albert Nobel","Alfred Nobel","Niels Bohr","Louis Pasteur"],c:1,cat:"Genel Kültür",level:3},
+{q:"Kutup yıldızı yaklaşık olarak hangi yönü gösterir?",a:["Güney","Kuzey","Doğu","Batı"],c:1,cat:"Coğrafya",level:3},
+{q:"'Guernica' adlı eser hangi ressama aittir?",a:["Salvador Dalí","Pablo Picasso","Claude Monet","Edvard Munch"],c:1,cat:"Sanat",level:3},
+{q:"Satrançta oyun başında her oyuncunun kaç taşı bulunur?",a:["12","14","16","18"],c:2,cat:"Spor",level:3},
+{q:"Işık yılı hangi büyüklüğün birimidir?",a:["Zaman","Hız","Uzaklık","Parlaklık"],c:2,cat:"Bilim",level:3},
+{q:"Osmanlı Devleti'nin ilk anayasası Kanun-i Esasi hangi yıl ilan edilmiştir?",a:["1808","1839","1876","1908"],c:2,cat:"Tarih",level:3},
+{q:"Dünyanın en derin okyanus çukuru olarak bilinen Mariana Çukuru hangi okyanustadır?",a:["Atlas","Hint","Pasifik","Arktik"],c:2,cat:"Coğrafya",level:3},
+{q:"'Düşünüyorum, öyleyse varım' sözü hangi filozofla özdeşleşmiştir?",a:["Platon","René Descartes","Aristoteles","Kant"],c:1,cat:"Felsefe",level:4},
+{q:"Mendel'in kalıtım deneylerinde kullandığı bitki hangisidir?",a:["Mısır","Bezelye","Buğday","Ayçiçeği"],c:1,cat:"Bilim",level:4},
+{q:"Bizans İmparatorluğu'nun başkenti Konstantinopolis, Osmanlı tarafından hangi padişah döneminde fethedilmiştir?",a:["Yıldırım Bayezid","II. Murad","Fatih Sultan Mehmet","Yavuz Sultan Selim"],c:2,cat:"Tarih",level:4},
+{q:"'Yüzyıllık Yalnızlık' romanının yazarı kimdir?",a:["Mario Vargas Llosa","Gabriel García Márquez","Jorge Luis Borges","Pablo Neruda"],c:1,cat:"Edebiyat",level:4},
+{q:"Hangi elementin atom numarası 79'dur?",a:["Gümüş","Platin","Altın","Cıva"],c:2,cat:"Bilim",level:4},
+{q:"Avrupa Birliği'nin ortak para birimi euro, kaydi para olarak hangi yıl kullanılmaya başlanmıştır?",a:["1995","1999","2002","2004"],c:1,cat:"Genel Kültür",level:4},
+{q:"Angkor Wat tapınak kompleksi günümüzde hangi ülkededir?",a:["Tayland","Laos","Kamboçya","Myanmar"],c:2,cat:"Coğrafya",level:4},
+{q:"Teniste bir takvim yılında dört Grand Slam turnuvasını kazanma başarısı ne olarak adlandırılır?",a:["Triple Crown","Golden Slam","Calendar Grand Slam","Davis Slam"],c:2,cat:"Spor",level:4},
+{q:"Kuantum mekaniğinde belirsizlik ilkesi hangi bilim insanıyla ilişkilidir?",a:["Max Planck","Werner Heisenberg","Erwin Schrödinger","Paul Dirac"],c:1,cat:"Bilim",level:4},
+{q:"Fransız Devrimi'nin başlangıcı kabul edilen Bastille Baskını hangi yıl gerçekleşmiştir?",a:["1776","1789","1799","1815"],c:1,cat:"Tarih",level:4},
+{q:"'İlahi Komedya' eserinin yazarı kimdir?",a:["Boccaccio","Petrarca","Dante Alighieri","Ariosto"],c:2,cat:"Edebiyat",level:4},
+{q:"Hangi ülke hem Avrupa hem Asya kıtalarında toprak sahibidir?",a:["Portekiz","Macaristan","Türkiye","İrlanda"],c:2,cat:"Coğrafya",level:4},
+{q:"Kozmik mikrodalga arka plan ışıması, öncelikle hangi kozmolojik modelin önemli kanıtıdır?",a:["Durağan Evren","Büyük Patlama","Jeosantrik model","Plazma evreni"],c:1,cat:"Bilim",level:5},
+{q:"Westphalia Barışı hangi yıl imzalanmıştır?",a:["1492","1648","1713","1814"],c:1,cat:"Tarih",level:5},
+{q:"Nobel Edebiyat Ödülü'nü kazanan ilk kadın yazar kimdir?",a:["Virginia Woolf","Selma Lagerlöf","Pearl S. Buck","Grazia Deledda"],c:1,cat:"Edebiyat",level:5},
+{q:"Hangi matematikçi, modern bilgisayar biliminin kuramsal temellerinden biri olan Turing makinesini tanımlamıştır?",a:["Kurt Gödel","Alan Turing","John von Neumann","Claude Shannon"],c:1,cat:"Bilim",level:5},
+{q:"Ekvator Ginesi'nin başkenti hangisidir?",a:["Malabo","Bata","Libreville","Douala"],c:0,cat:"Coğrafya",level:5},
+{q:"Osmanlı'da Lale Devri hangi antlaşmadan sonra başlamıştır?",a:["Karlofça","Pasarofça","Küçük Kaynarca","Zitvatorok"],c:1,cat:"Tarih",level:5},
+{q:"Hangi besteci 'Bahar Ayini' (Le Sacre du printemps) eserini bestelemiştir?",a:["Claude Debussy","Igor Stravinsky","Maurice Ravel","Sergei Prokofiev"],c:1,cat:"Sanat",level:5},
+{q:"Bir kara deliğin olay ufku, neyi tanımlar?",a:["Tekilliğin sıcaklığını","Işığın kaçamadığı sınırı","Yörüngedeki en uzak noktayı","Kara deliğin dönüş eksenini"],c:1,cat:"Bilim",level:5},
+{q:"Antik dönemde Knossos Sarayı hangi uygarlıkla ilişkilidir?",a:["Miken","Minos","Hitit","Fenike"],c:1,cat:"Tarih",level:5},
+{q:"Hangi boğaz Kızıldeniz'i Aden Körfezi'ne bağlar?",a:["Hürmüz","Malakka","Babülmendep","Cebelitarık"],c:2,cat:"Coğrafya",level:5},
+{q:"'Principia Mathematica' adlı eserle tanınan Isaac Newton'ın tam adı nedir?",a:["Isaac Newton","Isaac Barrow Newton","Sir Isaac Newton","Isaac Robert Newton"],c:2,cat:"Bilim",level:5},
+{q:"Antik Yunan'da tarihçi olarak bilinen ve 'Tarihin Babası' unvanıyla anılan kişi kimdir?",a:["Thukydides","Herodot","Ksenophon","Plutarkhos"],c:1,cat:"Tarih",level:5}
+];
+
+const PRIZES=[1000,2000,3000,5000,7500,15000,30000,60000,125000,250000,500000,600000,750000,900000,1000000];
+const SAFE=[4,9]; // 5. ve 10. sorular
+const $=id=>document.getElementById(id);
+let state={screen:"welcome",index:0,questions:[],selected:null,current:null,used:new Set(),lifelines:{fifty:false,audience:false,phone:false,swap:false},sound:true,locked:false};
+const STORE="milyoner_single_html_v1";
+let stats=loadStats();
+function loadStats(){try{return JSON.parse(localStorage.getItem(STORE))||{played:0,best:0,usedIds:[]}}catch(e){return{played:0,best:0,usedIds:[]}}}
+function saveStats(){localStorage.setItem(STORE,JSON.stringify(stats));$("best").textContent=money(stats.best);$("played").textContent=stats.played}
+function money(n){return n.toLocaleString("tr-TR")+" TL"}
+function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildGame(){
+ const already=new Set(stats.usedIds||[]);
+ let chosen=[];
+ for(let level=1;level<=5;level++){
+  let group=QUESTIONS.map((q,i)=>({...q,id:i})).filter(q=>q.level===level&&!already.has(q.id));
+  if(group.length<3)group=QUESTIONS.map((q,i)=>({...q,id:i})).filter(q=>q.level===level);
+  chosen.push(...shuffle(group).slice(0,3));
+ }
+ if(chosen.length<15)chosen=shuffle(QUESTIONS.map((q,i)=>({...q,id:i}))).slice(0,15);
+ stats.usedIds=[...new Set([...(stats.usedIds||[]),...chosen.map(q=>q.id)])];
+ if(stats.usedIds.length>=QUESTIONS.length)stats.usedIds=[];
+ saveStats();
+ return chosen;
+}
+function renderMoney(){
+ $("money").innerHTML=PRIZES.map((p,i)=>{let n=i+1;let cls=(n===state.index+1&&state.screen==="play")?"current":(SAFE.includes(i)?"safe":"");return `<div class="money-row ${cls}"><span>${n}.</span><strong>${money(p)}</strong></div>`}).join("");
+}
+function startGame(){
+ state.screen="play";state.index=0;state.questions=buildGame();state.selected=null;state.lifelines={fifty:false,audience:false,phone:false,swap:false};state.locked=false;
+ $("welcome").classList.add("hidden-screen");$("result").classList.add("hidden-screen");$("play").classList.remove("hidden-screen");
+ ["fifty","audience","phone","swap"].forEach(id=>$(id).classList.remove("used"));
+ renderMoney();showQuestion();
+}
+function showQuestion(){
+ const q=state.questions[state.index];state.current={...q,options:shuffle(q.a.map((text,i)=>({text,correct:i===q.c})))};
+ state.selected=null;state.locked=false;
+ $("category").textContent=state.current.cat.toLocaleUpperCase("tr-TR");
+ $("progress").textContent=`SORU ${state.index+1} / 15`;
+ $("question").textContent=state.current.q;
+ $("answers").innerHTML="";
+ state.current.options.forEach((opt,i)=>{
+  const b=document.createElement("button");b.className="answer";b.dataset.index=i;
+  b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span>${escapeHTML(opt.text)}</span>`;
+  b.addEventListener("click",()=>selectAnswer(i));$("answers").appendChild(b);
+ });
+ $("confirmBtn").disabled=true;$("notice").textContent="";
+ $("confirmBtn").textContent=state.index===14?"SON CEVABI ONAYLA":"CEVABI ONAYLA";
+ renderMoney();
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+function selectAnswer(i){if(state.locked)return;state.selected=i;[...$("answers").children].forEach((b,j)=>b.classList.toggle("selected",j===i));$("confirmBtn").disabled=false;playTone(420,.07)}
+function confirmAnswer(){
+ if(state.selected===null||state.locked)return;state.locked=true;
+ const chosen=state.current.options[state.selected];const buttons=[...$("answers").children];
+ buttons.forEach((b,i)=>{b.disabled=true;if(state.current.options[i].correct)b.classList.add("correct");if(i===state.selected&&!chosen.correct)b.classList.add("wrong")});
+ if(chosen.correct){playTone(720,.15);$("notice").textContent="DOĞRU CEVAP! Harika gidiyorsun.";setTimeout(()=>{if(state.index===14)finish(true);else{state.index++;showQuestion()}},1250)}
+ else{playTone(150,.35);$("notice").textContent="Yanlış cevap. Doğru cevap yeşil renkle gösterildi.";setTimeout(()=>finish(false),1800)}
+}
+function currentWinnings(){if(state.index===0)return 0;let i=state.index-1;if(SAFE.includes(i))return PRIZES[i];let safeIndex=SAFE.filter(x=>x<i).pop();return safeIndex===undefined?0:PRIZES[safeIndex]}
+function walkAway(){if(state.locked)return;const amount=state.index===0?0:PRIZES[state.index-1];finish("walk",amount)}
+function finish(result,walkAmount=0){
+ state.screen="result";$("play").classList.add("hidden-screen");$("result").classList.remove("hidden-screen");
+ let amount=result===true?PRIZES[14]:(result==="walk"?walkAmount:currentWinnings());
+ stats.played++;if(amount>stats.best)stats.best=amount;saveStats();
+ let title=result===true?"MİLYONER OLDUN!":result==="walk"?"YARIŞMADAN ÇEKİLDİN":"YARIŞMA SONA ERDİ";
+ let message=result===true?"15 sorunun tamamını doğru cevapladın. Büyük ödül senin!":result==="walk"?"Bilerek yarışmadan ayrıldın. Kazancını alıyorsun.":`Bu yarışmada kazandığın güvenli ödül: <strong>${money(amount)}</strong>.`;
+ $("result").innerHTML=`<div class="hero-mark">${result===true?"🏆":result==="walk"?"💰":"✦"}</div><h2>${title}</h2><p>${message}</p><div style="font-size:clamp(24px,5vw,38px);color:var(--gold);font-weight:900;margin:22px 0">${money(amount)}</div><button class="btn primary" id="againBtn">YENİ YARIŞMA</button> <button class="btn secondary" id="homeBtn">ANA EKRAN</button>`;
+ $("againBtn").onclick=startGame;$("homeBtn").onclick=goHome;renderMoney();
+}
+function goHome(){state.screen="welcome";$("play").classList.add("hidden-screen");$("result").classList.add("hidden-screen");$("welcome").classList.remove("hidden-screen");renderMoney()}
+function useLifeline(type){
+ if(state.screen!=="play"||state.locked||state.lifelines[type])return;
+ state.lifelines[type]=true;$(type).classList.add("used");
+ const opts=state.current.options;const correct=opts.findIndex(o=>o.correct);
+ if(type==="fifty"){
+  let wrong=opts.map((o,i)=>!o.correct?i:-1).filter(i=>i>=0);shuffle(wrong).slice(0,2).forEach(i=>$("answers").children[i].classList.add("hidden"));
+  $("notice").textContent="50:50 kullanıldı. İki yanlış seçenek kaldırıldı.";playTone(560,.12);
+ }else if(type==="audience"){
+  let base=[7,8,9,10].map(()=>Math.floor(Math.random()*12)+5);let wrongs=[0,1,2,3].filter(i=>i!==correct);let weights=base.map((v,i)=>i===correct?v+28:Math.max(3,v));let sum=weights.reduce((a,b)=>a+b,0);let pct=weights.map(v=>Math.round(v/sum*100));pct[correct]+=100-pct.reduce((a,b)=>a+b,0);
+  showModal("SEYİRCİ OYLAMASI",`<p>Seyircinin tahmini dağılımı:</p>${pct.map((v,i)=>`<div style="text-align:left;margin:9px 0"><b>${"ABCD"[i]}</b> · ${escapeHTML(opts[i].text)} <strong style="float:right;color:var(--gold)">${v}%</strong><div style="height:7px;background:#071329;border-radius:9px;margin-top:4px"><div style="height:7px;width:${v}%;background:linear-gradient(90deg,#4da9e8,#f6c85f);border-radius:9px"></div></div></div>`).join("")}`);
+ }else if(type==="phone"){
+  const confidence=state.index<5?"yüksek":state.index<10?"orta":"temkinli";
+  showModal("TELEFON JOKERİ",`<p>Arkadaşın soruyu dinledi ve şöyle diyor:</p><p style="font-size:19px;color:var(--gold2)"><b>“Bence cevap ${"ABCD"[correct]}. ${confidence==="yüksek"?"Bundan oldukça eminim.":confidence==="orta"?"Bu seçenek bana daha doğru geliyor.":"Kesin konuşmak zor ama bu seçeneği işaretlerdim."}”</b></p><small style="color:var(--muted)">Bu, oyun içi simülasyon jokeridir.</small>`);
+ }else if(type==="swap"){
+  const old=state.current;let candidates=QUESTIONS.map((q,i)=>({...q,id:i})).filter(q=>q.level===old.level&&q.id!==old.id&&!state.questions.some(x=>x.id===q.id));
+  if(!candidates.length)candidates=QUESTIONS.map((q,i)=>({...q,id:i})).filter(q=>q.id!==old.id);
+  if(candidates.length){let next=shuffle(candidates)[0];state.questions[state.index]=next;showQuestion();state.lifelines.swap=true;$("swap").classList.add("used");$("notice").textContent="Yeni soru geldi!";}else{$("notice").textContent="Değiştirilecek başka soru bulunamadı."}
+ }
+}
+function showModal(title,body){$("modalRoot").innerHTML=`<div class="modal-backdrop" id="backdrop"><div class="modal"><h3>${title}</h3>${body}<button class="btn primary" id="modalClose">KAPAT</button></div></div>`;$("modalClose").onclick=()=>$("modalRoot").innerHTML="";$("backdrop").addEventListener("click",e=>{if(e.target.id==="backdrop")$("modalRoot").innerHTML=""})}
+function showStats(){showModal("OYUNCU İSTATİSTİKLERİ",`<p>Toplam yarışma: <b>${stats.played}</b></p><p>En yüksek kazanç: <b style="color:var(--gold)">${money(stats.best)}</b></p><p>Bu cihazda kayıtlı soru havuzu: <b>${QUESTIONS.length} soru</b></p><p style="font-size:12px;color:var(--muted)">İstatistikler yalnızca bu tarayıcıda saklanır.</p><button class="btn" id="resetStats">İSTATİSTİKLERİ SIFIRLA</button>`);$("resetStats").onclick=()=>{if(confirm("İstatistikler silinsin mi?")){stats={played:0,best:0,usedIds:[]};saveStats();$("modalRoot").innerHTML="";}}}
+function playTone(freq,duration){if(!state.sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=freq;osc.type="sine";gain.gain.setValueAtTime(.06,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration);osc.onended=()=>ctx.close()}catch(e){}}
+$("startBtn").onclick=startGame;$("confirmBtn").onclick=confirmAnswer;$("walkBtn").onclick=walkAway;
+$("fifty").onclick=()=>useLifeline("fifty");$("audience").onclick=()=>useLifeline("audience");$("phone").onclick=()=>useLifeline("phone");$("swap").onclick=()=>useLifeline("swap");
+$("soundBtn").onclick=()=>{state.sound=!state.sound;$("soundBtn").textContent=state.sound?"🔊":"🔇"};
+$("statsBtn").onclick=showStats;
+saveStats();renderMoney();
+</script>
+</body>
+</html>
