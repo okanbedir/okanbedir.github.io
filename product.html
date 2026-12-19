@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Kemerli Palazzo Kot Pantolon Yeşil | Ürün Sayfası</title>
+<style>
+:root{--ink:#171717;--muted:#737373;--line:#e8e8e8;--soft:#f7f7f5;--accent:#1f513c;--danger:#b42318}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}.top{background:#111827;color:#fff;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:.08em}
+.wrap{max-width:1160px;margin:auto;padding:24px 22px 60px}.crumb{font-size:12px;color:var(--muted);margin:8px 0 22px}
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:54px;align-items:start}
+.gallery{display:grid;grid-template-columns:78px 1fr;gap:13px;position:sticky;top:18px}
+.thumbs{display:flex;flex-direction:column;gap:10px}.thumb{padding:0;border:1px solid var(--line);background:#fff;border-radius:3px;overflow:hidden;aspect-ratio:3/4}.thumb.active{border:1px solid #222}.thumb img{width:100%;height:100%;object-fit:cover}
+.hero{background:#f5f5f3;aspect-ratio:3/4;overflow:hidden;border-radius:3px;display:grid;place-items:center}.hero img{width:100%;height:100%;object-fit:cover}.hero .empty{color:#999;font-size:13px}
+.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:2px 0 10px}
+h1{font-size:clamp(25px,3vw,34px);line-height:1.18;letter-spacing:-.04em;font-weight:550;margin:0 0 13px}
+.code{color:var(--muted);font-size:12px;margin-bottom:22px}
+.price-line{display:flex;align-items:baseline;gap:12px;margin:0 0 8px}.price{font-size:27px;font-weight:650;letter-spacing:-.04em}.old{color:#999;text-decoration:line-through;font-size:15px}.discount{font-size:11px;color:#fff;background:#1f513c;padding:4px 7px;border-radius:2px}
+.stockline{font-size:13px;color:var(--muted);margin:14px 0 23px;display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:#999;display:inline-block}.dot.ok{background:#27835b}.dot.bad{background:var(--danger)}
+.section{border-top:1px solid var(--line);padding:20px 0}.section h2{font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 13px;font-weight:650}
+.sizes{display:flex;gap:9px;flex-wrap:wrap}.size{min-width:54px;height:46px;padding:0 12px;border:1px solid #ddd;background:#fff;border-radius:2px}.size.selected{border:1.5px solid #111;background:#f7f7f5}.size:disabled{color:#bbb;text-decoration:line-through;background:#fafafa;cursor:not-allowed}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.buy{width:100%;border:0;background:#171717;color:white;padding:16px 20px;letter-spacing:.08em;text-transform:uppercase;font-size:12px;margin:5px 0 12px}.buy:hover{background:#333}.source-link{display:block;text-align:center;color:#555;font-size:12px;text-decoration:underline;text-underline-offset:3px;padding:8px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:23px 0 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:11px;color:#555;text-align:center}
+.description{margin-top:46px;max-width:850px}.description h2{font-size:17px;font-weight:550;margin:0 0 15px}.description p{color:#555;white-space:pre-line}.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:18px}.spec{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-size:13px}.spec span:first-child{color:var(--muted)}.spec span:last-child{text-align:right;font-weight:550}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.refresh{background:white;border:1px solid #ddd;padding:9px 13px;font-size:12px;border-radius:2px}.status{font-size:12px;color:var(--muted)}.status.error{color:var(--danger)}
+.disclaimer{font-size:11px;color:#888;margin-top:24px;line-height:1.6}
+@media(max-width:760px){.wrap{padding:17px 15px 45px}.layout{grid-template-columns:1fr;gap:28px}.gallery{position:static;grid-template-columns:58px 1fr;gap:9px}.thumbs{gap:7px}.trust{font-size:10px}.description{margin-top:35px}}
+</style>
+</head>
+<body>
+<div class="top">ÜRÜN BİLGİLERİ KAYNAK SİTEDEN ALINIR</div>
+<main class="wrap">
+  <div class="toolbar">
+    <div class="status" id="status" role="status">Ürün bilgileri yükleniyor…</div>
+    <button class="refresh" id="refresh">↻ Verileri yenile</button>
+  </div>
+  <div class="crumb">Kadın / Alt Giyim / Kot Pantolon</div>
+  <div class="layout">
+    <section class="gallery" aria-label="Ürün görselleri">
+      <div class="thumbs" id="thumbs"></div>
+      <div class="hero" id="hero"><span class="empty">Ürün görselleri yükleniyor…</span></div>
+    </section>
+    <section>
+      <div class="eyebrow">Haydigiy · Ürün detayı</div>
+      <h1 id="name">Kemerli Palazzo Kot Pantolon Yeşil</h1>
+      <div class="code" id="sku">Ürün kodu: —</div>
+      <div class="price-line"><span class="price" id="price">—</span><span class="old" id="oldPrice"></span><span class="discount" id="discount"></span></div>
+      <div class="stockline"><i class="dot" id="stockDot"></i><span id="stockText">Stok bilgisi bekleniyor</span></div>
+      <div class="section">
+        <h2>Beden seçimi</h2>
+        <div class="sizes" id="sizes"><span class="note">Bedenler yükleniyor…</span></div>
+        <div class="note" id="sizeNote">Stok bilgisi kaynak sayfadan okunur.</div>
+      </div>
+      <button class="buy" id="buy">Kaynak siteden satın al</button>
+      <a class="source-link" id="sourceLink" target="_blank" rel="noopener noreferrer">Haydigiy ürün sayfasını aç ↗</a>
+      <div class="trust"><div>Güncel ürün bilgisi</div><div>Kaynak site bağlantısı</div><div>Canlı veri denemesi</div></div>
+    </section>
+  </div>
+  <section class="description">
+    <h2>Ürün açıklaması</h2>
+    <p id="description">Ürün açıklaması kaynak sayfadan alındığında burada görüntülenecek.</p>
+    <h2 style="margin-top:30px">Ürün özellikleri</h2>
+    <div class="specs" id="specs"><div class="note">Özellikler yükleniyor…</div></div>
+    <p class="disclaimer">Bu sayfa deneme amaçlıdır. Ürün adı, fiyat, beden/stok, görseller ve açıklama kaynak mağazadan okunmaya çalışılır. Kaynak site erişimi, CORS politikası veya sayfa yapısı değişikliği nedeniyle veriler alınamayabilir. Sipariş, ödeme ve stok rezervasyonu bu sayfada yapılmaz; satın alma işlemi kaynak sitede tamamlanır.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const PRODUCT_URL = "https://haydigiy.com/kemerli-palazzo-kot-pantolon-yesil-30129311968-77275";
+  const $ = id => document.getElementById(id);
+  $("sourceLink").href = PRODUCT_URL;
+  $("buy").addEventListener("click", () => window.open(PRODUCT_URL, "_blank", "noopener"));
+  $("refresh").addEventListener("click", loadProduct);
+
+  const clean = s => (s || "").replace(/!\[[^\]]*\]\([^)]*\)/g," ").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/[#*_`>|]/g," ").replace(/\s+/g," ").trim();
+  const unique = a => [...new Set(a)];
+  function setStatus(msg, error=false){$("status").textContent=msg;$("status").className="status"+(error?" error":"");}
+  function extractImages(text){
+    const urls = [...text.matchAll(/https?:\/\/cdn\.haydigiy\.com\/[^\s)"\]]+\.(?:webp|jpg|jpeg|png)(?:\?[^\s)"\]]*)?/gi)].map(m=>m[0].replace(/[.,]+$/,""));
+    return unique(urls).filter(u=>!/(logo|banner|icon)/i.test(u)).slice(0,12);
+  }
+  function extractPrice(text){
+    const matches=[...text.matchAll(/(\d{1,3}(?:[.,]\d{3})*[.,]\d{2})\s*TL/gi)].map(m=>m[1]);
+    if(!matches.length)return {};
+    const vals=matches.map(v=>Number(v.replace(/\./g,"").replace(",", ".")));
+    let current=vals[vals.length-1], old=vals.length>1?vals[0]:null;
+    // FAQ/description may repeat the sale price; use the lowest plausible listed amount.
+    const sorted=[...vals].sort((a,b)=>a-b); current=sorted[0];
+    old=sorted.find(v=>v>current) ?? null;
+    const fmt=n=>n.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" TL";
+    return {current:fmt(current),old:old?fmt(old):null,discount:old?("%"+Math.round((1-current/old)*100)):""};
+  }
+  function renderImages(images){
+    const thumbs=$("thumbs"),hero=$("hero");thumbs.innerHTML="";hero.innerHTML="";
+    if(!images.length){hero.innerHTML='<span class="empty">Kaynak görseller alınamadı</span>';return;}
+    const show=(src)=>{hero.innerHTML="";const img=new Image();img.alt=$("name").textContent;img.loading="lazy";img.src=src;hero.append(img);};
+    images.forEach((src,i)=>{const b=document.createElement("button");b.className="thumb"+(i===0?" active":"");b.type="button";const im=new Image();im.src=src;im.alt="Ürün görseli "+(i+1);b.append(im);b.onclick=()=>{thumbs.querySelectorAll(".thumb").forEach(x=>x.classList.remove("active"));b.classList.add("active");show(src)};thumbs.append(b);});
+    show(images[0]);
+  }
+  function renderSpecs(text){
+    const labels=["Model","Bel Tipi","Bel Genişliği","Bel Yüksekliği","Basen Genişliği","Kalıp","İç Bacak Boyu","Kumaş İçeriği","Kumaş","Aksesuar","Paça Genişliği","Uzunluk"];
+    const lines=text.split(/\n/).map(x=>clean(x)).filter(Boolean), pairs=[];
+    labels.forEach(label=>{
+      const re=new RegExp(label.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*[:：]?\\s*([^\\n]{1,90})","i");
+      const m=text.match(re);
+      if(m){let val=clean(m[1]);val=val.replace(new RegExp("^"+label,"i"),"").trim();if(val)pairs.push([label,val]);}
+    });
+    $("specs").innerHTML="";
+    if(!pairs.length){$("specs").innerHTML='<div class="note">Özellikler ayrıştırılamadı.</div>';return;}
+    pairs.forEach(([k,v])=>{const d=document.createElement("div");d.className="spec";const a=document.createElement("span"),b=document.createElement("span");a.textContent=k;b.textContent=v;d.append(a,b);$("specs").append(d);});
+  }
+  function renderSizes(text){
+    // Read sizes from the FAQ stock sentence first; fall back to size labels in the product section.
+    let found=[];
+    const faq=text.match(/(?:stokta olan bedenler|available sizes)[^:\n]*:\s*([0-9\s,\/-]{1,60})/i);
+    if(faq) found=(faq[1].match(/\b(?:34|36|38|40|42|44|46|48|50|52|54)\b/g)||[]);
+    if(!found.length){
+      const m=text.match(/Beden\s*[:：]?\s*([\s\S]{0,220}?)(?:Sepete Ekle|Ürün Özellikleri)/i);
+      if(m) found=(m[1].match(/\b(?:34|36|38|40|42|44|46|48|50|52|54)\b/g)||[]);
+    }
+    found=unique(found);
+    const sizes=["34","36","38","40","42","44","46"];
+    $("sizes").innerHTML="";
+    if(!found.length){$("sizes").innerHTML='<span class="note">Beden stokları okunamadı.</span>';return;}
+    sizes.forEach(s=>{const b=document.createElement("button");b.type="button";b.className="size";b.textContent=s;if(!found.includes(s))b.disabled=true;b.onclick=()=>{document.querySelectorAll(".size").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("sizeNote").textContent=s+" beden seçildi.";};$("sizes").append(b);});
+    $("sizeNote").textContent="Kaynak sayfada stokta görünen bedenler: "+found.join(", ")+".";
+  }
+  function render(text){
+    const title=(text.match(/^#\s+(.+)$/m)||[])[1] || "Kemerli Palazzo Kot Pantolon Yeşil";
+    $("name").textContent=clean(title);
+    const sku=(text.match(/\b\d{7}\.\d{4}\b/)||[])[0];if(sku)$("sku").textContent="Ürün kodu: "+sku;
+    const p=extractPrice(text);$("price").textContent=p.current||"Fiyat alınamadı";$("oldPrice").textContent=p.old||"";$("discount").textContent=p.discount||"";
+    const sizes=text.match(/(?:stokta olan bedenler|available sizes)[^:\n]*:\s*([^\n]+)/i);
+    if(sizes){$("stockText").textContent="Stokta görünen bedenler: "+sizes[1].trim();$("stockDot").className="dot ok";}
+    else{$("stockText").textContent="Stok durumu kesin olarak okunamadı";$("stockDot").className="dot";}
+    renderSizes(text);
+    renderImages(extractImages(text));
+    const descMatch=text.match(/##\s*Ürün Açıklaması([\s\S]*?)(?=##\s*Ürün Özellikleri|##\s*Sıkça Sorulan|$)/i);
+    const desc=descMatch?clean(descMatch[1]):"";
+    $("description").textContent=desc||"Açıklama metni kaynak sayfadan ayrıştırılamadı.";
+    renderSpecs(text);
+  }
+  async function loadProduct(){
+    setStatus("Kaynak siteden ürün bilgileri alınıyor…");
+    $("refresh").disabled=true;
+    try{
+      // Jina Reader converts the product page to readable text and can be called from a static page.
+      const readerUrl="https://r.jina.ai/http://"+PRODUCT_URL.replace(/^https?:\/\//,"");
+      const response=await fetch(readerUrl,{headers:{"Accept":"text/plain"}});
+      if(!response.ok)throw new Error("Kaynak okuma servisi HTTP "+response.status);
+      const text=await response.text();
+      if(text.length<300 || !/Kemerli|Palazzo|Pantolon/i.test(text))throw new Error("Ürün sayfası içeriği beklenen formatta değil.");
+      render(text);
+      setStatus("Ürün bilgileri başarıyla alındı · "+new Date().toLocaleTimeString("tr-TR"));
+    }catch(err){
+      setStatus("Veriler alınamadı: "+err.message+" · Kaynak site erişimi/CORS engeli olabilir.",true);
+      $("stockText").textContent="Canlı stok bilgisi alınamadı";$("stockDot").className="dot bad";
+      $("description").textContent="Kaynak sayfaya erişilemedi. Yenile düğmesiyle tekrar deneyin veya sayfayı doğrudan Haydigiy üzerinden kontrol edin.";
+      $("sizes").innerHTML='<span class="note">Canlı beden bilgisi alınamadı.</span>';
+      $("specs").innerHTML='<div class="note">Canlı özellik bilgisi alınamadı.</div>';
+    }finally{$("refresh").disabled=false;}
+  }
+  loadProduct();
+})();
+</script>
+</body>
+</html>
