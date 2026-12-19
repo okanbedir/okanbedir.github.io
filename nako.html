@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="Nako Bambino Marvel iplik renk seçeneklerini keşfedin.">
+  <title>Nako Bambino Marvel | Ürün Mağazası</title>
+  <style>
+    :root{
+      --bg:#f7f5f0;--paper:#fff;--ink:#24231f;--muted:#77746d;--line:#e9e5dc;
+      --accent:#a34f38;--accent-dark:#813b2a;--soft:#f4e9e3;--green:#28764c;
+      --shadow:0 18px 55px rgba(46,37,27,.08);--radius:22px
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,select,input{font:inherit}
+    a{color:inherit}
+    .topbar{background:#24231f;color:#fff;text-align:center;padding:10px 16px;font-size:12px;letter-spacing:.08em}
+    header{max-width:1180px;margin:auto;padding:25px 24px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-family:Georgia,serif;font-size:27px;letter-spacing:.16em;font-weight:700}
+    .brand small{display:block;font:10px/1.5 system-ui,sans-serif;letter-spacing:.24em;color:var(--muted);text-align:center}
+    .header-note{font-size:12px;color:var(--muted);letter-spacing:.08em}
+    main{max-width:1180px;margin:22px auto 70px;padding:0 24px}
+    .crumb{font-size:12px;color:var(--muted);margin:0 0 22px}
+    .product{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}
+    .visual{position:relative;background:#eee9df;border-radius:var(--radius);overflow:hidden;min-height:570px;display:grid;place-items:center;box-shadow:var(--shadow)}
+    .visual img{width:100%;height:570px;object-fit:cover;display:none}
+    .visual.has-image img{display:block}
+    .visual.has-image .placeholder{display:none}
+    .placeholder{text-align:center;padding:40px;color:#766d60}
+    .yarn-art{width:190px;height:190px;border-radius:50%;margin:0 auto 24px;background:radial-gradient(circle at 35% 30%,#fff 0 7%,#d9c7b6 8% 14%,#a88e7a 15% 19%,#d6c3b0 20% 28%,#9d806b 29% 33%,#d8c7b6 34% 42%,#a88c77 43% 49%,#d8c5b2 50% 58%,#8d715e 59% 64%,#cdb9a7 65% 100%);box-shadow:inset -16px -18px 28px #59433255,0 18px 35px #4e3d2d22}
+    .placeholder strong{display:block;font:26px Georgia,serif;margin-bottom:8px}
+    .placeholder span{font-size:12px;line-height:1.7;max-width:300px;display:block;margin:auto}
+    .image-tag{position:absolute;top:20px;left:20px;background:#fff;padding:9px 13px;border-radius:30px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+    .details{padding:12px 0}
+    .eyebrow{font-size:11px;color:var(--accent);letter-spacing:.2em;font-weight:700;text-transform:uppercase}
+    h1{font:clamp(36px,5vw,53px)/1.05 Georgia,serif;font-weight:500;letter-spacing:-.035em;margin:15px 0}
+    .sub{color:var(--muted);font-size:14px;line-height:1.8;max-width:470px}
+    .price-line{display:flex;align-items:baseline;gap:12px;margin:27px 0 8px}
+    .price{font-size:31px;font-weight:650;letter-spacing:-.04em}
+    .old-price{font-size:15px;color:#a7a198;text-decoration:line-through}
+    .price-note{font-size:11px;color:var(--muted)}
+    .rule{height:1px;background:var(--line);margin:25px 0}
+    .field-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+    .field-head label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .field-head span{font-size:12px;color:var(--muted)}
+    .variants{display:flex;flex-wrap:wrap;gap:10px}
+    .swatch{width:43px;height:43px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #d9d4ca;cursor:pointer;position:relative}
+    .swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent)}
+    .swatch:disabled{opacity:.35;cursor:not-allowed}
+    .variant-info{margin-top:12px;min-height:20px;font-size:12px;color:var(--muted)}
+    .stock{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;margin-top:20px}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+    .dot.out{background:#b34b40}
+    .buy-row{display:flex;gap:12px;margin-top:24px}
+    .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:40px;background:#fff;height:54px}
+    .qty button{border:0;background:transparent;width:38px;height:100%;cursor:pointer;font-size:19px}
+    .qty output{min-width:24px;text-align:center;font-size:13px}
+    .primary{flex:1;border:0;border-radius:40px;background:var(--ink);color:#fff;font-weight:650;cursor:pointer;transition:.2s}
+    .primary:hover{background:var(--accent)}
+    .primary:disabled{opacity:.45;cursor:not-allowed}
+    .secondary{width:100%;margin-top:10px;border:1px solid var(--line);background:transparent;border-radius:40px;padding:15px;cursor:pointer;font-size:12px;font-weight:650}
+    .secondary:hover{background:#fff}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
+    .feature{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
+    .feature b{display:block;font-size:11px;margin-bottom:5px}
+    .feature span{font-size:10px;color:var(--muted)}
+    .below{display:grid;grid-template-columns:1fr 1fr;gap:45px;margin-top:85px;padding-top:35px;border-top:1px solid var(--line)}
+    .below h2{font:30px Georgia,serif;font-weight:500;margin:0 0 15px}
+    .below p{font-size:13px;line-height:1.9;color:var(--muted);margin:0}
+    .specs{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+    .spec{padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
+    .spec span{color:var(--muted);display:block;margin-bottom:5px}
+    footer{background:#24231f;color:#fff;padding:30px 24px;text-align:center;font-size:11px;line-height:1.8}
+    footer a{color:#fff}
+    .cartbar{position:fixed;right:22px;bottom:22px;background:#24231f;color:#fff;border-radius:50px;padding:13px 19px;box-shadow:0 10px 35px #0003;font-size:12px;z-index:5}
+    .toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;background:#24231f;color:#fff;padding:12px 18px;border-radius:30px;font-size:12px;transition:.25s;pointer-events:none;z-index:9}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .notice{font-size:11px;color:var(--muted);line-height:1.7;margin-top:18px}
+    @media(max-width:800px){
+      header{padding:20px 18px}.header-note{display:none}
+      main{padding:0 16px;margin-top:12px}
+      .product{grid-template-columns:1fr;gap:25px}
+      .visual{min-height:390px}.visual img{height:390px}
+      .details{padding:0 3px}
+      .below{grid-template-columns:1fr;gap:30px;margin-top:55px}
+      .features{gap:7px}.feature{padding:12px 5px}
+      .brand{font-size:23px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">ÖZENLE SEÇİLEN İPLİKLER · YARATICILIĞINIZA İLHAM VERİR</div>
+  <header>
+    <div class="brand">ATELIER <small>YARN & CRAFT</small></div>
+    <div class="header-note">EL ÖRGÜSÜNÜN ZARİF DÜNYASI</div>
+  </header>
+
+  <main>
+    <div class="crumb">Ana Sayfa&nbsp; / &nbsp;İplikler&nbsp; / &nbsp;Bambino Marvel</div>
+    <section class="product">
+      <div class="visual" id="visual">
+        <img id="productImage" alt="Nako Bambino Marvel iplik">
+        <div class="placeholder">
+          <div class="yarn-art"></div>
+          <strong>Bambino Marvel</strong>
+          <span>Ürün görselini göstermek için aşağıdaki STORE.image alanına yetkili görsel bağlantısını ekleyin.</span>
+        </div>
+        <div class="image-tag">NAKO · EL ÖRGÜ İPLİĞİ</div>
+      </div>
+
+      <div class="details">
+        <div class="eyebrow">NAKO COLLECTION</div>
+        <h1 id="productName">Bambino Marvel</h1>
+        <p class="sub" id="productDescription">Projelerinize yumuşak dokunuşlar katın. Renk seçeneklerini keşfedin, size uygun ipliği seçin.</p>
+
+        <div class="price-line">
+          <div class="price" id="price">30,00 ₺</div>
+          <div class="old-price" id="oldPrice">35,00 ₺</div>
+        </div>
+        <div class="price-note">Vergiler dahildir. Kargo ücreti sipariş aşamasında hesaplanır.</div>
+
+        <div class="rule"></div>
+
+        <div class="field-head">
+          <label>Renk seçimi</label>
+          <span id="colorCount">Varyant seçiniz</span>
+        </div>
+        <div class="variants" id="variants"></div>
+        <div class="variant-info" id="variantInfo">Renk seçenekleri tedarikçi kataloğundan eklenecek.</div>
+
+        <div class="stock" id="stockLine"><span class="dot out"></span><span>Stok bilgisi doğrulanıyor</span></div>
+
+        <div class="buy-row">
+          <div class="qty">
+            <button id="minus" aria-label="Adedi azalt">−</button>
+            <output id="quantity">1</output>
+            <button id="plus" aria-label="Adedi artır">+</button>
+          </div>
+          <button class="primary" id="addButton" disabled>SEPETE EKLE</button>
+        </div>
+        <button class="secondary" id="supplierButton">NAKO ÜRÜN SAYFASINI İNCELE ↗</button>
+
+        <div class="features">
+          <div class="feature"><b>Güvenli alışveriş</b><span>Güvenli sipariş süreci</span></div>
+          <div class="feature"><b>Renk seçenekleri</b><span>Farklı projelere uygun</span></div>
+          <div class="feature"><b>Destek</b><span>Sipariş öncesi iletişim</span></div>
+        </div>
+        <p class="notice">Stok ve fiyatlar tedarikçi tarafından değiştirilebilir. Sipariş onayından önce tedarikçi stok kontrolü yapılmalıdır.</p>
+      </div>
+    </section>
+
+    <section class="below">
+      <div>
+        <h2>İlham veren dokunuşlar.</h2>
+        <p id="longDescription">Bambino Marvel ile örgü projelerinize başlayın. Seçtiğiniz renk ve miktara göre siparişinizi oluşturabilirsiniz. Ürün özellikleri ve renk kodları tedarikçi verileriyle güncellenmelidir.</p>
+      </div>
+      <div>
+        <h2>Ürün detayları</h2>
+        <div class="specs" id="specs">
+          <div class="spec"><span>Marka</span><b>Nako</b></div>
+          <div class="spec"><span>Ürün</span><b>Bambino Marvel</b></div>
+          <div class="spec"><span>Ürün tipi</span><b>El örgü ipliği</b></div>
+          <div class="spec"><span>Renk</span><b>Seçilen varyanta göre</b></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cartbar" id="cartbar">Sepetim · <span id="cartCount">0</span> ürün</div>
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <div>ATELIER YARN & CRAFT</div>
+    <div>Ürün bilgileri ve görselleri ilgili hak sahiplerinin izniyle kullanılmalıdır.</div>
+    <div><a href="https://www.nako.com.tr/urun/bambino-marvel" target="_blank" rel="noopener">Nako ürün sayfası</a></div>
+  </footer>
+
+<script>
+/*
+  MAĞAZA AYARLARI
+  1) image: Kullanım izniniz olan ürün görselinin doğrudan URL'si.
+  2) salePrice: Kendi satış fiyatınız.
+  3) whatsapp: Siparişleri alacağınız WhatsApp numarası (ülke koduyla, + olmadan).
+  4) variants: Nako'dan doğruladığınız renk kodu, renk adı, görsel, stok ve fiyat.
+*/
+const STORE = {
+  name: "Bambino Marvel",
+  sourceUrl: "https://www.nako.com.tr/urun/bambino-marvel",
+  image: "",
+  description: "Projelerinize yumuşak dokunuşlar katın. Renk seçeneklerini keşfedin, size uygun ipliği seçin.",
+  salePrice: 30.00,
+  oldPrice: 35.00,
+  whatsapp: "",
+  variants: [
+    // Örnek kayıt biçimi — gerçek renk ve stok bilgileriyle değiştirin:
+    // { code:"RENK-KODU", name:"Renk adı", hex:"#d8bca2", image:"", stock:12, price:30.00 }
+  ]
+};
+
+let selected = -1;
+let quantity = 1;
+let cart = [];
+
+const money = n => Number(n).toLocaleString("tr-TR",{style:"currency",currency:"TRY"});
+const $ = id => document.getElementById(id);
+
+function toast(message){
+  $("toast").textContent = message;
+  $("toast").classList.add("show");
+  setTimeout(()=>$("toast").classList.remove("show"),2400);
+}
+function render(){
+  $("productName").textContent = STORE.name;
+  $("productDescription").textContent = STORE.description;
+  $("longDescription").textContent = STORE.description;
+  $("price").textContent = money(STORE.salePrice);
+  $("oldPrice").textContent = STORE.oldPrice ? money(STORE.oldPrice) : "";
+  $("oldPrice").style.display = STORE.oldPrice ? "block" : "none";
+
+  if(STORE.image){
+    $("productImage").src = STORE.image;
+    $("visual").classList.add("has-image");
+  }
+  $("supplierButton").onclick = () => window.open(STORE.sourceUrl,"_blank","noopener");
+
+  const wrap = $("variants");
+  wrap.innerHTML = "";
+  $("colorCount").textContent = STORE.variants.length ? STORE.variants.length+" renk" : "Varyant bekleniyor";
+
+  STORE.variants.forEach((v,i)=>{
+    const b = document.createElement("button");
+    b.className = "swatch";
+    b.type = "button";
+    b.title = `${v.name} (${v.code})`;
+    b.setAttribute("aria-label",`${v.name} rengini seç`);
+    b.setAttribute("aria-pressed",selected===i ? "true":"false");
+    b.style.background = v.hex || "#ddd";
+    b.disabled = Number(v.stock) <= 0;
+    b.onclick = ()=>{selected=i;quantity=1;updateSelection();};
+    wrap.appendChild(b);
+  });
+
+  if(!STORE.variants.length){
+    $("variantInfo").textContent = "Henüz doğrulanmış renk varyantı eklenmedi. Aşağıdaki STORE.variants alanına renk kodlarını girin.";
+    $("stockLine").innerHTML = '<span class="dot out"></span><span>Varyant ve stok bilgisi bekleniyor</span>';
+    $("addButton").disabled = true;
+  }else{
+    updateSelection();
+  }
+}
+function updateSelection(){
+  const v = STORE.variants[selected];
+  [...$("variants").children].forEach((el,i)=>el.setAttribute("aria-pressed",selected===i?"true":"false"));
+  if(!v) return;
+  $("price").textContent = money(v.price ?? STORE.salePrice);
+  $("variantInfo").textContent = `${v.name} · Renk kodu: ${v.code}`;
+  if(v.image){
+    $("productImage").src = v.image;
+    $("visual").classList.add("has-image");
+  }else if(STORE.image){
+    $("productImage").src = STORE.image;
+  }
+  const available = Number(v.stock)>0;
+  $("stockLine").innerHTML = `<span class="dot ${available?"":"out"}"></span><span>${available ? `Stokta · ${v.stock} adet` : "Tükendi"}</span>`;
+  $("addButton").disabled = !available;
+  $("quantity").textContent = quantity;
+}
+$("minus").onclick = ()=>{quantity=Math.max(1,quantity-1);$("quantity").textContent=quantity;};
+$("plus").onclick = ()=>{
+  const v=STORE.variants[selected];
+  const max=v ? Number(v.stock)||1 : 1;
+  quantity=Math.min(max,quantity+1);
+  $("quantity").textContent=quantity;
+};
+$("addButton").onclick = ()=>{
+  const v=STORE.variants[selected];
+  if(!v || Number(v.stock)<=0) return;
+  const existing=cart.find(x=>x.code===v.code);
+  if(existing) existing.qty+=quantity;
+  else cart.push({code:v.code,name:v.name,qty:quantity,price:v.price??STORE.salePrice});
+  $("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+  toast("Ürün sepetinize eklendi.");
+};
+$("cartbar").onclick = ()=>{
+  if(!cart.length){toast("Sepetiniz henüz boş.");return;}
+  const total=cart.reduce((s,x)=>s+x.qty*x.price,0);
+  const lines=cart.map(x=>`${x.name} (${x.code}) - ${x.qty} adet - ${money(x.price*x.qty)}`).join("\n");
+  const message=`Merhaba, sipariş vermek istiyorum:\n\n${lines}\n\nToplam: ${money(total)}\n\nStok ve teslimat teyidi rica ederim.`;
+  if(STORE.whatsapp){
+    window.open(`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(message)}`,"_blank","noopener");
+  }else{
+    navigator.clipboard?.writeText(message).then(()=>toast("Sepet özeti kopyalandı. WhatsApp numarası STORE.whatsapp alanına eklenmeli.")).catch(()=>alert(message));
+  }
+};
+render();
+</script>
+</body>
+</html>
