@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080c15">
+<title>APEX RACING | World Championship</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080c15;color:#fff;font-family:Arial,sans-serif;overflow:hidden;touch-action:none}
+button{font:inherit;cursor:pointer;border:0}
+#app{height:100dvh;display:flex;flex-direction:column;max-width:900px;margin:auto}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;background:#101725;border-bottom:1px solid #263246;z-index:5}
+.logo{font-size:19px;font-weight:900;letter-spacing:2px;color:#ff3d45}
+.logo span{color:white}
+.small{font-size:11px;color:#9aa9bc}
+#gameArea{position:relative;flex:1;min-height:0;background:#111}
+canvas{width:100%;height:100%;display:block}
+#hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}
+.hudbox{background:#07101bd9;border:1px solid #ffffff25;border-radius:9px;padding:8px 12px;min-width:75px}
+.hudbox strong{font-size:20px;display:block}
+.hudbox small{font-size:9px;color:#9eafc4}
+#speed{font-size:26px;color:#ff454d}
+#countdown{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:90px;font-weight:900;text-shadow:0 0 30px #ff3945;pointer-events:none}
+#screen{position:absolute;inset:0;background:linear-gradient(145deg,#09111eeF,#101a2cf5);display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:18px;z-index:3}
+.panel{width:100%;max-width:450px;text-align:center}
+.eyebrow{color:#ff4650;letter-spacing:4px;font-size:11px;font-weight:bold}
+h1{font-size:43px;line-height:1;margin:12px 0}
+h1 span{color:#ff414b}
+.subtitle{color:#9baac0;font-size:13px;line-height:1.6}
+.primary{background:#ff3947;color:white;padding:15px 24px;border-radius:7px;font-weight:900;width:100%;margin-top:18px;box-shadow:0 5px 22px #ff394733}
+.secondary{background:#25344a;color:white;padding:13px 20px;border-radius:7px;width:100%;margin-top:9px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0}
+.stat{background:#192538;padding:13px 5px;border-radius:8px}
+.stat b{font-size:21px;display:block}
+.stat small{color:#9baac0;font-size:10px}
+.table{width:100%;border-collapse:collapse;margin:15px 0;text-align:left;font-size:12px}
+.table td,.table th{padding:10px 7px;border-bottom:1px solid #ffffff16}
+.table th{color:#899ab0;font-size:10px}
+.table tr.me{background:#ff39471c;color:#ff727b}
+#controls{height:118px;background:#101725;display:flex;align-items:center;justify-content:space-around;padding:8px 14px;gap:12px;border-top:1px solid #263246}
+.ctrl{width:67px;height:67px;border-radius:50%;background:#243349;color:#fff;font-size:26px;border:2px solid #ffffff22;touch-action:none}
+.ctrl:active,.ctrl.active{background:#ff3947}
+.pedals{display:flex;gap:12px}
+.pedal{width:65px;height:77px;border-radius:12px;background:#26384c;color:white;font-weight:bold;font-size:12px;touch-action:none}
+.pedal.gas{background:#d92f40}
+.pedal small{display:block;font-size:22px;margin-bottom:4px}
+#progress{height:3px;background:#253348}
+#progressBar{height:3px;background:#ff414b;width:0}
+@media(min-width:650px){#controls{height:105px}.ctrl{width:75px;height:75px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="logo">APEX <span>RACING</span></div>
+ <div class="small" id="seasonLabel">SEASON 01</div>
+ <div class="small">WORLD TOUR</div>
+</header>
+
+<div id="gameArea">
+ <canvas id="game"></canvas>
+ <div id="hud" style="display:none">
+  <div class="hudbox"><small>POZİSYON</small><strong id="position">1/6</strong></div>
+  <div class="hudbox"><small>HIZ KM/H</small><strong id="speed">000</strong></div>
+  <div class="hudbox"><small>YARIŞ</small><strong id="raceNo">01/10</strong></div>
+ </div>
+ <div id="countdown">3</div>
+ <div id="screen">
+  <div class="panel" id="menu"></div>
+ </div>
+</div>
+
+<div id="progress"><div id="progressBar"></div></div>
+
+<div id="controls">
+ <button class="ctrl" id="left">◀</button>
+ <button class="ctrl" id="right">▶</button>
+ <div class="pedals">
+  <button class="pedal" id="brake"><small>▼</small>FREN</button>
+  <button class="pedal gas" id="gas"><small>▲</small>GAZ</button>
+ </div>
+</div>
+</div>
+
+<script>
+(() => {
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const $=id=>document.getElementById(id);
+
+let W=800,H=600;
+let running=false,paused=false;
+let last=0,position=0,speed=0,playerX=0;
+let distance=0,finishDistance=5000;
+let opponents=[],particles=[];
+let keys={left:false,right:false,gas:false,brake:false};
+let countdown=0,finishTimer=0;
+let playerPlace=1;
+let raceStart=0;
+let raceNumber=1;
+let adaptive=1;
+let roadOffset=0;
+let curve=0;
+let currentTrack=0;
+
+const tracks=[
+ {name:"MONACO STREET",color:"#243d43",sky:"#6689a2",difficulty:1},
+ {name:"DESERT GP",color:"#94754a",sky:"#e2a46b",difficulty:1.05},
+ {name:"ALPINE CIRCUIT",color:"#627a85",sky:"#8eafc5",difficulty:1.1},
+ {name:"TOKYO NIGHT",color:"#29334e",sky:"#252b4d",difficulty:1.15},
+ {name:"FOREST RUN",color:"#35583e",sky:"#729a80",difficulty:1.2},
+ {name:"COASTAL GP",color:"#367b85",sky:"#7ab9d1",difficulty:1.25},
+ {name:"VOLCANO RACE",color:"#563d39",sky:"#a45d4c",difficulty:1.3},
+ {name:"CITY EXPRESS",color:"#515967",sky:"#8593a7",difficulty:1.35},
+ {name:"NIGHT STORM",color:"#293342",sky:"#39495d",difficulty:1.4},
+ {name:"WORLD FINAL",color:"#493a55",sky:"#a08cae",difficulty:1.5}
+];
+
+const points=[25,18,15,12,10,8,6,4,2,1];
+
+let data;
+try{
+ data=JSON.parse(localStorage.getItem("apex_save"))||null;
+}catch(e){data=null}
+
+if(!data)data={season:1,race:0,totalPoints:0,history:[],best:0};
+function save(){localStorage.setItem("apex_save",JSON.stringify(data))}
+function score(){return data.history.reduce((a,b)=>a+b.points,0)}
+function totalWins(){return data.history.filter(x=>x.place===1).length}
+
+function resize(){
+ const rect=canvas.getBoundingClientRect();
+ W=canvas.width=Math.max(1,Math.floor(rect.width*devicePixelRatio));
+ H=canvas.height=Math.max(1,Math.floor(rect.height*devicePixelRatio));
+}
+new ResizeObserver(resize).observe(canvas);
+resize();
+
+function showMenu(html){
+ running=false;
+ $("hud").style.display="none";
+ $("screen").style.display="flex";
+ $("menu").innerHTML=html;
+}
+
+function mainMenu(){
+ $("seasonLabel").textContent="SEASON "+String(data.season).padStart(2,"0");
+ showMenu(`
+ <div class="eyebrow">WORLD MOTORSPORT CHAMPIONSHIP</div>
+ <h1>APEX <span>RACING</span></h1>
+ <p class="subtitle">Direksiyon sende. Şampiyonluk senin elinde.</p>
+ <div class="stats">
+  <div class="stat"><b>${data.season}</b><small>SEZON</small></div>
+  <div class="stat"><b>${score()}</b><small>PUAN</small></div>
+  <div class="stat"><b>${totalWins()}</b><small>GALİBİYET</small></div>
+ </div>
+ <button class="primary" onclick="startRace()">▶ YARIŞA BAŞLA</button>
+ <button class="secondary" onclick="standings()">🏆 ŞAMPİYONA TABLOSU</button>
+ <button class="secondary" onclick="howTo()">ⓘ NASIL OYNANIR?</button>
+ <p class="small">YARIŞ ${Math.min(data.race+1,10)} / 10 · ${tracks[data.race]?.name||"SEZON TAMAMLANDI"}</p>
+ `);
+}
+
+function standings(){
+ let list=[{name:"SEN",points:score(),me:true}];
+ let names=["MAX VEGA","LEO STORM","ALEX RACE","JACK BLAZE","NIKO SPEED"];
+ let rivals=[0,0,0,0,0];
+ data.history.forEach((h,i)=>{
+   rivals.forEach((_,j)=>rivals[j]+=Math.max(0,points[Math.min(9,(h.place+j+1)%10)]-2));
+ });
+ names.forEach((n,i)=>list.push({name:n,points:rivals[i]}));
+ list.sort((a,b)=>b.points-a.points);
+ showMenu(`
+ <div class="eyebrow">OFFICIAL CLASSIFICATION</div>
+ <h1>ŞAMPİYONA <span>TABLOSU</span></h1>
+ <p class="subtitle">SEZON ${data.season} · ${data.race}/10 YARIŞ TAMAMLANDI</p>
+ <table class="table">
+ <tr><th>SIRA</th><th>PİLOT</th><th>PUAN</th></tr>
+ ${list.map((x,i)=>`<tr class="${x.me?'me':''}"><td>${i+1}</td><td>${x.name}</td><td><b>${x.points}</b></td></tr>`).join("")}
+ </table>
+ <button class="primary" onclick="mainMenu()">GERİ DÖN</button>
+ `);
+}
+
+function howTo(){
+ showMenu(`
+ <div class="eyebrow">DRIVER MANUAL</div><h1>YARIŞ <span>KONTROLLERİ</span></h1>
+ <p class="subtitle">◀ ▶ Direksiyon kontrolü<br><br>▲ Gaz · ▼ Fren<br><br>Rakipleri geç, pistte kal ve şampiyonluk puanlarını topla.<br><br>Yarış sırasında virajlarda hızını düşür. Dışarı taşarsan zaman kaybedersin.</p>
+ <button class="primary" onclick="mainMenu()">ANLADIM</button>`);
+}
+
+function startRace(){
+ if(data.race>=10){
+  finishSeason();
+  return;
+ }
+ currentTrack=data.race;
+ raceNumber=data.race+1;
+ distance=0;speed=0;playerX=0;roadOffset=0;position=0;
+ adaptive=tracks[currentTrack].difficulty*(1+Math.min(.35,data.totalPoints/500));
+ opponents=Array.from({length:5},(_,i)=>({
+  id:i,x:(i-2)*.27,dist:Math.random()*130,
+  base: .77+Math.random()*.14,
+  color:["#28a6ff","#f4b83c","#a879ff","#35d49b","#eeeeee"][i],
+  wobble:Math.random()*10
+ }));
+ $("screen").style.display="none";
+ $("hud").style.display="flex";
+ $("raceNo").textContent=String(raceNumber).padStart(2,"0")+"/10";
+ $("countdown").style.display="flex";
+ countdown=3;
+ raceStart=performance.now();
+ running=true;
+ paused=false;
+ last=performance.now();
+ requestAnimationFrame(loop);
+}
+
+function trackCurve(d){
+ return Math.sin(d/600)*.65+Math.sin(d/1150+1)*.5;
+}
+
+function project(x,z){
+ const horizon=H*.39;
+ const scale=1/(z+0.13);
+ return {x:W/2+x*W*.46*scale,y:horizon+(H-horizon)*scale*.92,scale};
+}
+
+function polygon(points,color){
+ ctx.fillStyle=color;ctx.beginPath();
+ points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+ ctx.closePath();ctx.fill();
+}
+
+function drawCar(x,y,w,h,color,player=false){
+ ctx.save();
+ ctx.translate(x,y);
+ // gölge
+ ctx.fillStyle="#0008";
+ ctx.beginPath();ctx.ellipse(0,h*.45,w*.7,h*.18,0,0,Math.PI*2);ctx.fill();
+ // tekerler
+ ctx.fillStyle="#101319";
+ ctx.fillRect(-w*.52,-h*.12,w*.19,h*.58);
+ ctx.fillRect(w*.33,-h*.12,w*.19,h*.58);
+ // gövde
+ polygon([
+ {x:-w*.48,y:h*.05},{x:-w*.43,y:-h*.38},
+ {x:-w*.25,y:-h*.55},{x:w*.25,y:-h*.55},
+ {x:w*.43,y:-h*.38},{x:w*.48,y:h*.05},
+ {x:w*.34,y:h*.4},{x:-w*.34,y:h*.4}
+ ],color);
+ // kokpit
+ polygon([
+ {x:-w*.26,y:-h*.32},{x:-w*.17,y:-h*.51},
+ {x:w*.17,y:-h*.51},{x:w*.26,y:-h*.32}
+ ],"#182433");
+ ctx.fillStyle="#b9d8e8";
+ ctx.fillRect(-w*.16,-h*.48,w*.32,h*.035);
+ ctx.fillStyle=player?"#ffffff":"#ffdad2";
+ ctx.fillRect(-w*.34,h*.25,w*.15,h*.07);
+ ctx.fillRect(w*.19,h*.25,w*.15,h*.07);
+ ctx.fillStyle="#fff";
+ ctx.fillRect(-w*.10,-h*.06,w*.20,h*.035);
+ ctx.restore();
+}
+
+function draw(){
+ const track=tracks[currentTrack];
+ const horizon=H*.39;
+ ctx.fillStyle=track.sky;ctx.fillRect(0,0,W,H);
+ // gökyüzü
+ let sun=ctx.createRadialGradient(W*.78,H*.16,2,W*.78,H*.16,W*.16);
+ sun.addColorStop(0,"#fff9d5");sun.addColorStop(1,"#ffffff00");
+ ctx.fillStyle=sun;ctx.fillRect(0,0,W,H*.4);
+ // dağ silüetleri
+ ctx.fillStyle="#253b48";
+ ctx.beginPath();ctx.moveTo(0,horizon);
+ for(let x=0;x<=W;x+=W/12)ctx.lineTo(x,horizon-Math.sin(x/W*9)*H*.08-Math.random()*H*.015);
+ ctx.lineTo(W,horizon);ctx.fill();
+ // zemin
+ ctx.fillStyle=track.color;ctx.fillRect(0,horizon,W,H-horizon);
+ const segments=45;
+ let prev=null;
+ for(let i=segments;i>=0;i--){
+  let z=i/segments;
+  let d=distance/220+z*16;
+  let c=trackCurve(distance+z*2200);
+  let center=W/2+c*W*.25*(1-z);
+  let width=W*(.12+.33*(1-z));
+  let y=horizon+(H-horizon)*Math.pow(1-z,1.7);
+  let stripe=Math.floor(d)%2;
+  if(prev){
+   let left=center-width,right=center+width;
+   let roadColor=stripe?"#343a43":"#3c424b";
+   polygon([{x:left,y},{x:right,y},{x:prev.right,y:prev.y},{x:prev.left,y:prev.y}],roadColor);
+   let edge=width*.055;
+   polygon([{x:left-edge,y},{x:left,y},{x:prev.left,y:prev.y},{x:prev.left-edge,y:prev.y}],stripe?"#e7e7e7":"#e43c45");
+   polygon([{x:right,y},{x:right+edge,y},{x:prev.right+edge,y:prev.y},{x:prev.right,y:prev.y}],stripe?"#e7e7e7":"#e43c45");
+   // şerit çizgileri
+   for(let lane=-1;lane<=1;lane+=2){
+    let lx=center+lane*width*.32;
+    let px=prev.center+lane*prev.width*.32;
+    if(stripe){
+     polygon([{x:lx-1,y},{x:lx+1,y},{x:px+1,y:prev.y},{x:px-1,y:prev.y}],"#c9cdd3");
+    }
+   }
+  }
+  prev={left:center-width,right:center+width,y,center,width};
+ }
+ // rakipler
+ opponents.slice().sort((a,b)=>a.dist-b.dist).forEach(o=>{
+  let z=1-o.dist/finishDistance;
+  let p=project(o.x,z);
+  if(p.y>horizon&&p.y<H){
+   let size=Math.max(8, W*.045*p.scale*4);
+   drawCar(p.x,p.y,size,size*1.55,o.color);
+  }
+ });
+ // oyuncu
+ drawCar(W/2+playerX*W*.34,H*.84,W*.115,H*.17,"#ed303d",true);
+ // hız efekti
+ if(speed>180){
+  ctx.strokeStyle="#ffffff20";ctx.lineWidth=2;
+  for(let i=0;i<9;i++){
+   let x=(i*137+roadOffset*3)%W;
+   ctx.beginPath();ctx.moveTo(x,H*.65);ctx.lineTo(x-8,H*.9);ctx.stroke();
+  }
+ }
+}
+
+function update(dt){
+ if(countdown>0){
+  countdown-=dt;
+  $("countdown").textContent=Math.ceil(countdown);
+  if(countdown<=0)$("countdown").style.display="none";
+  return;
+ }
+ if(paused)return;
+ let accel=keys.gas?1:0;
+ let brake=keys.brake?1:0;
+ let maxSpeed=270;
+ speed+=accel*240*dt;
+ speed-=brake*420*dt;
+ if(!accel&&!brake)speed-=90*dt;
+ speed=Math.max(0,Math.min(maxSpeed,speed));
+ let turn=(keys.right?1:0)-(keys.left?1:0);
+ playerX+=turn*dt*(1.1+speed/180);
+ let curveNow=trackCurve(distance);
+ playerX-=curveNow*dt*(speed/270)*.24;
+ playerX=Math.max(-1.15,Math.min(1.15,playerX));
+ if(Math.abs(playerX)>.87)speed=Math.max(65,speed-150*dt);
+ distance+=speed*dt*.85;
+ roadOffset+=speed*dt;
+ opponents.forEach(o=>{
+  // API gerektirmeyen adaptif rakip sürüş algoritması
+  let target=o.base*adaptive;
+  let gap=(distance-o.dist);
+  let aggression=gap>150?1.05:gap< -100?.93:1;
+  let pace=target*aggression;
+  o.dist+=pace*speed*dt*.9;
+  o.wobble+=dt;
+  o.x+=(Math.sin(o.wobble*1.4)*.035)*dt;
+  o.x=Math.max(-.83,Math.min(.83,o.x));
+ });
+ let all=[{dist:distance},...opponents].sort((a,b)=>b.dist-a.dist);
+ position=all.findIndex(x=>x.dist===distance)+1;
+ if(!position)position=6;
+ $("position").textContent=position+"/6";
+ $("speed").textContent=Math.round(speed);
+ $("progressBar").style.width=Math.min(100,distance/finishDistance*100)+"%";
+ if(distance>=finishDistance)endRace();
+}
+
+function loop(t){
+ if(!running)return;
+ let dt=Math.min(.04,(t-last)/1000);last=t;
+ update(dt);draw();
+ if(running)requestAnimationFrame(loop);
+}
+
+function endRace(){
+ running=false;
+ speed=0;
+ let place=Math.max(1,Math.min(6,position));
+ let earned=points[place-1];
+ data.history.push({season:data.season,race:raceNumber,place,points:earned,track:tracks[currentTrack].name});
+ data.race++;
+ data.totalPoints+=earned;
+ data.best=Math.max(data.best,earned);
+ save();
+ showMenu(`
+ <div class="eyebrow">RACE COMPLETED</div>
+ <h1>FİNİŞ <span>ÇİZGİSİ</span></h1>
+ <div class="stats">
+  <div class="stat"><b>#${place}</b><small>POZİSYON</small></div>
+  <div class="stat"><b>+${earned}</b><small>KAZANILAN PUAN</small></div>
+  <div class="stat"><b>${data.totalPoints}</b><small>TOPLAM PUAN</small></div>
+ </div>
+ <p class="subtitle">${tracks[currentTrack].name}<br>Yarış ${raceNumber}/10 tamamlandı.</p>
+ <button class="primary" onclick="${data.race>=10?'finishSeason()':'mainMenu()'}">${data.race>=10?'SEZON SONUÇLARI':'DEVAM ET'}</button>
+ <button class="secondary" onclick="standings()">ŞAMPİYONA TABLOSU</button>
+ `);
+}
+
+function finishSeason(){
+ let finalScore=score();
+ let title=finalScore>=150?"WORLD CHAMPION":finalScore>=100?"ELITE DRIVER":"SEASON FINISHER";
+ showMenu(`
+ <div class="eyebrow">OFFICIAL SEASON RESULTS</div>
+ <h1>SEZON <span>TAMAMLANDI</span></h1>
+ <h2 style="color:#ffca54;font-size:28px">${title}</h2>
+ <div class="stats">
+  <div class="stat"><b>${finalScore}</b><small>PUAN</small></div>
+  <div class="stat"><b>10</b><small>YARIŞ</small></div>
+  <div class="stat"><b>${totalWins()}</b><small>GALİBİYET</small></div>
+ </div>
+ <p class="subtitle">Sezon ${data.season} tamamlandı. Yeni şampiyona seni bekliyor!</p>
+ <button class="primary" onclick="newSeason()">YENİ SEZONA BAŞLA →</button>
+ <button class="secondary" onclick="standings()">SONUÇLARI GÖR</button>
+ `);
+}
+
+function newSeason(){
+ data.season++;
+ data.race=0;
+ data.history=[];
+ save();
+ mainMenu();
+}
+
+function bindHold(id,key){
+ const el=$(id);
+ const down=e=>{e.preventDefault();keys[key]=true;el.classList.add("active")};
+ const up=e=>{e.preventDefault();keys[key]=false;el.classList.remove("active")};
+ el.addEventListener("pointerdown",down);
+ el.addEventListener("pointerup",up);
+ el.addEventListener("pointercancel",up);
+ el.addEventListener("pointerleave",up);
+}
+bindHold("left","left");
+bindHold("right","right");
+bindHold("gas","gas");
+bindHold("brake","brake");
+
+window.addEventListener("keydown",e=>{
+ if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," "].includes(e.key))e.preventDefault();
+ if(e.key==="ArrowLeft"||e.key==="a")keys.left=true;
+ if(e.key==="ArrowRight"||e.key==="d")keys.right=true;
+ if(e.key==="ArrowUp"||e.key==="w")keys.gas=true;
+ if(e.key==="ArrowDown"||e.key==="s")keys.brake=true;
+});
+window.addEventListener("keyup",e=>{
+ if(e.key==="ArrowLeft"||e.key==="a")keys.left=false;
+ if(e.key==="ArrowRight"||e.key==="d")keys.right=false;
+ if(e.key==="ArrowUp"||e.key==="w")keys.gas=false;
+ if(e.key==="ArrowDown"||e.key==="s")keys.brake=false;
+});
+window.addEventListener("blur",()=>{Object.keys(keys).forEach(k=>keys[k]=false)});
+
+window.startRace=startRace;
+window.mainMenu=mainMenu;
+window.standings=standings;
+window.howTo=howTo;
+window.finishSeason=finishSeason;
+window.newSeason=newSeason;
+
+mainMenu();
+draw();
+})();
+</script>
+</body>
+</html>
