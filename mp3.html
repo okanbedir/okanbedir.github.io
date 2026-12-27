@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d12">
+<meta name="description" content="OB Audio Converter - tarayıcıda ses dönüştürme aracı">
+<title>OB Audio Converter</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme:dark;--bg:#090d12;--panel:#111923;--line:#243342;--muted:#91a1b2;--text:#f2f7fb;--accent:#68e1c1;--blue:#9baaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#142a32 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.wrap{width:min(720px,100%);margin:auto;padding:24px 18px 40px}
+header{display:flex;align-items:center;gap:12px;margin:10px 0 28px}.logo{width:46px;height:46px;border:1px solid #3b786d;border-radius:14px;display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:19px;letter-spacing:-1px;background:#10231f}.brand{font-size:18px;font-weight:800;letter-spacing:.2px}.sub{font-size:12px;color:var(--muted)}
+h1{font-size:clamp(27px,7vw,38px);line-height:1.12;margin:0 0 10px;letter-spacing:-1.2px}h1 span{color:var(--accent)}.intro{color:var(--muted);margin:0 0 24px}
+.card{background:linear-gradient(160deg,#131e29,#0e151e);border:1px solid var(--line);border-radius:20px;padding:19px;margin:15px 0;box-shadow:0 14px 36px #0003}
+.card h2{font-size:17px;margin:0 0 5px}.hint{font-size:13px;color:var(--muted);margin:0 0 14px}
+label{display:block;font-size:13px;color:#c7d4df;margin:12px 0 7px}
+input[type=url],select{width:100%;padding:14px;border:1px solid #304252;border-radius:12px;background:#09111a;color:var(--text);font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--accent)}
+button,.filebutton{border:0;border-radius:12px;padding:13px 16px;font:700 14px system-ui;cursor:pointer}
+.primary{background:var(--accent);color:#06221b}.secondary{background:#1b2a38;color:var(--text);border:1px solid #344858}.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}
+.urlrow{display:flex;gap:8px}.urlrow input{min-width:0;flex:1}.urlrow button{white-space:nowrap}
+.preview{display:none;margin-top:14px;gap:12px;align-items:center}.preview img{width:116px;aspect-ratio:16/9;object-fit:cover;border-radius:9px;background:#070b10}.preview strong{display:block;font-size:14px;overflow-wrap:anywhere}.preview small{color:var(--muted)}
+.drop{border:1px dashed #496071;border-radius:15px;padding:22px 14px;text-align:center;background:#0b131c}.drop input{display:none}.filebutton{display:inline-block;background:#1d3540;color:var(--accent);margin-top:10px}.filename{color:var(--accent);font-size:13px;margin-top:10px;overflow-wrap:anywhere}
+.status{font-size:13px;color:var(--muted);margin-top:12px;min-height:20px}.progress{height:6px;background:#1b2935;border-radius:8px;overflow:hidden;margin-top:10px;display:none}.bar{height:100%;width:0;background:var(--accent);transition:width .2s}
+.notice{border-left:3px solid var(--blue);padding:10px 12px;background:#111b2a;color:#c7d2ee;border-radius:0 10px 10px 0;font-size:12px;margin-top:14px}
+footer{text-align:center;color:#667787;font-size:12px;padding:20px 0}
+button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:420px){.urlrow{flex-direction:column}.urlrow button{width:100%}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">OB</div><div><div class="brand">OB AUDIO CONVERTER</div><div class="sub">PERSONAL AUDIO WORKSPACE</div></div></header>
+<main>
+<h1>Sesini dönüştür.<br><span>Kontrol sende.</span></h1>
+<p class="intro">Dosyalarını doğrudan telefonunda MP3 formatına dönüştür.</p>
+
+<section class="card">
+<h2>YouTube bağlantısı</h2>
+<p class="hint">Bağlantıyı yapıştırarak videoyu önizleyebilirsin.</p>
+<div class="urlrow"><input id="ytUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url"><button class="secondary" id="previewBtn">Önizle</button></div>
+<div class="preview" id="preview">
+<img id="thumb" alt="Video küçük resmi">
+<div><strong id="videoTitle">YouTube videosu</strong><small>YouTube önizlemesi</small></div>
+</div>
+<div class="notice">YouTube önizlemesi, ses indirme veya dönüştürme yapmaz. YouTube içeriklerini yalnızca platformun izin verdiği yöntemlerle kullan. Bu araç, indirme izni bulunan yerel dosyaları dönüştürür.</div>
+</section>
+
+<section class="card">
+<h2>Dosyadan MP3 oluştur</h2>
+<p class="hint">Telefonundan ses veya video dosyası seç. İşlem tarayıcında gerçekleşir.</p>
+<div class="drop">
+<div style="font-size:28px">♫</div>
+<div><strong>Dosyanı seç</strong></div>
+<div class="sub">MP4, WebM, MOV, WAV, M4A ve diğer tarayıcı destekli medya dosyaları</div>
+<label class="filebutton" for="mediaFile">Dosya seç</label>
+<input id="mediaFile" type="file" accept="audio/*,video/*">
+<div class="filename" id="fileName">Henüz dosya seçilmedi</div>
+</div>
+<label for="quality">MP3 ses kalitesi</label>
+<select id="quality"><option value="128">128 kbps – daha küçük dosya</option><option value="192" selected>192 kbps – dengeli</option><option value="320">320 kbps – yüksek kalite</option></select>
+<div class="row" style="margin-top:15px"><button class="primary" id="convertBtn" disabled>Dönüştür ve indir</button><button class="secondary" id="clearBtn">Temizle</button></div>
+<div class="progress" id="progress"><div class="bar" id="bar"></div></div>
+<div class="status" id="status" aria-live="polite">Dönüştürmek için bir dosya seç.</div>
+</section>
+</main>
+<footer>OB Audio Converter · Tarayıcı tabanlı kişisel araç</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/umd/index.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let selectedFile=null,ffmpeg=null,loading=false;
+function setStatus(msg){$('status').textContent=msg}
+function getVideoId(raw){
+ try{const u=new URL(raw);if(u.hostname==='youtu.be')return u.pathname.slice(1);if(u.hostname.endsWith('youtube.com')){if(u.pathname==='/watch')return u.searchParams.get('v');const m=u.pathname.match(/^\/(?:shorts|embed|live)\/([^/?]+)/);return m?m[1]:null}}catch(e){}return null;
+}
+$('previewBtn').addEventListener('click',()=>{
+ const id=getVideoId($('ytUrl').value.trim());
+ if(!id){$('preview').style.display='none';setStatus('Geçerli bir YouTube bağlantısı gir.');return}
+ $('thumb').src='https://img.youtube.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg';
+ $('videoTitle').textContent='YouTube video önizlemesi';
+ $('preview').style.display='flex';
+});
+$('mediaFile').addEventListener('change',e=>{
+ selectedFile=e.target.files&&e.target.files[0]||null;
+ $('fileName').textContent=selectedFile?selectedFile.name:'Henüz dosya seçilmedi';
+ $('convertBtn').disabled=!selectedFile;
+ setStatus(selectedFile?'Dosya hazır. Dönüştürmeye başlayabilirsin.':'Dönüştürmek için bir dosya seç.');
+});
+$('clearBtn').addEventListener('click',()=>{
+ selectedFile=null;$('mediaFile').value='';$('fileName').textContent='Henüz dosya seçilmedi';$('convertBtn').disabled=true;
+ $('progress').style.display='none';$('bar').style.width='0%';setStatus('Seçim temizlendi.');
+});
+async function loadFFmpeg(){
+ if(ffmpeg)return ffmpeg;
+ if(!window.FFmpegWASM||!window.FFmpegUtil)throw new Error('Dönüştürme motoru yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.');
+ const {FFmpeg}=FFmpegWASM;const {toBlobURL}=FFmpegUtil;ffmpeg=new FFmpeg();
+ ffmpeg.on('progress',({progress})=>{$('bar').style.width=Math.max(0,Math.min(100,progress*100))+'%'});
+ const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
+ await ffmpeg.load({coreURL:await toBlobURL(base+'/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL(base+'/ffmpeg-core.wasm','application/wasm')});
+ return ffmpeg;
+}
+$('convertBtn').addEventListener('click',async()=>{
+ if(!selectedFile||loading)return;
+ loading=true;$('convertBtn').disabled=true;$('progress').style.display='block';$('bar').style.width='2%';
+ try{
+ setStatus('Dönüştürme motoru hazırlanıyor…');
+ const engine=await loadFFmpeg();
+ const ext=(selectedFile.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'')||'bin';
+ const input='input.'+ext,output='ob-audio.mp3';
+ await engine.writeFile(input,await FFmpegUtil.fetchFile(selectedFile));
+ setStatus('MP3 oluşturuluyor…');
+ await engine.exec(['-i',input,'-vn','-codec:a','libmp3lame','-b:a',$('quality').value+'k','-y',output]);
+ const data=await engine.readFile(output);
+ const blob=new Blob([data.buffer],{type:'audio/mpeg'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=(selectedFile.name.replace(/\.[^.]+$/,'')||'audio')+'.mp3';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ await engine.deleteFile(input);await engine.deleteFile(output);
+ $('bar').style.width='100%';setStatus('Tamamlandı. MP3 dosyan indirilmeye hazır.');
+ }catch(err){console.error(err);setStatus('Dönüştürme başarısız: '+(err.message||'Bilinmeyen hata'))}
+ finally{loading=false;$('convertBtn').disabled=!selectedFile}
+});
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
